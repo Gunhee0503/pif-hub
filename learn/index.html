@@ -97,6 +97,23 @@ h1{font-size:clamp(30px,4.4vw,44px);font-weight:750;letter-spacing:-.045em;line-
 .gstat{font-size:12.5px;color:var(--ink2);margin-top:9px}
 .ytside .go{font-size:14px;color:#0066cc;font-weight:500;text-decoration:none}
 @media(max-width:700px){.ytcard{grid-template-columns:1fr}}
+/* 모의고사 영상요약 (쇼츠 재생목록) */
+.mvcard{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:20px;background:#fff;border-radius:20px;padding:16px;align-items:start}
+.mvbox{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#111}
+.mvside .lv{color:#C0392B;font-size:11.5px;font-weight:700;letter-spacing:.1em}
+.mvside h3{font-size:19px;font-weight:730;letter-spacing:-.03em;line-height:1.3;margin:6px 0 4px}
+.mvside .mvt{font-size:13px;color:var(--ink2);margin:0 0 12px}
+.mvex{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.mvex button{border:1.5px solid #e5e5ea;background:#fff;border-radius:99px;padding:7px 13px;font:650 13.5px var(--sans);color:#1d1d1f;cursor:pointer}
+.mvex button small{font-weight:600;color:var(--ink2);margin-left:4px}
+.mvex button.on{background:#C0392B;border-color:#C0392B;color:#fff}.mvex button.on small{color:#ffd9d4}
+.mvno{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:12px}
+.mvno button{border:0;background:#f5f5f7;border-radius:12px;padding:10px 8px;font:750 17px var(--sans);color:#1d1d1f;cursor:pointer;text-align:center;line-height:1.2}
+.mvno button small{display:block;font-size:11px;font-weight:600;color:var(--ink2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mvno button.on{background:#1d1d1f;color:#fff}.mvno button.on small{color:#c7c7cc}
+.mvno button:hover:not(.on){background:#ececf0}
+.mvside .go{font-size:13.5px;color:#0066cc;font-weight:500;text-decoration:none}
+@media(max-width:700px){.mvcard{grid-template-columns:1fr}.mvbox{max-width:300px;width:100%;margin:0 auto}}
 .course.off{opacity:.62;cursor:default}.course.off:hover{transform:none;box-shadow:none}
 .locknote{background:#fff4e5;border:1px solid #f5d9a3;color:#7a4b00;border-radius:14px;padding:11px 14px;font-size:13.5px;margin:-16px 0 26px}
 .course.dark{background:#000;color:#f5f5f7}
@@ -198,6 +215,7 @@ h1{font-size:clamp(30px,4.4vw,44px);font-weight:750;letter-spacing:-.045em;line-
 
   <div id="ydBox"></div>
   <div id="nxBox"></div>
+  <div id="mvBox"></div>
 
   <div class="gcard" id="ssGuide">
     <div class="gt"><b>독해 과제 가이드</b><small>정답률이 아니라 <u>학습 과정</u>으로 검사해요 · A+ 받는 법</small></div>
@@ -289,6 +307,8 @@ function render(rows){
       <p>서답형은 정답을 입력하면 바로 채점과 해설이 나와요. 틀린 문제는 오답노트에 모이고, 다른 날 다시 맞히면 빠져요.</p></div>
       <div class="foot"><div class="bar"><i style="width:${best.length ? Math.round(best.reduce((a, v) => a + v, 0) / best.length) : 0}%"></i></div><div class="stat"><span>${nr.length ? `<b>${nr.length}</b>회분 풀이${best.length ? ` · 실전 최고 평균 <b>${Math.round(best.reduce((a, v) => a + v, 0) / best.length)}</b>점` : ''}` : '아직 푼 시험이 없어요'}</span><span>${left ? `남은 오답 <b>${left}</b>` : ''}</span></div></div></a></div>`;
   } else $('nxBox').innerHTML = '';
+  /* 모의고사 영상요약: 반에 열려 있을 때만 (유튜브 재생목록 → 시험 고르고 번호 고르기) */
+  if (OPEN && OPEN.includes('mockvid')) mockVid(); else $('mvBox').innerHTML = '';
   /* 어휘요약문 BASE CAMP: 보카트리 Fundamental 수강생 누구나 (어휘요약문 반은 위 로드맵 카드로) */
   const bcOpen = !(OPEN && OPEN.includes('ydvoca')) && (!OPEN || OPEN.includes('fundamental'));
   if (bcOpen) {
@@ -362,7 +382,49 @@ function NXL(nr){
       if (lw && !L.some(e => e[1] !== 0 && e[0] > lw) && !(dn[k] && dn[k] >= lw)) n++; }); });
   return n;
 }
-function showLockNote(c){ const n = { fundamental:'Fundamental', essential:'Essential', spectrum:'Spectrum', matching:'Word Matching', grammar:'문법 STEP', gfirst:'그래머 첫단추', ydvoca:'어휘요약문 로드맵', naesin:'내신 동형모의고사' }[c]; if (!n) return;
+let MV = null;
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+async function mockVid(){
+  const box = $('mvBox');
+  if (!box.dataset.on) {
+    box.dataset.on = '1';
+    box.innerHTML = `<div class="olive" style="--ol:#C0392B;background:linear-gradient(180deg,rgba(192,57,43,.06),rgba(192,57,43,.015))"><div class="grp"><span class="olt">내신</span><b style="color:#8E2A1F">모의고사 영상요약</b><span>시험 범위 어려운 지문, 짧은 영상으로 먼저 잡기</span></div>
+      <div class="mvcard"><div class="mvbox" id="mvPlay"></div><div class="mvside"><div class="lv">YOUTUBE · SHORTS</div><h3 id="mvH">불러오는 중…</h3><p class="mvt">시험(재생목록)을 고르고, 문항 번호를 눌러 보세요.</p>
+      <div class="mvex" id="mvEx"></div><div class="mvno" id="mvNo"></div><a class="go" id="mvAll" target="_blank" rel="noopener" hidden>유튜브에서 재생목록 보기 ↗</a></div></div></div>`;
+  }
+  if (!MV) {
+    try { const r = await VT.sb.functions.invoke('hub-yt', { body: { op: 'lists' } }); if (r.error) throw r.error; MV = (r.data && r.data.lists) || []; }
+    catch (e) { try { const r = await VT.sb.from('hub_yt_lists').select('list_id,title,label,items').eq('active', true).order('sort'); MV = (r.data || []).map(x => ({ id: x.list_id, title: x.title, label: x.label, items: x.items || [] })); } catch (e2) { MV = []; } }
+    MV = MV.filter(l => l.items && l.items.length);
+  }
+  if (!MV.length) { $('mvH').textContent = '아직 올라온 영상이 없어요'; return; }
+  let cur = null; try { cur = localStorage.getItem('vt_mv_list'); } catch (e) {}
+  if (!MV.some(l => l.id === cur)) cur = MV[0].id;
+  const exLabel = (l) => l.label || (l.title || '').replace(/\s*고1\s*모의고사\s*$/, '');
+  const draw = (lid, vid) => {
+    const L = MV.find(l => l.id === lid); cur = lid; try { localStorage.setItem('vt_mv_list', lid); } catch (e) {}
+    const items = L.items.slice().sort((a, b) => ((a.no ?? 99) - (b.no ?? 99)) || (a.extra ? 1 : 0) - (b.extra ? 1 : 0));
+    $('mvEx').innerHTML = MV.map(l => `<button type="button" data-l="${l.id}" class="${l.id === lid ? 'on' : ''}">${esc(exLabel(l))}<small>${l.items.length}</small></button>`).join('');
+    $('mvH').textContent = (L.title || exLabel(L));
+    $('mvNo').innerHTML = items.map(it => `<button type="button" data-v="${it.id}" title="${esc(it.title)}">${it.no != null ? it.no + '번' : '영상'}${it.extra ? `<small>${esc(it.extra)}</small>` : ''}</button>`).join('');
+    const all = $('mvAll'); all.hidden = false; all.href = 'https://www.youtube.com/playlist?list=' + encodeURIComponent(lid);
+    const pick = (id) => {
+      const it = items.find(x => x.id === id) || items[0];
+      if (window.PIFYT) window.PIFYT.mount($('mvPlay'), { id: it.id, word: it.title, title: it.title, list: lid });
+      document.querySelectorAll('#mvNo button').forEach(b => b.classList.toggle('on', b.dataset.v === it.id));
+    };
+    pick(vid);
+  };
+  $('mvEx').onclick = (e) => { const b = e.target.closest('button[data-l]'); if (b && b.dataset.l !== cur) draw(b.dataset.l); };
+  $('mvNo').onclick = (e) => {
+    const b = e.target.closest('button[data-v]'); if (!b) return;
+    const L = MV.find(l => l.id === cur), it = L && L.items.find(x => x.id === b.dataset.v);
+    if (it && window.PIFYT) { window.PIFYT.mount($('mvPlay'), { id: it.id, word: it.title, title: it.title, list: cur }); $('mvPlay').firstChild && $('mvPlay').firstChild.click(); }
+    document.querySelectorAll('#mvNo button').forEach(x => x.classList.toggle('on', x === b));
+  };
+  draw(cur);
+}
+function showLockNote(c){ const n = { fundamental:'Fundamental', essential:'Essential', spectrum:'Spectrum', matching:'Word Matching', grammar:'문법 STEP', gfirst:'그래머 첫단추', ydvoca:'어휘요약문 로드맵', naesin:'내신 동형모의고사', mockvid:'모의고사 영상요약' }[c]; if (!n) return;
   $('lockNote').textContent = `🔒 ${n}은(는) 우리 반에서 아직 열리지 않은 코스예요. 담당 선생님께 문의해 주세요.`; $('lockNote').hidden = false; }
 function showPending(st){
   only('pending'); $('pdWho').textContent = `${st.name} · ${st.class_name} (${st.class_code})`; say('pdMsg','');

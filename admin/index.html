@@ -232,7 +232,8 @@ const COURSES = [
   { id:'grammar',     name:'문법 STEP',    c:'var(--gram)' },
   { id:'gfirst',      name:'그래머 첫단추', c:'var(--gfb)' },
   { id:'ydvoca',      name:'어휘요약문 로드맵', c:'var(--yd)' },
-  { id:'naesin',      name:'내신 동형모의고사', c:'#1B2A4A' }
+  { id:'naesin',      name:'내신 동형모의고사', c:'#1B2A4A' },
+  { id:'mockvid',     name:'모의고사 영상요약', c:'#C0392B' }
 ];
 /* 구문의 지도는 반 설정(edition)에 따라 COMPASS/BEACON 중 하나가 열림 → 코스 칩에 편을 같이 표시 */
 const EDC = { compass:{ t:'COMPASS', ko:'기본', c:'#3d7fc9' }, beacon:{ t:'BEACON', ko:'심화', c:'#cf8417' } };
@@ -420,7 +421,7 @@ function renderReport(){
   S.forEach((x,i) => { x.rk = ranked && i < nR ? i + 1 : null; x.tone = !ranked ? '' : (x.rk && x.rk <= 3 && nR >= 4) ? 'top' : ((x.rk && nR >= 4 && x.rk > Math.max(3, nR - 3)) || (mode === 'dil' && x.days > IDLE_DAYS)) ? 'low' : ''; });
   if (one) h = h.replace('<span class="sp"></span>', `<span class="seg" id="fSort">${[['dil','성실도순'],['acc','점수순'],['name','이름순']].map(([k,t]) => `<button data-k="${k}" class="${mode===k?'on':''}">${t}</button>`).join('')}</span><span class="sp"></span>`);
   const dgc = v => v >= 70 ? '#1f9d55' : v >= 40 ? '#e0a100' : '#d64545';
-  h += `<div class="tw"><table><tr><th>이름</th><th>반</th><th title="진도율 70% + 최근 학습 30%">성실도</th><th title="Word Matching·문법 STEP 완료 회차의 평균 정답률">점수</th>${COURSES.map(c => `<th style="--c:${c.c}"><span class="dot"></span>${c.name}</th>`).join('')}<th>최근 학습</th></tr>`;
+  h += `<div class="tw"><table><tr><th>이름</th><th>반</th><th title="진도율 70% + 최근 학습 30%">성실도</th><th title="Word Matching·문법 STEP 완료 회차의 평균 정답률">점수</th>${COURSES.filter(c => c.id !== 'mockvid').map(c => `<th style="--c:${c.c}"><span class="dot"></span>${c.name}</th>`).join('')}<th>최근 학습</th></tr>`;
   S.forEach(x => {
     const has = c => coursesOf(x.s).includes(c);
     const comp = edOf(x.s) === 'compass';
@@ -473,7 +474,7 @@ function renderClasses(){
     <div class="fld"><label>반 이름</label><input id="ncName" placeholder="예: 고1 영동일 A반(월금)"></div>
     <div class="fld"><label>반 코드 <span class="muted">학생이 입력하는 코드 · 영문 대문자/숫자 2~12자</span></label><div style="display:flex;gap:6px"><input id="ncCode" maxlength="12" placeholder="예: YD1A" style="text-transform:uppercase"><button class="btn sm sec" id="ncGen" type="button">자동</button></div></div>
     <div class="fld"><label>담당 선생님 <span class="muted">여러 명 선택 가능</span></label><div class="chips" id="ncT">${teachers.map(t => `<button class="chip" style="--c:#1d1d1f" data-teacher="${esc(t.email)}" type="button">${esc(t.name || t.email)}</button>`).join('')}</div></div>
-    <div class="row" style="display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:center;margin:4px 0 10px;font-size:13px"><span style="color:var(--ink2);font-weight:600;font-size:12px">수강 코스</span><div class="chips" id="ncCourses">${COURSES.map(k => `<button class="chip ${k.id === 'naesin' ? '' : 'on'}" style="--c:${cCol(k,'beacon')}" data-course="${k.id}" type="button">${cName(k,'beacon')}</button>`).join('')}</div></div>
+    <div class="row" style="display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:center;margin:4px 0 10px;font-size:13px"><span style="color:var(--ink2);font-weight:600;font-size:12px">수강 코스</span><div class="chips" id="ncCourses">${COURSES.map(k => `<button class="chip ${k.id === 'naesin' || k.id === 'mockvid' ? '' : 'on'}" style="--c:${cCol(k,'beacon')}" data-course="${k.id}" type="button">${cName(k,'beacon')}</button>`).join('')}</div></div>
     <div class="row" style="display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:center;font-size:13px"><span style="color:var(--ink2);font-weight:600;font-size:12px">구문 편</span><div class="seg ed" id="ncEd"><button data-e="compass" type="button" style="--c:${EDC.compass.c}">COMPASS 기본</button><button data-e="beacon" class="on" type="button" style="--c:${EDC.beacon.c}">BEACON 심화</button></div></div>
     <div class="foot"><button class="btn sm" id="ncGo">반 만들기</button></div><div class="msg" id="ncMsg"></div></div>`;
   $('body').innerHTML = h + '</div>';
@@ -774,7 +775,20 @@ async function renderMedia(){
   const [v, dl] = await Promise.all([ SB.from('hub_videos').select('*').eq('course', 'gfirst'),
     SB.from('hub_downloads').select('student_id,staff_email,file,created_at').order('created_at', { ascending:false }).limit(150) ]);
   const V = {}; (v.data || []).forEach(x => V[x.unit] = x);
-  let h = `<h3 style="margin:4px 0 6px;font-size:18px">그래머 첫단추 · 수업 영상</h3>
+  const yl = await SB.from('hub_yt_lists').select('list_id,title,label,sort,active,items,fetched_at,error').order('sort').order('created_at', { ascending: false });
+  const YL = yl.data || [];
+  let h = `<h3 style="margin:4px 0 6px;font-size:18px">모의고사 영상요약 · 유튜브 재생목록</h3>
+    <div class="note" style="margin:0 0 12px">'모의고사 영상요약' 코스가 열린 반(반·수강 관리)의 학습 홈에 나와요. 학생은 시험(재생목록)을 고르고 문항 번호를 눌러 봐요.<br>
+    유튜브 재생목록 주소를 붙여 넣고 추가하면 돼요. 재생목록에 영상을 더 올리면 3시간 안에 자동으로 반영되고, <b>지금 읽기</b>를 누르면 바로 반영돼요. 번호는 영상 제목의 "OO번"에서 읽어요. 순서 숫자가 작을수록 위에 보여요.</div>
+    <div class="tw" style="margin-bottom:10px"><table><tr><th>순서</th><th>표시 이름</th><th>재생목록</th><th>영상</th><th>보이기</th><th></th></tr>
+    ${YL.map(x => `<tr data-yl="${esc(x.list_id)}"><td><input class="ylsort" type="number" value="${x.sort}" style="width:56px"></td>
+      <td><input class="yllabel" value="${esc(x.label || '')}" placeholder="${esc(x.title || '')}" style="width:140px"></td>
+      <td><a href="https://www.youtube.com/playlist?list=${esc(x.list_id)}" target="_blank" rel="noopener">${esc(x.title || x.list_id)}</a>${x.error ? `<div style="color:#c62828;font-size:11.5px">읽기 실패: ${esc(x.error)}</div>` : ''}</td>
+      <td class="num">${(x.items || []).length}개<div class="muted" style="font-size:11px">${(x.items || []).map(i => i.no).filter(n => n != null).sort((a, b) => a - b).join(' · ')}</div>${x.fetched_at ? `<div class="muted" style="font-size:11px">${ago(x.fetched_at)} 읽음</div>` : ''}</td>
+      <td><input type="checkbox" class="ylact" ${x.active ? 'checked' : ''}></td>
+      <td style="white-space:nowrap"><button class="btn sm" data-ylsave>저장</button> <button class="btn sm" data-ylsync>지금 읽기</button> <button class="btn sm" data-yldel title="목록에서 빼기 (유튜브 재생목록은 그대로)">빼기</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">아직 등록한 재생목록이 없어요.</td></tr>'}</table></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px"><input id="ylUrl" placeholder="https://www.youtube.com/playlist?list=…" style="flex:1;min-width:260px"><input id="ylLabel" placeholder="표시 이름 (예: 2026년 9월)" style="width:180px"><button class="btn" id="ylAdd">재생목록 추가</button></div>
+    <h3 style="margin:4px 0 6px;font-size:18px">그래머 첫단추 · 수업 영상</h3>
     <div class="note" style="margin:0 0 12px">유튜브 링크를 붙여 넣고 저장하면 학생 단원 화면에 바로 나와요. 비워 두면 '영상 준비 중'으로 보이고, 학생은 교재 순서대로 혼자 공부해요.<br>
     장면별 시작 시간은 한 줄에 하나씩 <b>0:00 ① 영어 어순</b> 처럼 적으면 학생이 눌러서 그 부분부터 볼 수 있어요. 일부 공개 영상도 됩니다.</div>
     <div class="tw"><table><tr><th>단원</th><th>유튜브 링크</th><th>장면별 시작 시간 (선택)</th><th></th></tr>
@@ -788,6 +802,26 @@ async function renderMedia(){
       return `<tr><td>${st ? `<b>${esc(st.name)}</b> <span class="muted">${esc(st.last4)}</span>` : `<span class="muted">${esc(d.staff_email || '선생님')}</span>`}</td><td class="muted">${st ? esc(clsOf(st.class_code).name) : '—'}</td><td>${esc(fileLabel(d.file))}</td><td class="muted">${new Date(d.created_at).toLocaleString('ko-KR')}</td></tr>`; }).join('')}</table></div>`
     : '<div class="empty">아직 내려받은 기록이 없어요.</div>';
   $('body').innerHTML = h;
+  const ylSync = async (id) => { const r = await SB.functions.invoke('hub-yt', { body: { op: 'refresh', list_id: id } }); if (r.error) throw r.error; return r.data; };
+  $('ylAdd').onclick = async () => {
+    const raw = $('ylUrl').value.trim(), m = raw.match(/[?&]list=([A-Za-z0-9_-]+)/) || raw.match(/^([A-Za-z0-9_-]{10,64})$/);
+    if (!m) return toast('유튜브 재생목록 주소(…playlist?list=…)를 붙여 넣어 주세요.');
+    const sort = YL.length ? Math.min(...YL.map(x => x.sort)) - 1 : 1;
+    const { error } = await SB.from('hub_yt_lists').upsert({ list_id: m[1], label: $('ylLabel').value.trim() || null, sort, active: true });
+    if (error) return toast(errMsg(error));
+    toast('추가했어요. 영상 목록을 읽는 중…');
+    try { await ylSync(m[1]); } catch (e) { toast('추가는 됐는데 영상 목록을 아직 못 읽었어요. 잠시 뒤 "지금 읽기"를 눌러 주세요.'); }
+    renderMedia();
+  };
+  document.querySelectorAll('tr[data-yl]').forEach(tr => {
+    const id = tr.dataset.yl;
+    tr.querySelector('[data-ylsave]').onclick = async () => {
+      const { error } = await SB.from('hub_yt_lists').update({ label: tr.querySelector('.yllabel').value.trim() || null, sort: Number(tr.querySelector('.ylsort').value) || 0, active: tr.querySelector('.ylact').checked }).eq('list_id', id);
+      if (error) return toast(errMsg(error)); toast('저장했어요.'); renderMedia();
+    };
+    tr.querySelector('[data-ylsync]').onclick = async (e) => { e.target.disabled = true; try { await ylSync(id); toast('다시 읽었어요.'); } catch (er) { toast('읽지 못했어요: ' + errMsg(er)); } renderMedia(); };
+    tr.querySelector('[data-yldel]').onclick = async () => { if (!confirm('이 재생목록을 학습 홈에서 뺄까요? (유튜브 재생목록은 그대로예요)')) return; const { error } = await SB.from('hub_yt_lists').delete().eq('list_id', id); if (error) return toast(errMsg(error)); renderMedia(); };
+  });
   document.querySelectorAll('[data-save]').forEach(b => b.onclick = async () => {
     const tr = b.closest('tr'), url = tr.querySelector('.vin').value.trim(), ch = tr.querySelector('.vch').value.trim();
     if (url && !/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)[\w-]{11}|^[\w-]{11}$/.test(url)) return toast('유튜브 링크를 확인해 주세요.');
