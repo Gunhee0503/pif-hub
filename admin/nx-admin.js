@@ -18,7 +18,7 @@ async function renderNX(){
   ]) : [{ data: [] }, { data: [] }];
   const R = (pr.data || []).map(r => (r.data = NX.fix(r.data), r)), REV = {}; (rv.data || []).forEach(r => REV[r.key] = r.ok);
   const per = s => R.filter(r => r.student_id === s.id), rowOf = (s, id) => R.find(r => r.student_id === s.id && r.unit_id === 'mk-' + id);
-  const exT = id => { const e = EX.find(x => x.id === id); return e ? ((/(\d+)회/.exec(e.title) || [])[1] || '') + '회' : id; };
+  const exT = id => { const e = EX.find(x => x.id === id); return e ? (/파이널/.test(e.title) ? '파이널 ' : '') + ((/(\d+)회/.exec(e.title) || [])[1] || '') + '회' : id; };
   /* 확인 요청 */
   const Q = [];
   S.forEach(s => per(s).forEach(r => { const id = r.unit_id.slice(3); Object.keys(r.data.cl).forEach(cid => { if (!(cid in REV)) Q.push({ s, id, cid, c: r.data.cl[cid] }); }); }));

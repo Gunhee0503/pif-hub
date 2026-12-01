@@ -42,17 +42,20 @@
   NX.parts = function (q) {          // 서답형 칸 이름
     if (q.kind === 'blank') return q.blanks.map(function (b) { return NX.bk(b.k); });
     if (q.kind === 'fix') return q.fix.map(function (_, i) { return '어법 ' + (i + 1); });
+    if (q.kind === 'pick') return q.pick.map(function () { return '단어'; });
     return q.wrong.map(function (_, i) { return '오류 ' + (i + 1); });
   };
   NX.answerText = function (q) {      // 정답 글
     if (q.kind === 'blank') return q.blanks.map(function (b) { return NX.bk(b.k) + ' ' + b.acc.join(' / '); });
     if (q.kind === 'fix') return q.fix.map(function (f) { return f.w + ' → ' + f.c.join(' / '); });
+    if (q.kind === 'pick') return q.pick.slice();
     return q.wrong.map(function (w) { return NX.CIRC[w.n - 1] + ' ' + w.w + (w.c ? ' (→ ' + w.c + ')' : ''); });
   };
   NX.myText = function (q, a) {
     a = a || [];
     if (q.kind === 'blank') return q.blanks.map(function (b, i) { return NX.bk(b.k) + ' ' + (a[i] || '—'); });
     if (q.kind === 'fix') return q.fix.map(function (_, i) { var r = a[i] || []; return (r[0] || '—') + ' → ' + (r[1] || '—'); });
+    if (q.kind === 'pick') return q.pick.map(function (_, i) { return a[i] || '—'; });
     return q.wrong.map(function (_, i) { var r = a[i] || []; return (r[0] ? NX.CIRC[r[0] - 1] : '—') + ' ' + (r[1] || '—'); });
   };
   /* 서답형 채점 → { got, max, ok, parts:[bool], hit:[학생 칸 i → 맞춘 정답 j] } */
@@ -77,6 +80,10 @@
         }
         return false;
       });
+    } else if (q.kind === 'pick') {     // <보기>에서 고른 단어들: 순서 무관, 모두 맞아야 점수
+      var mine = a.map(norm).filter(Boolean);
+      res.parts = q.pick.map(function (w) { return mine.indexOf(norm(w)) >= 0; });
+      if (mine.length > q.pick.length) res.parts = res.parts.map(function () { return false; });
     } else {
       var used2 = {};
       res.parts = q.wrong.map(function (w) {
@@ -87,8 +94,10 @@
         return false;
       });
     }
-    var each = pts / res.parts.length;
-    res.got = NX.r1(res.parts.filter(Boolean).length * each);
+    var nOK = res.parts.filter(Boolean).length, nX = res.parts.length - nOK;
+    if (q.kind === 'pick') res.got = nX ? 0 : pts;                                   // 부분 점수 없음
+    else if (q.ded) res.got = Math.max(0, pts - nX * q.ded);                          // 모두 맞아야 만점, 오답 1개당 감점
+    else res.got = NX.r1(nOK * pts / res.parts.length);
     res.ok = res.parts.every(Boolean);
     return res;
   };
@@ -150,11 +159,12 @@
         if (bl && bl.first) { var pre = o.hint === false ? '' : bl.first, bx = '';
           for (var j = 0; j < bl.len - pre.length; j++) bx += '<u></u>';
           return '<div class="ln"><b>' + e(p) + '</b><span class="bx">' + (pre ? '<u class="f">' + e(pre) + '</u>' : '') + bx + '</span></div>'; }
+        if (q.kind === 'pick') return '<div class="ln"><b>' + (i + 1) + '</b><span></span></div>';
         return q.kind === 'blank' ? '<div class="ln"><b>' + e(p) + '</b><span></span></div>'
           : q.kind === 'fix' ? '<div class="ln"><b>' + e(p) + '</b><span></span><i>→</i><span></span></div>'
           : '<div class="ln"><b>' + e(p) + '</b><em>번호</em><span class="sm"></span><em>틀린 단어</em><span></span></div>';
       }).join('');
-      return '<div class="q"><div class="qh"><span class="n">' + (i + 1) + '</span><span class="src">' + e(it.exam.title.replace(/^.*모의고사\s*/, '')) + ' · ' + NX.label(it.key) +
+      return '<div class="q"><div class="qh"><span class="n">' + (i + 1) + '</span><span class="src">' + e((/파이널/.test(it.exam.title) ? '파이널 ' : '') + it.exam.title.replace(/^.*모의고사\s*/, '')) + ' · ' + NX.label(it.key) +
         (q.type ? ' · ' + e(q.type) : '') + ' · ' + e(q.pts) + '점' + (it.n ? ' · 틀린 횟수 ' + it.n : '') + '</span></div>' +
         q.img.map(function (s) { return '<img src="' + s + '">'; }).join('') + '<div class="ans">' + lines + '</div></div>';
     }).join('');

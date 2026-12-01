@@ -19,7 +19,8 @@ function paintBox(inp){
 function toast(t, ms){ const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('on'), ms || 2600); }
 const getD = id => { const u = 'mk-' + id; if (!P[u]) P[u] = { unit_id: u, data: NX.blank() }; P[u].data = NX.fix(P[u].data); return P[u].data; };
 const examOf = id => EXAMS.find(e => e.id === id);
-const shortT = e => (e.title || '').replace(/^.*모의고사\s*/, '') || e.id;
+const series = e => (e.title || '').replace(/^영동일고\s*/, '').replace(/\s*\d+회$/, '') || '동형모의고사';
+const shortT = e => { const n = (/(\d+)회$/.exec(e.title || '') || [])[1], sn = series(e); return n ? (/파이널/.test(sn) ? '파이널 ' : '') + n + '회' : e.id; };
 const saveT = {};
 function save(id, now){
   clearTimeout(saveT[id]);
@@ -84,8 +85,13 @@ function viewHome(){
     <div class="row"><a class="b ac" href="#/c/sa/all" ${sa ? '' : 'aria-disabled="true" style="opacity:.45;pointer-events:none"'}>서답형 오답 풀기</a>
       <a class="b main" href="#/c/mc/all" ${mc ? '' : 'aria-disabled="true" style="opacity:.45;pointer-events:none"'}>객관식 오답 풀기</a>
       <a class="b" href="#/n">오답노트 보기</a></div></div>
-  <div class="sec"><b>EXAMS</b><span>회차를 골라 풀어요 · 실전은 ${esc(EXAMS[0].minutes || 50)}분</span></div><div class="grid">`;
-  EXAMS.forEach((e, i) => {
+  `;
+  /* 시리즈별로 묶기 (예: 기말 파이널 동형모의고사 · 기말 중간점검 모의고사) — 나중에 올린 시리즈가 위 */
+  const G = [];
+  EXAMS.forEach(e => { const sn = series(e); let g = G.find(x => x.sn === sn); if (!g) G.push(g = { sn, list: [], top: 0 }); g.list.push(e); g.top = Math.max(g.top, e.sort || 0); });
+  G.sort((a, b) => b.top - a.top);
+  G.forEach(g => { h += `<div class="sec"><b>${esc(g.sn)}</b><span>${g.list.length}회 · 실전은 ${esc(g.list[0].minutes || 50)}분</span></div><div class="grid">`;
+  g.list.forEach((e, i) => {
     const d = getD(e.id), b = NX.best(d, REV), na = d.att.length, last = d.att[na - 1];
     const ne = N.filter(x => x.ex === e.id), nsa = ne.filter(x => x.key[0] === 's').length;
     const draft = ['full', 'mc', 'sa'].filter(m => DR.has(e.id, m)), half = d.att.some(a => a.mode === 'sa' && !a.x && Object.keys(a.a || {}).length < (e.n_sa || 10));
@@ -96,7 +102,7 @@ function viewHome(){
       <div class="bt"><a class="b main" href="#/x/${e.id}/full">실전<small>${esc(e.minutes || 50)}분 · 전체</small></a><a class="b" href="#/x/${e.id}/mc">객관식만<small>${e.n_mc || ''}문항</small></a><a class="b" href="#/x/${e.id}/sa">서답형만<small>바로 채점</small></a></div>
       ${last ? `<a class="last" href="#/r/${e.id}/${na - 1}">지난 결과 · <b>${({ full: '실전', mc: '객관식', sa: '서답형' })[last.mode] || ''} ${NX.attScore(d, last, REV)}</b>/${last.mx}점 · ${new Date(last.at).toLocaleDateString('ko-KR')} ›</a>` : ''}</div>`;
   });
-  h += '</div>';
+  h += '</div>'; });
   $app.innerHTML = h; bindHow();
   try { if (!localStorage.getItem('nx_notice_v1')) howPop(); } catch (x) {}
 }
@@ -123,14 +129,19 @@ function saIns(q, a, res){
     const typed = (pre && full.toLowerCase().startsWith(pre.toLowerCase()) ? full.slice(pre.length) : full).slice(0, n);
     h += `<div class="r"><b>(${b.k})</b><div class="lbx ${cls(i)} ${b.len >= 13 ? 'sm' : ''}">${pre ? `<span class="c f">${esc(pre)}</span>` : ''}${Array.from({ length: n }, (_, j) => `<span class="c">${esc(typed[j] || '')}</span>`).join('')}
       <input data-i="${i}" data-pre="${esc(pre)}" maxlength="${n}" ${IA} value="${esc(typed)}" ${D0} aria-label="(${b.k}) ${b.len}글자${pre ? ', ' + esc(pre) + '로 시작' : ''}"></div></div>`; });
+  else if (q.kind === 'pick') q.pick.forEach((_, i) => {
+    h += `<div class="r"><b>${i + 1}</b><input data-i="${i}" ${IA} class="${lock ? (NX.norm(a[i]) && q.pick.some(w => NX.norm(w) === NX.norm(a[i])) ? 'ok' : 'bad') : ''}" value="${esc(a[i] || '')}" placeholder="<보기>의 단어" ${D0}></div>`; });
   else if (q.kind === 'fix') q.fix.forEach((_, i) => { const r = a[i] || [];
     h += `<div class="r"><b>${CIRC[i]}</b><input data-i="${i}" data-j="0" ${IA} value="${esc(r[0] || '')}" placeholder="틀린 부분" ${D0}><i>→</i><input data-i="${i}" data-j="1" ${IA} value="${esc(r[1] || '')}" placeholder="고친 것" ${D0}></div>`; });
   else q.wrong.forEach((_, i) => { const r = a[i] || [];
     h += `<div class="r"><b>오류 ${i + 1}</b><select data-i="${i}" data-j="0" ${D0}><option value="">번호</option>${CIRC.map((c, k) => `<option value="${k + 1}" ${+r[0] === k + 1 ? 'selected' : ''}>${c}</option>`).join('')}</select><input data-i="${i}" data-j="1" ${IA} value="${esc(r[1] || '')}" placeholder="틀린 단어" ${D0}></div>`; });
-  return h + '</div>' + (q.kind === 'fix' ? '<div class="note" style="margin-top:8px">틀린 부분 4곳을 찾아 고쳐 쓰세요. 순서는 상관없어요.</div>' : '');
+  return h + '</div>' + (q.kind === 'fix' ? '<div class="note" style="margin-top:8px">틀린 부분 4곳을 찾아 고쳐 쓰세요. 순서는 상관없어요.</div>'
+    : q.kind === 'pick' ? `<div class="note" style="margin-top:8px">어디에도 들어갈 수 없는 단어 ${q.pick.length}개를 쓰세요. 순서는 상관없고, ${q.pick.length}개 모두 맞아야 점수가 있어요.</div>`
+    : q.ded ? '<div class="note" style="margin-top:8px">빈칸이 모두 맞아야 만점이고, 틀린 빈칸 1개마다 1점씩 깎여요.</div>' : '');
 }
 function readSA(card, q){
   if (q.kind === 'blank') return q.blanks.map((_, i) => { const el = card.querySelector(`.ins [data-i="${i}"]`); return el && el.value ? (el.dataset.pre || '') + el.value : ''; });
+  if (q.kind === 'pick') return q.pick.map((_, i) => { const el = card.querySelector(`.ins [data-i="${i}"]`); return el ? el.value : ''; });
   const n = q.kind === 'fix' ? q.fix.length : q.wrong.length, out = [];
   for (let i = 0; i < n; i++) { const a = card.querySelector(`.ins [data-i="${i}"][data-j="0"]`), b = card.querySelector(`.ins [data-i="${i}"][data-j="1"]`);
     out.push([q.kind === 'wrong' ? (+a.value || '') : a.value, b.value]); }
