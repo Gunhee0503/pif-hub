@@ -18,7 +18,9 @@ async function renderNX(){
   ]) : [{ data: [] }, { data: [] }];
   const R = (pr.data || []).map(r => (r.data = NX.fix(r.data), r)), REV = {}; (rv.data || []).forEach(r => REV[r.key] = r.ok);
   const per = s => R.filter(r => r.student_id === s.id), rowOf = (s, id) => R.find(r => r.student_id === s.id && r.unit_id === 'mk-' + id);
-  const exT = id => { const e = EX.find(x => x.id === id); return e ? (/파이널/.test(e.title) ? '파이널 ' : '') + ((/(\d+)회/.exec(e.title) || [])[1] || '') + '회' : id; };
+  const exT = id => { const e = EX.find(x => x.id === id); if (!e) return esc(id);   // 파이널(전범위) 버건디 · 중간점검(진도 범위) 청록
+    const fin = /파이널/.test(e.title), mid = /중간점검/.test(e.title), n = ((/(\d+)회/.exec(e.title) || [])[1] || '') + '회';
+    return fin || mid ? `<span style="color:${fin ? '#9B2C3B' : '#1D8A73'};font-weight:700">${fin ? '파이널' : '중간점검'} ${n}</span>` : n; };
   /* 확인 요청 */
   const Q = [];
   S.forEach(s => per(s).forEach(r => { const id = r.unit_id.slice(3); Object.keys(r.data.cl).forEach(cid => { if (!(cid in REV)) Q.push({ s, id, cid, c: r.data.cl[cid] }); }); }));

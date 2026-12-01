@@ -164,7 +164,7 @@
           : q.kind === 'fix' ? '<div class="ln"><b>' + e(p) + '</b><span></span><i>→</i><span></span></div>'
           : '<div class="ln"><b>' + e(p) + '</b><em>번호</em><span class="sm"></span><em>틀린 단어</em><span></span></div>';
       }).join('');
-      return '<div class="q"><div class="qh"><span class="n">' + (i + 1) + '</span><span class="src">' + e((/파이널/.test(it.exam.title) ? '파이널 ' : '') + it.exam.title.replace(/^.*모의고사\s*/, '')) + ' · ' + NX.label(it.key) +
+      return '<div class="q"><div class="qh"><span class="n">' + (i + 1) + '</span><span class="src">' + e((/파이널/.test(it.exam.title) ? '파이널 ' : /중간점검/.test(it.exam.title) ? '중간점검 ' : '') + it.exam.title.replace(/^.*모의고사\s*/, '')) + ' · ' + NX.label(it.key) +
         (q.type ? ' · ' + e(q.type) : '') + ' · ' + e(q.pts) + '점' + (it.n ? ' · 틀린 횟수 ' + it.n : '') + '</span></div>' +
         q.img.map(function (s) { return '<img src="' + s + '">'; }).join('') + '<div class="ans">' + lines + '</div></div>';
     }).join('');

@@ -20,7 +20,13 @@ function toast(t, ms){ const el = document.getElementById('toast'); el.textConte
 const getD = id => { const u = 'mk-' + id; if (!P[u]) P[u] = { unit_id: u, data: NX.blank() }; P[u].data = NX.fix(P[u].data); return P[u].data; };
 const examOf = id => EXAMS.find(e => e.id === id);
 const series = e => (e.title || '').replace(/^영동일고\s*/, '').replace(/\s*\d+회$/, '') || '동형모의고사';
-const shortT = e => { const n = (/(\d+)회$/.exec(e.title || '') || [])[1], sn = series(e); return n ? (/파이널/.test(sn) ? '파이널 ' : '') + n + '회' : e.id; };
+/* 시리즈 색: 파이널(전범위) = 버건디 · 중간점검(학원 진도 범위) = 청록 */
+const SER = e => { const t = (e && e.title) || '';
+  return /파이널/.test(t) ? { k: 'fin', nm: '파이널', badge: '전범위', desc: '기말 시험 범위 전체에서 출제 · 시험 직전 실전 마무리용' }
+    : /중간점검/.test(t) ? { k: 'mid', nm: '중간점검', badge: '진도 범위', desc: '학원 수업 진도까지만 출제 · 배운 데까지 점검용' }
+    : { k: 'etc', nm: '', badge: '', desc: '' }; };
+const shortT = e => { const n = (/(\d+)회$/.exec((e && e.title) || '') || [])[1], nm = SER(e).nm; return n ? (nm ? nm + ' ' : '') + n + '회' : (e && e.id) || ''; };
+const serTag = e => `<span class="pill s-${SER(e).k}">${esc(shortT(e))}</span>`;
 const saveT = {};
 function save(id, now){
   clearTimeout(saveT[id]);
@@ -90,7 +96,8 @@ function viewHome(){
   const G = [];
   EXAMS.forEach(e => { const sn = series(e); let g = G.find(x => x.sn === sn); if (!g) G.push(g = { sn, list: [], top: 0 }); g.list.push(e); g.top = Math.max(g.top, e.sort || 0); });
   G.sort((a, b) => b.top - a.top);
-  G.forEach(g => { h += `<div class="sec"><b>${esc(g.sn)}</b><span>${g.list.length}회 · 실전은 ${esc(g.list[0].minutes || 50)}분</span></div><div class="grid">`;
+  G.forEach(g => { const si = SER(g.list[0]);
+    h += `<div class="sbox s-${si.k}"><div class="sbh"><b>${esc(g.sn)}</b>${si.badge ? `<span class="sbb">${si.badge}</span>` : ''}<span class="sbn">${g.list.length}회 · 실전 ${esc(g.list[0].minutes || 50)}분</span></div>${si.desc ? `<p class="sbd">${si.desc}</p>` : ''}<div class="grid">`;
   g.list.forEach((e, i) => {
     const d = getD(e.id), b = NX.best(d, REV), na = d.att.length, last = d.att[na - 1];
     const ne = N.filter(x => x.ex === e.id), nsa = ne.filter(x => x.key[0] === 's').length;
@@ -102,7 +109,7 @@ function viewHome(){
       <div class="bt"><a class="b main" href="#/x/${e.id}/full">실전<small>${esc(e.minutes || 50)}분 · 전체</small></a><a class="b" href="#/x/${e.id}/mc">객관식만<small>${e.n_mc || ''}문항</small></a><a class="b" href="#/x/${e.id}/sa">서답형만<small>바로 채점</small></a></div>
       ${last ? `<a class="last" href="#/r/${e.id}/${na - 1}">지난 결과 · <b>${({ full: '실전', mc: '객관식', sa: '서답형' })[last.mode] || ''} ${NX.attScore(d, last, REV)}</b>/${last.mx}점 · ${new Date(last.at).toLocaleDateString('ko-KR')} ›</a>` : ''}</div>`;
   });
-  h += '</div>'; });
+  h += '</div></div>'; });
   $app.innerHTML = h; bindHow();
   try { if (!localStorage.getItem('nx_notice_v1')) howPop(); } catch (x) {}
 }
@@ -350,7 +357,7 @@ async function viewNotes(type){
   if (!N.length && !G.length) h += '<div class="empty">아직 틀린 문제가 없어요.<br>시험을 풀면 틀린 문제가 여기 모여요.</div>';
   EXAMS.forEach(e => {
     const n = N.filter(x => x.ex === e.id), g = G.filter(x => x.ex === e.id); if (!n.length && !g.length) return;
-    h += `<div class="nl"><h3>${esc(shortT(e))} · 남은 ${n.length}</h3>`;
+    h += `<div class="nl"><h3 class="s-${SER(e).k}">${esc(shortT(e))} · 남은 ${n.length}</h3>`;
     n.forEach(x => h += `<div class="ni"><div class="w"><b>${NX.label(x.key)}</b>${x.st.pend ? '<span class="tag wait">확인 중</span>' : ''}<small>틀린 횟수 ${x.st.wrong} · 마지막으로 틀린 날 ${x.st.lw.slice(5).replace('-', '/')}${x.st.sameDayOK ? ' · 오늘 맞힘 → 다른 날 한 번 더' : ''}</small></div><button class="b sm" data-out="${e.id}|${x.key}">다 외웠어요 · 빼기</button></div>`);
     g.forEach(x => h += `<div class="ni out"><div class="w"><b>${NX.label(x.key)}</b><small>${x.st.grad ? '🎓 다른 날 다시 맞혀서 졸업' : '직접 뺐어요'}</small></div>${x.st.self ? `<button class="b sm gh" data-back="${e.id}|${x.key}">되돌리기</button>` : ''}</div>`);
     h += '</div>';
@@ -386,7 +393,7 @@ async function viewCum(type, scope, withToday){
     <div class="banner">${N.length}문항 · 한 문제씩 풀고 <b>정답 확인</b>을 눌러요. 틀린 날이 아닌 <b>다른 날</b> 맞히면 오답노트에서 빠져요.${!withToday && TD.length ? `<br>오늘 이미 푼 ${TD.length}문항은 빼고 보여줘요. <a href="#/c/${type}/${scope}/today" style="font-weight:700">같이 보기</a>` : ''}</div>
     <div class="flt">${[['sa', '서답형'], ['mc', '객관식'], ['all', '전체']].map(([k, t]) => `<button data-t="${k}" class="${k === type ? 'on' : ''}">${t}</button>`).join('')}<button id="prt" style="margin-left:auto">인쇄</button></div>`;
   N.forEach((x, i) => { const ex = EXC[x.ex], q = NX.item(ex, x.key);
-    h += `<div class="q" data-ex="${x.ex}" data-key="${x.key}">${qHead(q, x.key, `<span class="pill ac">${esc(shortT(examOf(x.ex)))} · 틀린 ${x.st.wrong}번</span>`)}${imgs(q)}
+    h += `<div class="q" data-ex="${x.ex}" data-key="${x.key}">${qHead(q, x.key, `${serTag(examOf(x.ex))}<span class="pill ac">틀린 ${x.st.wrong}번</span>`)}${imgs(q)}
       ${x.key[0] === 'm' ? mcOpts() : saIns(q)}<div class="chk"><button class="b main sm" data-check>정답 확인</button><button class="b sm gh" data-out>다 외웠어요 · 빼기</button></div></div>`; });
   $app.innerHTML = h;
   let pickMC = {};
