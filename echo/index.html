@@ -142,7 +142,7 @@ a{color:inherit}
     </div>
     <div class="list">
       <div id="exSec" hidden>
-        <div class="lh"><h2>내신 서술형</h2><span>학교 시험 대비 주요 구문</span></div>
+        <div class="lh"><h2>내신 영작서술형</h2><span>학교 시험 대비 주요 구문</span></div>
         <div id="exams" class="exams"></div>
       </div>
       <div class="lh"><h2 id="hClass">우리 반 수업</h2><span>최근 수업부터</span></div>
@@ -252,9 +252,9 @@ async function openSet(key){
   $('vHome').hidden = true; $('vPlay').hidden = false; scrollTo(0, 0);
   $('chunks').innerHTML = '<div class="empty">불러오는 중…</div>';
   const isSet = key === 'all' || key === 'star', xid = key.startsWith('x:') ? key.slice(2) : null;
-  S.exam = xid ? (HOME && HOME.exams || []).find((x) => x.id === xid) || { id: xid, label: '내신 서술형' } : null;
+  S.exam = xid ? (HOME && HOME.exams || []).find((x) => x.id === xid) || { id: xid, label: '내신 영작서술형' } : null;
   S.lesson = (isSet || xid) ? null : (HOME && HOME.lessons || []).find((l) => l.id === key) || null;
-  $('pSub').textContent = S.exam ? `내신 서술형 · ${S.exam.label}` : isSet ? (key === 'all' ? '배운 문장 전체' : '별표 문장') : S.lesson ? `${fmtDate(S.lesson.lesson_date)} · ${S.lesson.title}` : '수업';
+  $('pSub').textContent = S.exam ? `내신 영작서술형 · ${S.exam.label}` : isSet ? (key === 'all' ? '배운 문장 전체' : '별표 문장') : S.lesson ? `${fmtDate(S.lesson.lesson_date)} · ${S.lesson.title}` : '수업';
   try {
     const r = await call('lesson', xid ? { exam: xid } : isSet ? { set: key } : { id: key });
     S.list = r.sentences || []; S.nums = r.numbers || []; S.intro = r.intro || null; S.introDone = false;
