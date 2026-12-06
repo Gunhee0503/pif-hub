@@ -92,14 +92,14 @@
     border-radius:6px;padding:16px 18px;background:rgba(184,137,59,.05)}
   .root-story .rs-title{font-family:'Fraunces',serif;font-weight:900;font-size:17px;
     color:var(--ink);margin-bottom:12px;letter-spacing:-.3px}
-  /* Paperlogy (1강 핵심 이미지 글) */
+  /* Paperlogy (모든 강 핵심 이미지 설명 글) */
   @font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-display:swap}
   @font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
   @font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');font-weight:700;font-display:swap}
-  .root-story.pl,.root-story.pl .rs-title{font-family:'Paperlogy',sans-serif}
-  .root-story.pl{font-size:14px;line-height:1.85;letter-spacing:-.1px}
-  .root-story.pl .rs-title{font-weight:700;font-size:18px}
-  .root-story.pl b{font-weight:700}
+  .root-story,.root-story .rs-title{font-family:'Paperlogy',sans-serif}
+  .root-story{font-size:14px !important;line-height:1.85 !important;letter-spacing:-.1px}
+  .root-story .rs-title{font-weight:700 !important;font-size:18px !important}
+  .root-story b{font-weight:700}
   .root-story p{margin:0 0 11px}
   .root-story p:last-child{margin-bottom:0}
   .root-story b{color:var(--ink);font-weight:700}
@@ -1112,7 +1112,7 @@
         <div class="evo-title" id="evoTitle">한 어원 → 여섯 갈래로 진화</div>
         <div class="evo-grid" id="evoGrid"></div>
 
-        <div class="tree-hint">▴ 뿌리에서 솟은 가지를 눌러 단어를 펼치세요 ▴</div>
+        <div class="tree-hint">▴ 갈래 카드를 눌러 단어를 펼치세요 ▴</div>
 
         <div class="concept-cta" id="conceptCta" onclick="startClassify()">
           <div class="cc-must">REQUIRED · 필수 관문</div>
@@ -1128,7 +1128,7 @@
           ↺ 인트로 다시보기
         </button>
       </div>
-      <svg class="tree" id="treeSvg" viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg"></svg>
+      <svg class="tree" id="treeSvg" style="display:none" viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg"></svg>
     </div>
   </section>
 
@@ -2908,8 +2908,6 @@ function applyLessonMeta(){
   const rs=document.getElementById('rootStory');
   if(rs && DATA){
     const rootCap = (LESSON().root||'').replace(/-$/,'‑');
-    rs.classList.toggle('pl', isLesson1);
-    const tsv=document.getElementById('treeSvg'); if(tsv) tsv.style.display = isLesson1 ? 'none' : '';  /* 1강은 아래 파생 나무 그림 없음 */
     if(isLesson1){
       /* 1강 핵심 이미지 글 (Paperlogy) */
       rs.innerHTML = `<div class="rs-title">Per‑의 핵심 이미지</div>
