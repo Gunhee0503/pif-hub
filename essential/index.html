@@ -2909,6 +2909,7 @@ function applyLessonMeta(){
   if(rs && DATA){
     const rootCap = (LESSON().root||'').replace(/-$/,'‑');
     rs.classList.toggle('pl', isLesson1);
+    const tsv=document.getElementById('treeSvg'); if(tsv) tsv.style.display = isLesson1 ? 'none' : '';  /* 1강은 아래 파생 나무 그림 없음 */
     if(isLesson1){
       /* 1강 핵심 이미지 글 (Paperlogy) */
       rs.innerHTML = `<div class="rs-title">Per‑의 핵심 이미지</div>
