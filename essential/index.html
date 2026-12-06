@@ -73,6 +73,20 @@
   .root-en{font-family:'Space Mono',monospace;font-size:12px;color:#7a6a52;
     letter-spacing:2px;margin-top:8px}
   .root-ko{font-size:15px;color:var(--ink);margin-top:10px;font-weight:700}
+  /* 강의 영상 (관리자 영상·자료 탭에서 강마다 링크 저장) */
+  .lec{margin:16px 16px 0;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--paper2);padding:12px 12px 10px}
+  .lec-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 9px}
+  .lec-h b{font-family:'Fraunces',serif;font-weight:900;font-size:15px;color:var(--ink);letter-spacing:-.2px}
+  .lec-h span{font-size:11.5px;color:#7a6a52}
+  .lec-v{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}
+  .lec-v button{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:#000 center/cover no-repeat}
+  .lec-v button i{position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;border-radius:13px;background:rgba(255,0,0,.92);display:flex;align-items:center;justify-content:center}
+  .lec-v button i:after{content:'';border-left:17px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+  .lec-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .lec-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .lec-ch button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer}
+  .lec-ch button b{font-family:'Fraunces',serif;color:var(--gold);margin-right:5px}
+  .lcard-vid{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:#b02a2a;letter-spacing:.2px}
   .root-story{font-size:12.5px;line-height:1.9;color:#5c4e3c;margin:16px 16px 0;
     text-align:left;border:1px solid var(--line);border-left:3px solid var(--gold);
     border-radius:6px;padding:16px 18px;background:rgba(184,137,59,.05)}
@@ -1135,6 +1149,8 @@
           <p>그래서 perfect도 단순히 "부분적으로 잘하는" 것이 아니라, <mark>처음부터 끝까지 빠짐없이 완성된</mark> → <mark>전체적으로 완벽한</mark> 이라는 의미가 되었다.</p>
         </div>
 
+        <div class="lec" id="lecBox" hidden></div>
+
         <div class="evo-title" id="evoTitle">한 어원 → 여섯 갈래로 진화</div>
         <div class="evo-grid" id="evoGrid"></div>
 
@@ -1298,6 +1314,34 @@ const LESSON3_DATA = {"course": "보카트리 Essential", "level": "Intermediate
 const LESSON3_BRIDGE2 = [{"w": "contain", "pos": "v.", "mean": "포함하다, 함유하다", "derive": "함께 + 잡고 있다 → 함께 안에 담고 있다 → 포함하다", "root": "tain 'to hold' 잡다·담다", "ex": "container(컨테이너·담는 통), content(안에 든 것·내용물)"}, {"w": "content", "pos": "n. / a.", "mean": "내용물 / 만족하는", "derive": "함께 + 담겨 있는 → 안에 든 것 → 내용물 / 그것에 만족하는", "root": "tent (held) 잡힌·담긴 (tain의 과거분사형)", "ex": "contain(포함하다), discontent(불만)"}, {"w": "entertain", "pos": "v.", "mean": "즐겁게 하다, (감정을) 품다", "derive": "사이에·상호간에 + 잡다 → 사람들을 사이에 묶어 잡아두다 → 즐겁게 해주다", "root": "inter-(사이에) + tain 'to hold'", "ex": "entertainment(오락·접대), interest(사이에 묶어 두는 흥미)"}, {"w": "maintain", "pos": "v.", "mean": "유지하다, 보수하다, 주장하다", "derive": "손으로 + 잡고 있다 → 손으로 계속 붙잡다 → 같은 수준으로 유지하다", "root": "manus(손) + tain 'to hold'", "ex": "manual(손으로 하는·설명서), manuscript(손글씨 원고), manage(손으로 다루다)"}, {"w": "retain", "pos": "v.", "mean": "(계속) 보유[간직]하다", "derive": "뒤로 + 잡다 → 뒤로 끌어당겨 놓치지 않다 → 계속 보유·간직하다", "root": "re-(뒤로) + tain 'to hold'", "ex": "retention(보유·기억), remain(뒤에 남다), reserve(따로 두다)"}, {"w": "sustain", "pos": "v.", "mean": "지탱하다, 지속시키다", "derive": "아래에서 + 잡다 → 아래에서 떠받쳐 잡고 있다 → 지탱·지속하다", "root": "sub-(아래) + tain 'to hold'", "ex": "subway(지하철), submarine(잠수함), substance(아래서 받치는 본질)"}, {"w": "abstain", "pos": "v.", "mean": "자제하다, 삼가다", "derive": "떨어져 + 잡다 → 자신으로부터 떼어 두고 잡다 → 자제·삼가다", "root": "abs-(ab-, ~로부터 떨어져) + tain 'to hold'", "ex": "absent(떨어져 있는·결석한), abstract(끌어낸·추상적인), absolve(풀어 떼다)"}, {"w": "detain", "pos": "v.", "mean": "구금하다, 지체시키다", "derive": "떨어뜨려 + 잡다 → 이동을 못 하게 떼어 잡아두다 → 구금·지체시키다", "root": "de-(떨어져·따로) + tain 'to hold'", "ex": "detention(구금·방과 후 학교에 남게 함), depart(떠나다·떨어지다)"}, {"w": "attain", "pos": "v.", "mean": "(노력 끝에) 이루다, 도달하다", "derive": "~쪽으로 + 닿다 → 손을 뻗어 닿다·잡다 → 이루다·도달하다", "root": "ad-(~쪽으로) + tangere 'to touch' (tain의 친척)", "ex": "tangent(접선·닿는 선), contact(함께 닿음·접촉), tangible(만질 수 있는)"}, {"w": "tenant", "pos": "n.", "mean": "세입자, 임차인", "derive": "잡고 있는 + ~하는 사람 → 자리를 차지하고 있는 사람 → 세입자", "root": "tenēre 'to hold' + -ant(~하는 사람)", "ex": "tenure(재임 기간), tenet(붙잡은 신조), maintain의 -tain과 같은 뿌리"}];
 const LESSON3_BRIDGE = [{"w": "contain", "en": "How much liquid does this bottle {w}?", "ko": "이 병은 얼마나 많은 액체를 (포함하고 있나요)?", "kohl": "포함하고 있나요", "hint": "con-(함께) + [?] 'to hold' 잡다 → 함께 안에 담아 두다"}, {"w": "content", "en": "The {w}s of the box were carefully labeled.", "ko": "그 상자의 (내용물)은 꼼꼼히 라벨이 붙어 있었다.", "kohl": "내용물", "hint": "con-(함께) + [?] (held) → 안에 들어 있는 것"}, {"w": "entertain", "en": "He {w}ed us with his jokes for hours.", "ko": "그는 농담으로 몇 시간 동안 우리를 (즐겁게 해주었다).", "kohl": "즐겁게 해주었다", "hint": "inter-(사이에) + [?] 'hold' → 사람을 사이에 묶어 잡아두다"}, {"w": "maintain", "en": "The two countries have always {w}ed close relations.", "ko": "그 두 나라는 항상 긴밀한 관계를 (유지해) 왔다.", "kohl": "유지해", "hint": "manus(손) + [?] 'hold' → 손으로 계속 붙잡다"}, {"w": "retain", "en": "She has a good memory and finds it easy to {w} facts.", "ko": "그녀는 기억력이 좋아서 사실들을 쉽게 (간직한다).", "kohl": "간직한다", "hint": "re-(뒤로) + [?] 'hold' → 뒤로 당겨 놓치지 않다"}, {"w": "sustain", "en": "The love of his family {w}ed him during his time in prison.", "ko": "가족의 사랑이 그가 교도소에 있는 동안 그를 (지탱해 주었다).", "kohl": "지탱해 주었다", "hint": "sub-(아래) + [?] 'hold' → 아래에서 떠받쳐 잡다"}, {"w": "tenable", "en": "His position on this issue is no longer {w}.", "ko": "이 사안에 대한 그의 입장은 더 이상 (옹호될 수) 없다.", "kohl": "옹호될 수", "hint": "[?] 'to hold' + -able → 외부 공격에도 유지할 수 있는"}, {"w": "tenure", "en": "It's still extremely difficult to get {w} as a professor.", "ko": "교수로서 (종신 재직권)을 얻기는 아직도 극도로 힘들다.", "kohl": "종신 재직권", "hint": "[?] 'to hold' → 자리를 차지하고 있는 기간"}, {"w": "abstain", "en": "He {w}ed from drinking and smoking for health reasons.", "ko": "그는 건강상의 이유로 음주와 흡연을 (자제했다).", "kohl": "자제했다", "hint": "abs-(떨어져) + [?] 'hold' → 자신에게서 떨어뜨려 잡다"}, {"w": "detain", "en": "One man has been {w}ed by the police for questioning.", "ko": "한 남자가 심문을 위해 경찰에 (구금되었다).", "kohl": "구금되었다", "hint": "de-(떨어뜨려) + [?] 'hold' → 이동을 막아 잡아두다"}, {"w": "attain", "en": "She finally {w}ed the rank of colonel after twenty years.", "ko": "그녀는 20년 끝에 마침내 대령 계급에 (도달했다).", "kohl": "도달했다", "hint": "ad-(~쪽으로) + tang/[?] '닿다·잡다' → 뻗어 닿다"}, {"w": "tenant", "en": "The previous {w}s left the house in good condition.", "ko": "이전 (세입자)들은 집을 좋은 상태로 두고 떠났다.", "kohl": "세입자", "hint": "[?] 'hold' + -ant '~사람' → 자리를 차지하고 있는 사람"}, {"w": "tenet", "en": "Nonviolence is one of the central {w}s of their faith.", "ko": "비폭력은 그들 신앙의 중심 (교리) 중 하나다.", "kohl": "교리", "hint": "[?] 'He holds' → 누군가 굳게 붙잡고 있는 신념"}];
 const LESSON3_CLSDATA = {"contain": ["포함하다, 함유하다 / (감정·확산을) 억제하다", "How much liquid does this bottle contain?", "이 병은 얼마나 많은 액체를 포함하고 있나요?", "con- (함께, 특정 공간 내) + tain(잡다, 담고 있다) → 함께 안에 담아 두다 → 포함하다·함유하다", "포함", ["비우다", "배출하다", "제거하다"], "포함하다"], "content": ["내용물 / (가진 것에) 만족하는", "The contents of the box were carefully labeled.", "그 상자의 내용물은 꼼꼼히 라벨이 붙어 있었다.", "con- (함께, 공간 내) + tain(잡다, 담고 있다) → 안에 함께 담겨 있는 것 → 내용물 / 그것에 만족하는", "내용물", ["겉면", "가격표", "무게"]], "entertain": ["(생각·감정 등을) 품다, 간직하다 / 즐겁게 하다, 접대하다", "She entertained doubts about his story.", "그녀는 그의 이야기에 대해 의심을 품고 있었다.", "enter-(안쪽에) + tain(잡다) → 머리 속에 담고 있다 → (감정·생각을) 품다", "품다", ["떨쳐내다", "무시하다", "잊어버리다"]], "maintain": ["유지하다, 보수하다, (계속) 주장하다", "The two countries have always maintained close relations.", "그 두 나라는 항상 긴밀한 관계를 유지해 왔다.", "manus(손으로) + tain(잡다) → 손으로 잡고 있다 → 같은 수준으로 유지하다·보수하다", "유지", ["단절하다", "약화시키다", "변경하다"], "유지하다", "manus(손으로) + tain(잡다) → 손으로 잡고 있다", "cf. 매니큐어(manicure) 손관리"], "retain": ["(계속) 보유하다, 간직하다, 기억하다", "She has a good memory and finds it easy to retain facts.", "그녀는 기억력이 좋아서 사실들을 쉽게 간직한다.", "re-(뒤로) + tain(잡다, 잡아 당기다) → 뒤로 당겨 놓치지 않다 → 계속 보유·간직하다", "간직", ["잊어버리다", "양도하다", "버리다"], "기억하다"], "sustain": ["지탱하다, 지속시키다, (피해를) 입다", "She managed to sustain everyone's interest until the end.", "그녀는 끝까지 모두의 관심을 지속시키는 데 성공했다.", "sub-(아래에서) + tain(잡다, 지탱하다) → 아래에서 떠받쳐 잡다 → 지탱·지속하다", "지속", ["무너뜨리다", "약화시키다", "분산시키다"], "지속하다"], "tenable": ["(공격·비판에) 옹호될 수 있는, 유지될 수 있는", "His position on this issue is no longer tenable.", "이 사안에 대한 그의 입장은 더 이상 옹호될 수 없다.", "tenēre(잡다) + -able(할 수 있는) → 외부 공격에도 유지할 수 있는 → 방어 가능한", "옹호", ["위태로운", "임시의", "비밀의"], "옹호될 수 있는"], "tenure": ["재임 기간 / (대학) 종신 재직권", "It's still extremely difficult to get tenure as a professor.", "교수로서 종신 재직권을 얻기는 아직도 극도로 힘들다.", "tenēre(잡다·차지하다) → 자리를 차지하고 있는 기간 → 재임 기간·종신직", "종신", ["휴직", "면직", "시용기간"], "종신재직권"], "abstain": ["자제하다, 삼가다, (투표에서) 기권하다", "He abstained from drinking and smoking for health reasons.", "그는 건강상의 이유로 음주와 흡연을 자제했다.", "abs-(~로부터 떨어져) + tain(잡다) → 자신으로부터 떼어 두고 잡다 → 자제·삼가다", "자제", ["탐닉하다", "강요하다", "권유하다"], "자제하다"], "detain": ["구금하다, 억류하다, 지체시키다", "One man has been detained by the police for questioning.", "한 남자가 심문을 위해 경찰에 구금되었다.", "de-(떨어뜨려·따로) + tain(잡다) → 이동을 못 하게 떼어 잡아두다 → 구금·지체시키다", "구금", ["석방하다", "환송하다", "초대하다"], "구금하다"], "attain": ["(노력 끝에) 이루다, 달성하다, (수준에) 이르다", "She finally attained the rank of colonel after twenty years.", "그녀는 20년 끝에 마침내 대령 계급에 도달했다.", "ad-(~쪽으로) + tangere(닿다, tain의 친척) → ~쪽으로 손을 뻗어 닿다 → 이루다·도달하다", "도달", ["포기하다", "회피하다", "놓치다"], "도달하다"], "tenant": ["세입자, 임차인", "The previous tenants left the house in good condition.", "이전 세입자들은 집을 좋은 상태로 두고 떠났다.", "tenēre(잡다·차지하다) + -ant(~하는 사람) → 자리를 차지하고 있는 사람 → 세입자", "세입자", ["집주인", "방문객", "청소부"]], "tenet": ["(특히 종교·이념의) 교리, 주의(主義), 신조", "Nonviolence is one of the central tenets of their faith.", "비폭력은 그들 신앙의 중심 교리 중 하나다.", "ten 'hold' (잡다, 머리 속에 담고 있다) → 누군가 굳게 붙잡고 있는 신념·생각 → 교리·주의", "교리", ["의례", "장식", "의문"]], "hold": ["(무엇이 사실이라고) 간주[생각]하다, (믿음을) 품다", "I still hold the belief that hard work matters more than talent.", "나는 여전히 노력이 재능보다 더 중요하다고 생각한다.", "hold (잡다, 머리 속에 담고 있다) → 머리 속에 담아 잡고 있다 → (사실이라고) 간주·생각하다", "생각", ["부인하다", "포기하다", "의심하다"], "생각하다"]};
+/* ===== 강의 영상: hub_videos(course='essential', unit='l4' …) — 관리자 영상·자료 탭에서 저장 ===== */
+const LEC_V = {};
+function lecId(v){ if(!v) return ''; const m=/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/.exec(v); return m?m[1]:(/^[\w-]{11}$/.test(String(v).trim())?String(v).trim():''); }
+function lecChapters(t){ return String(t||'').split(/\n|,/).map(l=>l.trim()).filter(Boolean).map(l=>{ const m=/(\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(l); if(!m) return null;
+  const sec=m[3]?(+m[1])*3600+(+m[2])*60+(+m[3]):(+m[1])*60+(+m[2]); return {sec, time:m[0], label:l.replace(m[0],'').replace(/^[\s\-–·:]+|[\s\-–·:]+$/g,'')}; }).filter(Boolean); }
+function lecEsc(t){ return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function renderLec(){
+  const box=document.getElementById('lecBox'); if(!box) return;
+  const L=LESSON(), v=LEC_V[L.no], id=v&&lecId(v.video_id);
+  if(!id){ box.hidden=true; box.innerHTML=''; return; }
+  const src=(start,auto)=>'https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&playsinline=1'+(auto?'&autoplay=1':'')+(start?'&start='+start:'');
+  const ch=lecChapters(v.chapters);
+  box.hidden=false;
+  box.innerHTML='<div class="lec-h"><b>▶ 강의로 먼저 보기</b><span>LESSON '+String(L.no).padStart(2,'0')+' · '+lecEsc(L.root)+'</span></div>'+
+    '<div class="lec-v"><button type="button" aria-label="강의 영상 재생" style="background-image:url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)"><i></i></button></div>'+
+    (ch.length?'<div class="lec-ch">'+ch.map(c=>'<button type="button" data-sec="'+c.sec+'"><b>'+c.time+'</b>'+lecEsc(c.label||'')+'</button>').join('')+'</div>':'');
+  const vb=box.querySelector('.lec-v');
+  const play=(sec)=>{ vb.innerHTML='<iframe src="'+src(sec,true)+'" title="LESSON '+L.no+' 강의 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; };
+  vb.querySelector('button').onclick=()=>play(0);
+  box.querySelectorAll('.lec-ch [data-sec]').forEach(b=>b.onclick=()=>{ play(+b.dataset.sec); vb.scrollIntoView({block:'center',behavior:'smooth'}); });
+}
+async function loadLec(){
+  try{
+    const r=await VT.sb.from('hub_videos').select('unit,video_id,chapters').eq('course','essential');
+    (r.data||[]).forEach(x=>{ const m=/^l(\d+)$/.exec(x.unit); if(m && x.video_id) LEC_V[+m[1]]=x; });
+  }catch(e){}
+  renderLec(); if(typeof renderLessons==='function') renderLessons();
+}
 /* ===== 강(Lesson) 레지스트리 =====
    강을 추가할 때: (1) LESSONn_META, LESSONn_DATA 등을 정의하고
    (2) 아래 LESSONS 객체에 등록. 그러면 강 선택 화면·표지·트리·실전문제가 자동으로 반영됨.
@@ -1494,6 +1538,7 @@ function switchLesson(no){
   applyLessonMeta();
   buildTree();
   if(typeof buildEvo==='function') buildEvo();
+  renderLec();
   // 그룹/단어 의존 캐시 재초기화
   if(typeof seen!=='undefined' && seen.clear) seen.clear();
   return true;
@@ -2821,6 +2866,7 @@ function renderLessons(){
         <div class="lcard-root">${m.root}</div>
         <div class="lcard-mean">${m.meaning}</div>
         <div class="lcard-ko">${m.ko||''}</div>
+        ${ready && LEC_V[m.no] ? '<div class="lcard-vid">▶ 강의 영상</div>' : ''}
         ${ready
           ? `<div class="lcard-progress">${doneCount>0?`<span class="lcp-badge">✓ ${doneCount}/3 완료</span>`:`<span class="lcp-todo">시작하기 ›</span>`}</div>`
           : `<div class="lcard-lock">🔒 준비 중</div>`}
@@ -2988,6 +3034,7 @@ function initIntro(){
 applyLessonMeta();
 buildTree();
 initIntro();
+loadLec();
 </script>
 
 <!-- PWA: 서비스 워커 등록 -->

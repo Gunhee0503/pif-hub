@@ -770,11 +770,13 @@ function fileLabel(f){
   m = /^gram-([a-z])(\d\d)-(\w+)$/.exec(f); if (m) return `문법 STEP ${({b:'기본',s:'실력',a:'심화',p:'실전'})[m[1]] || ''} ${m[2]}회 · ${m[3] === 'full' ? '정답 포함' : '학습지'}`;
   return f;
 }
+/* 보카트리 Essential 강 목록 (앱에 강을 더하면 여기도 한 줄) */
+const ESS_L = [[1, 'per- · 처음부터 끝까지 통과'], [2, 'sta-/sist- · 세우다'], [3, 'tenēre · 잡다'], [4, 'spect/speci · 보다'], [5, 'cept/ceive · 잡다·받아들이다']];
 async function renderMedia(){
   $('body').innerHTML = '<div class="empty">불러오는 중…</div>';
-  const [v, dl] = await Promise.all([ SB.from('hub_videos').select('*').eq('course', 'gfirst'),
+  const [v, dl] = await Promise.all([ SB.from('hub_videos').select('*').in('course', ['gfirst', 'essential']),
     SB.from('hub_downloads').select('student_id,staff_email,file,created_at').order('created_at', { ascending:false }).limit(150) ]);
-  const V = {}; (v.data || []).forEach(x => V[x.unit] = x);
+  const V = {}, EV = {}; (v.data || []).forEach(x => { if (x.course === 'essential') EV[x.unit] = x; else V[x.unit] = x; });
   const yl = await SB.from('hub_yt_lists').select('list_id,title,label,sort,active,items,fetched_at,error').order('sort').order('created_at', { ascending: false });
   const YL = yl.data || [];
   let h = `<h3 style="margin:4px 0 6px;font-size:18px">모의고사 영상요약 · 유튜브 재생목록</h3>
@@ -788,6 +790,14 @@ async function renderMedia(){
       <td><input type="checkbox" class="ylact" ${x.active ? 'checked' : ''}></td>
       <td style="white-space:nowrap"><button class="btn sm" data-ylsave>저장</button> <button class="btn sm" data-ylsync>지금 읽기</button> <button class="btn sm" data-yldel title="목록에서 빼기 (유튜브 재생목록은 그대로)">빼기</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">아직 등록한 재생목록이 없어요.</td></tr>'}</table></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px"><input id="ylUrl" placeholder="https://www.youtube.com/playlist?list=…" style="flex:1;min-width:260px"><input id="ylLabel" placeholder="표시 이름 (예: 2026년 9월)" style="width:180px"><button class="btn" id="ylAdd">재생목록 추가</button></div>
+    <h3 style="margin:4px 0 6px;font-size:18px">보카트리 Essential · 강의 영상</h3>
+    <div class="note" style="margin:0 0 12px">링크를 저장하면 그 강의 어원 트리 화면(핵심 이미지 설명 바로 아래, 갈래 펼치기 전)에 '강의로 먼저 보기'가 나오고, 강 선택 화면에 ▶ 표시가 붙어요. 비워 두면 영상 칸이 안 보여요.<br>
+    장면별 시작 시간은 한 줄에 하나씩 <b>0:00 핵심 이미지</b>처럼 적으면 학생이 눌러서 그 부분부터 볼 수 있어요.</div>
+    <div class="tw" style="margin-bottom:28px"><table><tr><th>강</th><th>유튜브 링크</th><th>장면별 시작 시간 (선택)</th><th></th></tr>
+    ${ESS_L.map(([n, r]) => { const u = 'l' + n, x = EV[u] || {}; return `<tr data-eu="${u}"><td><b>LESSON ${String(n).padStart(2, '0')}</b> ${esc(r)}</td>
+      <td><input class="vin" style="width:100%;min-width:220px" placeholder="https://youtu.be/…" value="${esc(x.video_id || '')}"></td>
+      <td><textarea class="vch" rows="2" style="width:100%;min-width:200px;font:inherit;font-size:12.5px" placeholder="0:00 핵심 이미지">${esc(x.chapters || '')}</textarea></td>
+      <td><button class="btn sm" data-esave="${u}">저장</button>${x.updated_at ? `<div class="muted" style="font-size:11px;margin-top:4px">${ago(x.updated_at)}</div>` : ''}</td></tr>`; }).join('')}</table></div>
     <h3 style="margin:4px 0 6px;font-size:18px">그래머 첫단추 · 수업 영상</h3>
     <div class="note" style="margin:0 0 12px">유튜브 링크를 붙여 넣고 저장하면 학생 단원 화면에 바로 나와요. 비워 두면 '영상 준비 중'으로 보이고, 학생은 교재 순서대로 혼자 공부해요.<br>
     장면별 시작 시간은 한 줄에 하나씩 <b>0:00 ① 영어 어순</b> 처럼 적으면 학생이 눌러서 그 부분부터 볼 수 있어요. 일부 공개 영상도 됩니다.</div>
@@ -821,6 +831,13 @@ async function renderMedia(){
     };
     tr.querySelector('[data-ylsync]').onclick = async (e) => { e.target.disabled = true; try { await ylSync(id); toast('다시 읽었어요.'); } catch (er) { toast('읽지 못했어요: ' + errMsg(er)); } renderMedia(); };
     tr.querySelector('[data-yldel]').onclick = async () => { if (!confirm('이 재생목록을 학습 홈에서 뺄까요? (유튜브 재생목록은 그대로예요)')) return; const { error } = await SB.from('hub_yt_lists').delete().eq('list_id', id); if (error) return toast(errMsg(error)); renderMedia(); };
+  });
+  document.querySelectorAll('[data-esave]').forEach(b => b.onclick = async () => {
+    const tr = b.closest('tr'), url = tr.querySelector('.vin').value.trim(), ch = tr.querySelector('.vch').value.trim();
+    if (url && !/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)[\w-]{11}|^[\w-]{11}$/.test(url)) return toast('유튜브 링크를 확인해 주세요.');
+    b.disabled = true;
+    const { error } = await SB.from('hub_videos').upsert({ course:'essential', unit: b.dataset.esave, video_id: url || null, chapters: ch || null, updated_at: new Date().toISOString(), updated_by: STAFF && STAFF.email });
+    b.disabled = false; toast(error ? errMsg(error) : (url ? '저장했어요. 학생 화면에 바로 보여요.' : '영상을 비웠어요.'));
   });
   document.querySelectorAll('[data-save]').forEach(b => b.onclick = async () => {
     const tr = b.closest('tr'), url = tr.querySelector('.vin').value.trim(), ch = tr.querySelector('.vch').value.trim();
