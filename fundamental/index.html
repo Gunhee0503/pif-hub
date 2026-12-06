@@ -209,6 +209,20 @@ body {
 .part-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:14px; }
 
 /* ======= Concept Summary ======= */
+/* 개념강의 영상 (hub_videos ydvoca fN-concept — 관리자 영상·자료 탭에서 저장) */
+.fv{margin:14px 0 4px;border:1px solid var(--border);border-radius:14px;background:#f8fafc;padding:12px 12px 10px}
+.fv-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 9px;flex-wrap:wrap}
+.fv-h b{font-size:15px;color:var(--text);font-weight:800}
+.fv-h span{font-size:12px;color:var(--text-light)}
+.fv-v{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.fv-v button{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:#000 center/cover no-repeat}
+.fv-v button i{position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;border-radius:13px;background:rgba(255,0,0,.92);display:flex;align-items:center;justify-content:center}
+.fv-v button i:after{content:'';border-left:17px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.fv-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fv-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.fv-ch button{font:inherit;font-size:12.5px;border:1px solid var(--border);background:#fff;color:var(--text);border-radius:999px;padding:4px 10px;cursor:pointer}
+.fv-ch button b{color:var(--primary);margin-right:5px}
+.lesson-vid{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:800;color:#dc2626}
 .concept-headline {
   background: linear-gradient(135deg, #fef3c7, #fde68a);
   border-left:4px solid var(--warn);
@@ -1712,6 +1726,7 @@ body {
     <button class="back-btn" onclick="goHome()">← 강의 다시 선택</button>
     <div class="section-title" id="concept-lesson-label">LESSON</div>
     <div class="section-heading" id="concept-lesson-title">제목</div>
+    <div class="fv" id="concept-video" hidden></div>
     <div class="concept-headline" id="concept-headline"></div>
     <div class="concept-list" id="concept-list"></div>
     <div class="btn-row" style="margin-top:20px;">
@@ -3026,6 +3041,7 @@ function init() {
 
   // Build lesson grid (호출은 renderLessonGrid 함수에서)
   renderLessonGrid();
+  loadConceptVideos();
 
   // Enter key for login forms
   ['login-name','login-school','login-grade','login-birth'].forEach(id => {
@@ -3043,6 +3059,38 @@ function init() {
   else showScreen('screen-login');
   // 반 코스가 바뀌었을 수 있으니 서버 기준으로 BASE CAMP 바로가기 다시 확인
   try { if (window.VT && VT.access) VT.access().then(function () { var bc = $('bc-cta'); if (bc) bc.classList.toggle('hidden', !hasBaseCamp()); var bn = $('bc-note'); if (bn) bn.classList.toggle('hidden', !hasBaseCamp()); var bm = $('bc-map'); if (bm) bm.classList.toggle('hidden', !hasYdClass()); var bl = $('bc-lesson'); if (bl) bl.classList.toggle('hidden', !hasBaseCamp()); }).catch(function () {}); } catch (e) {}
+}
+
+// ======= 개념강의 영상 =======
+const FV = {};
+function fvUnit(key){ return 'f' + String(key).replace('lesson','') + '-concept'; }
+function fvId(v){ if(!v) return ''; const m=/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/.exec(v); return m?m[1]:(/^[\w-]{11}$/.test(String(v).trim())?String(v).trim():''); }
+function fvChapters(t){ return String(t||'').split(/\n|,/).map(l=>l.trim()).filter(Boolean).map(l=>{ const m=/(\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(l); if(!m) return null;
+  const sec=m[3]?(+m[1])*3600+(+m[2])*60+(+m[3]):(+m[1])*60+(+m[2]); return {sec, time:m[0], label:l.replace(m[0],'').replace(/^[\s\-–·:]+|[\s\-–·:]+$/g,'')}; }).filter(Boolean); }
+function renderConceptVideo(){
+  const box=$('concept-video'); if(!box) return;
+  const v=FV[fvUnit(state.lessonKey)], id=v&&fvId(v.video_id);
+  if(!id){ box.hidden=true; box.innerHTML=''; return; }
+  const n=String(state.lessonKey).replace('lesson','');
+  const src=(start)=>'https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&playsinline=1&autoplay=1'+(start?'&start='+start:'');
+  const ch=fvChapters(v.chapters);
+  box.hidden=false;
+  box.innerHTML='<div class="fv-h"><b>▶ '+n+'강 개념강의</b><span>[보카트리] Fundamental</span></div>'+
+    '<div class="fv-v"><button type="button" aria-label="개념강의 재생" style="background-image:url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)"><i></i></button></div>'+
+    (ch.length?'<div class="fv-ch">'+ch.map(c=>'<button type="button" data-sec="'+c.sec+'"><b>'+c.time+'</b>'+esc(c.label||'')+'</button>').join('')+'</div>':'');
+  const vb=box.querySelector('.fv-v');
+  const play=(sec)=>{ vb.innerHTML='<iframe src="'+src(sec)+'" title="'+n+'강 개념강의" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; };
+  vb.querySelector('button').onclick=()=>play(0);
+  box.querySelectorAll('.fv-ch [data-sec]').forEach(b=>b.onclick=()=>{ play(+b.dataset.sec); vb.scrollIntoView({block:'center',behavior:'smooth'}); });
+}
+async function loadConceptVideos(){
+  try{
+    if(!(window.VT && VT.sb)) return;
+    const r=await VT.sb.from('hub_videos').select('unit,video_id,chapters').eq('course','ydvoca').like('unit','f%-concept');
+    (r.data||[]).forEach(x=>{ if(x.video_id) FV[x.unit]=x; });
+  }catch(e){}
+  if(!$('screen-home').classList.contains('hidden')) renderLessonGrid();
+  if(!$('screen-concept').classList.contains('hidden')) renderConceptVideo();
 }
 
 // Lesson 카드 렌더링 (완료 상태 뱃지 포함, 매번 호출 가능)
@@ -3074,6 +3122,7 @@ function renderLessonGrid() {
       </div>
       <div class="name">${esc(lesson.title.replace(/^Lesson \d+\.\s*/,''))}</div>
       <div class="desc">${esc(lesson.description)}</div>
+      ${FV[fvUnit(key)] ? '<div class="lesson-vid">▶ 개념강의 영상</div>' : ''}
     `;
     btn.onclick = () => selectLesson(key);
     grid.appendChild(btn);
@@ -3185,6 +3234,7 @@ function showConcept() {
     $('concept-headline').textContent = '';
     $('concept-list').innerHTML = '<div style="color:var(--text-light); text-align:center; padding:20px;">이 강의의 개념 요약이 준비되지 않았습니다.</div>';
   }
+  renderConceptVideo();
   showScreen('screen-concept');
 }
 
