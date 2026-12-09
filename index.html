@@ -198,13 +198,18 @@ br.mb{display:none}
 .vtsh p{margin:0}
 .vtsh .tag{color:#8a5d14}
 /* 구문의 지도 카드 이미지 */
-.edc.b{background:linear-gradient(180deg,#5d7983 0,#5d7983 250px,#24343b 420px,#182226)}
-.edc.c{background:linear-gradient(180deg,#1e2536 0,#1e2536 300px,#141a27)}
+.edc.b{background:linear-gradient(180deg,#24508f 0,#1b3c6e 330px,#10223f)}
+.edc.c{background:linear-gradient(180deg,#1f6168 0,#174a50 330px,#0e2c30)}
 .edc .art{margin:-46px -42px 18px;height:300px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
 .edc .art img{display:block;height:100%;width:auto}
 .edc.b .art img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(#000 78%,transparent);mask-composite:intersect}
 .edc.c .art img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 80%,transparent);mask-composite:intersect}
 .edc.b p,.edc.b .lvl,.edc.b .meta span{color:#c3d0d4}
+.edc.c p,.edc.c .lvl,.edc.c .meta span{color:#bcd6d8}
+.edc .art{align-items:center;margin-top:-14px;margin-bottom:26px;overflow:visible}
+.edc .art img.cov{height:100%;width:auto;-webkit-mask-image:none;mask-image:none;border-radius:4px 8px 8px 4px;box-shadow:0 22px 46px rgba(0,0,0,.45),0 3px 8px rgba(0,0,0,.3);transition:transform .3s}
+.edc.c .art img.cov{transform:rotate(-2deg)}.edc.b .art img.cov{transform:rotate(2deg)}
+.edc:hover .art img.cov{transform:rotate(0) scale(1.03)}
 /* 문법 · 그래머 첫단추 */
 .fband{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;background:linear-gradient(135deg,#f4ede4 0,#efe5d8 100%);border-radius:var(--r);padding:46px 46px 46px 50px;margin-top:56px;color:#1d1d1f;position:relative;overflow:hidden}
 .fband::before{content:"";position:absolute;right:-40px;top:0;bottom:0;width:58%;background:repeating-linear-gradient(90deg,rgba(200,50,60,.10) 0 2px,transparent 2px 9px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
@@ -359,7 +364,7 @@ footer a{color:#424245}
   .tiles,.ed{grid-template-columns:1fr}
   .ytband{grid-template-columns:1fr;padding:30px 26px;gap:22px}.ytband .ytbox{order:-1}
   .vthero{grid-template-columns:1fr;padding:22px 22px 30px;gap:6px}.vtart img{max-width:300px}.vthero .vtsh{text-align:center}.vtsh p{margin:0 auto}
-  .edc .art{margin:-36px -26px 16px;height:240px}
+  .edc .art{margin:-10px -26px 22px;height:240px}
   .fband{grid-template-columns:1fr;padding:30px 22px 26px;gap:8px;margin-top:40px}.fband::before{width:100%;top:0;bottom:auto;height:360px;right:0;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}.finfo h3{font-size:26px}.fart{height:330px;order:-1}.fart img{width:200px}.fart .cv{left:4%}.fart .nt{right:4%;top:34px}.fart .stamp{bottom:0;right:0;font-size:12px;padding:10px 13px}.fmeta{gap:22px}.fmeta b{font-size:26px}
   .gpath{flex-direction:column;gap:6px;font-size:14px}.gpath i{display:none}
   .gband{grid-template-columns:1fr;padding:28px 22px;gap:22px;margin-top:16px}.ginfo h3{font-size:24px}.gcap{display:none}
@@ -468,12 +473,12 @@ footer a{color:#424245}
     <p>준동사부터 도치까지, 수능·내신 1등급을 위한 결정적 구문분석. 듣고, 끊어 읽고, 풀면서 14개의 봉인석을 모으는 항해.</p></div>
   <div class="syn"><span class="s">The way a question is framed</span><span class="x">&nbsp;/&nbsp;</span><span class="v">can change</span><span class="x">&nbsp;/&nbsp;</span><span class="o">the answer people give.</span></div>
   <div class="ed">
-    <a class="edc c" href="https://syntax-beacon.vercel.app/?ed=compass"><div class="art"><img src="/img/brand/compass.jpg" alt="구문의 지도 COMPASS — 나침반" width="367" height="400" loading="lazy"></div><div class="lvl">기본편</div><h3>COMPASS</h3><div class="one">기본 어휘부터 구문의 길을 익히는 첫 지도</div>
+    <a class="edc c" href="https://syntax-beacon.vercel.app/?ed=compass"><div class="art"><img class="cov" src="/img/brand/compass-cover.jpg" alt="구문의 지도 COMPASS 표지" width="640" height="905" loading="lazy"></div><div class="lvl">기본편</div><h3>COMPASS</h3><div class="one">기본 어휘부터 구문의 길을 익히는 첫 지도</div>
       <p>BEACON과 같은 14장 구문을 기본 어휘의 예문부터. 어휘 부담 없이 문장 구조 자체에 집중하고, 음성으로 듣고 따라 하며 다집니다.</p>
       <div class="meta"><div><b>14</b><span>Chapters</span></div><div><b>42</b><span>Units</span></div><div><b>2×</b><span>반복 듣기</span></div></div>
       <div class="chips"><span>준동사의 본질</span><span>분사의 능동·수동</span><span>시제와 수동태</span><span>관계사 vs 접속사</span><span>가정법</span></div>
       <span class="more">COMPASS 시작하기</span></a>
-    <a class="edc b" href="https://syntax-beacon.vercel.app/?ed=beacon"><div class="art"><img src="/img/brand/beacon.jpg" alt="구문의 지도 BEACON — 등대" width="515" height="389" loading="lazy"></div><div class="lvl">심화편</div><h3>BEACON</h3><div class="one">고난도 어휘로 완성하는 1등급 구문분석</div>
+    <a class="edc b" href="https://syntax-beacon.vercel.app/?ed=beacon"><div class="art"><img class="cov" src="/img/brand/beacon-cover.jpg" alt="구문의 지도 BEACON 표지" width="640" height="905" loading="lazy"></div><div class="lvl">심화편</div><h3>BEACON</h3><div class="one">고난도 어휘로 완성하는 1등급 구문분석</div>
       <p>같은 구문, 더 어려운 어휘. 수능·고난도 내신 수준의 예문에서도 흔들리지 않고 문장 구조를 읽어 내는 힘을 기릅니다.</p>
       <div class="meta"><div><b>14</b><span>Chapters</span></div><div><b>42</b><span>Units</span></div><div><b>14</b><span>봉인석 퀘스트</span></div></div>
       <div class="chips"><span>완료형 준동사</span><span>분사구문의 입체 해석</span><span>비교급 고난도 논리</span><span>가주어·강조</span><span>도치</span><span>복합 구문 돌파</span></div>
