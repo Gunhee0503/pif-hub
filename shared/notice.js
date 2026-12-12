@@ -2,7 +2,7 @@
    - 새 공지는 아래 LIST에 한 줄 추가 + 댓글을 쓰려면 DB hub_notices에도 같은 id로 한 줄 (tools/sql/hub_notice_comments.sql)
    - course: 그 코스가 열린 반 학생에게만 보임 (예: 'naesin' = 영동일고 내신반)
    - until(YYYY-MM-DD) 다음 날부터 자동으로 숨김. 본 적 있는 공지는 NEW 표시가 빠짐 (그 기기 기준)
-   - 댓글: RPC hub_notice_comments_list / hub_notice_comment_add / hub_notice_comment_hide (DB에 없으면 댓글 칸만 안 보임)
+   - 댓글: RPC hub_notice_comments_list / hub_notice_comment_add(비공개 선택) / hub_notice_comment_hide · 비공개 댓글은 쓴 학생과 선생님만, 선생님 답장은 그 학생에게만 (DB에 없으면 댓글 칸만 안 보임)
    - 영상 파일은 /video/ 에 넣는다 (vercel.json에서 1년 캐시) */
 (function(){
   var LIST = [
@@ -26,16 +26,21 @@
 
   function comments(sb, c, id){
     var box = c.querySelector('.ntcm'); if (!sb || !box) return;
+    var pvc = box.querySelector('.ntpriv input');
     var list = box.querySelector('.ntlist'), cnt = c.querySelector('.ntcnt'), ta = box.querySelector('textarea'), btn = box.querySelector('.ntsend'), msg = box.querySelector('.ntmsg'), len = box.querySelector('.ntlen');
     async function load(){
       var r = await sb.rpc('hub_notice_comments_list', { p_notice: id });
       if (r.error) { if (/function|schema cache|does not exist|PGRST/i.test(r.error.message || r.error.code || '')) { box.remove(); if (cnt) cnt.remove(); } return; }
-      var L = r.data || [];
+      var R = r.data || [], L = [], kids = {};
+      R.forEach(function(x){ if (x.reply_to) (kids[x.reply_to] = kids[x.reply_to] || []).push(x); });
+      R.forEach(function(x){ if (!x.reply_to || !R.some(function(y){ return y.id === x.reply_to; })) { L.push(x); (kids[x.id] || []).forEach(function(k){ L.push(k); }); } });
       box.hidden = false;
       if (cnt) { cnt.textContent = '댓글 ' + L.length; cnt.hidden = false; }
+      msg.classList.remove('ok');
       list.innerHTML = L.length ? L.map(function(x){
-        return '<li class="' + (x.teacher ? 't' : '') + (x.mine ? ' me' : '') + '"><div class="nth"><b>' + esc(x.author) + '</b>' +
-          (x.teacher ? '<span class="ntbd">선생님</span>' : (x.class_name ? '<span>' + esc(x.class_name) + '</span>' : '')) +
+        var pv = x.is_private ? '<span class="ntpv">' + (x.teacher ? '나에게만' : '비공개') + '</span>' : '';
+        return '<li class="' + (x.teacher ? 't' : '') + (x.mine ? ' me' : '') + (x.is_private ? ' pv' : '') + (x.reply_to ? ' rp' : '') + '"><div class="nth"><b>' + esc(x.author) + '</b>' +
+          (x.teacher ? '<span class="ntbd">선생님</span>' : (x.class_name ? '<span>' + esc(x.class_name) + '</span>' : '')) + pv +
           '<span>' + ago(x.created_at) + '</span>' + (x.mine ? '<button type="button" class="ntdel" data-id="' + x.id + '">지우기</button>' : '') +
           '</div><p>' + esc(x.body) + '</p></li>';
       }).join('') : '<li class="ntempty">첫 댓글을 남겨 보세요. 영상 보고 든 생각, 이번 시험 각오 한 줄도 좋아요.</li>';
@@ -45,12 +50,14 @@
         if (d.error) { msg.textContent = errMsg(d.error); return; } load();
       }; });
     }
+    if (pvc) pvc.onchange = function(){ ta.placeholder = pvc.checked ? '비공개 댓글 (선생님과 나만 봐요). 고민이나 질문도 편하게 적어 주세요.' : '댓글 남기기 (반 친구들과 선생님이 봐요)'; box.querySelector('.ntform').classList.toggle('pv', pvc.checked); };
     ta.oninput = function(){ len.textContent = ta.value.length + '/300'; };
     btn.onclick = async function(){
       var v = ta.value.trim(); msg.textContent = '';
       if (!v) { msg.textContent = '내용을 적어 주세요.'; return; }
       btn.disabled = true;
-      try { var r = await sb.rpc('hub_notice_comment_add', { p_notice: id, p_body: v }); if (r.error) throw r.error; ta.value = ''; len.textContent = '0/300'; await load(); list.lastElementChild && list.lastElementChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      try { var pv = !!(pvc && pvc.checked); var r = await sb.rpc('hub_notice_comment_add', { p_notice: id, p_body: v, p_private: pv }); if (r.error) throw r.error; ta.value = ''; len.textContent = '0/300'; await load();
+        if (pv) { pvc.checked = false; pvc.onchange(); msg.textContent = '비공개로 남겼어요. 선생님과 나만 볼 수 있어요.'; msg.classList.add('ok'); } list.lastElementChild && list.lastElementChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
       catch(e) { msg.textContent = errMsg(e); }
       btn.disabled = false;
     };
@@ -70,7 +77,7 @@
         '<div class="ntvid" hidden><video controls playsinline preload="none" poster="' + esc(n.poster) + '" src="' + esc(n.video) + '"></video></div>' +
         '<div class="ntcm" hidden><ul class="ntlist"></ul>' +
         '<div class="ntform"><textarea maxlength="300" rows="2" placeholder="댓글 남기기 (반 친구들과 선생님이 봐요)"></textarea>' +
-        '<div class="ntrow"><span class="ntmsg" role="status"></span><span class="ntlen">0/300</span><button type="button" class="ntsend">등록</button></div></div></div></div>';
+        '<div class="ntrow"><label class="ntpriv"><input type="checkbox"> 비공개</label><span class="ntmsg" role="status"></span><span class="ntlen">0/300</span><button type="button" class="ntsend">등록</button></div></div></div></div>';
     }).join('');
     [].forEach.call(box.querySelectorAll('.ntcard'), function(c){
       var id = c.getAttribute('data-id'), wrap = c.querySelector('.ntvid'), v = wrap.querySelector('video'), cm = c.querySelector('.ntcm');
