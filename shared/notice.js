@@ -2,7 +2,7 @@
    - 새 공지는 아래 LIST에 한 줄 추가 + 댓글을 쓰려면 DB hub_notices에도 같은 id로 한 줄 (tools/sql/hub_notice_comments.sql)
    - course: 그 코스가 열린 반 학생에게만 보임 (예: 'naesin' = 영동일고 내신반)
    - until(YYYY-MM-DD) 다음 날부터 자동으로 숨김. 본 적 있는 공지는 NEW 표시가 빠짐 (그 기기 기준)
-   - 댓글: RPC hub_notice_comments_list / hub_notice_comment_add(비공개 선택) / hub_notice_comment_hide · 비공개 댓글은 쓴 학생과 선생님만, 선생님 답장은 그 학생에게만 (DB에 없으면 댓글 칸만 안 보임)
+   - 댓글: RPC hub_notice_comments_list / hub_notice_comment_add(비공개 선택) / hub_notice_comment_hide / hub_notice_comment_like(좋아요 누르기·취소) · 비공개 댓글은 쓴 학생과 선생님만, 선생님 답장은 그 학생에게만 (DB에 없으면 댓글 칸만 안 보임)
    - 영상 파일은 /video/ 에 넣는다 (vercel.json에서 1년 캐시) */
 (function(){
   var LIST = [
@@ -42,8 +42,21 @@
         return '<li class="' + (x.teacher ? 't' : '') + (x.mine ? ' me' : '') + (x.is_private ? ' pv' : '') + (x.reply_to ? ' rp' : '') + '"><div class="nth"><b>' + esc(x.author) + '</b>' +
           (x.teacher ? '<span class="ntbd">선생님</span>' : (x.class_name ? '<span>' + esc(x.class_name) + '</span>' : '')) + pv +
           '<span>' + ago(x.created_at) + '</span>' + (x.mine ? '<button type="button" class="ntdel" data-id="' + x.id + '">지우기</button>' : '') +
-          '</div><p>' + esc(x.body) + '</p></li>';
+          '</div><p>' + esc(x.body) + '</p>' +
+          '<div class="ntft"><button type="button" class="ntlk' + (x.liked ? ' on' : '') + '" data-lk="' + x.id + '" aria-pressed="' + !!x.liked + '" aria-label="좋아요"><i aria-hidden="true"></i><span>' + (x.likes || '') + '</span></button>' +
+          (x.teacher_liked && !x.teacher ? '<span class="nttl">선생님 <i aria-hidden="true"></i></span>' : '') + '</div></li>';
       }).join('') : '<li class="ntempty">첫 댓글을 남겨 보세요. 영상 보고 든 생각, 이번 시험 각오 한 줄도 좋아요.</li>';
+      [].forEach.call(list.querySelectorAll('.ntlk'), function(b){ b.onclick = async function(){
+        if (b.disabled) return; b.disabled = true;
+        var on = !b.classList.contains('on'), sp = b.querySelector('span'), n = (parseInt(sp.textContent, 10) || 0) + (on ? 1 : -1);
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); sp.textContent = n > 0 ? n : '';
+        if (on) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+        var r = await sb.rpc('hub_notice_comment_like', { p_id: Number(b.getAttribute('data-lk')) });
+        var d = r.data && r.data[0];
+        if (r.error || !d) { b.classList.toggle('on', !on); b.setAttribute('aria-pressed', !on); sp.textContent = (n + (on ? -1 : 1)) > 0 ? n + (on ? -1 : 1) : ''; }
+        else { b.classList.toggle('on', d.liked); b.setAttribute('aria-pressed', d.liked); sp.textContent = d.likes > 0 ? d.likes : ''; }
+        b.disabled = false;
+      }; });
       [].forEach.call(list.querySelectorAll('.ntdel'), function(b){ b.onclick = async function(){
         if (!confirm('이 댓글을 지울까요?')) return;
         var d = await sb.rpc('hub_notice_comment_hide', { p_id: Number(b.getAttribute('data-id')) });
