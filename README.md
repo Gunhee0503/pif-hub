@@ -9,6 +9,7 @@ PIF영어 어휘·구문 학습 앱을 하나의 주소와 하나의 계정으�
 | `/fundamental/` `/essential/` `/spectrum/` | 보카트리 STEP 01~03 (기존 앱 이전) |
 | `/matching/` | 부록 · 어휘 매칭 훈련 (Word Matching Practice, 20회차 100단어) |
 | `/admin/` | 선생님·원장님 관리자 (승인, 학생별 진도, 단어 분석) |
+| `/report/` | 일일리포트 학생관리 (조교·선생님용: 출결·테스트 결과 입력, 시험지 출력, 카톡 리포트 문구) |
 | 구문의 지도 | COMPASS·BEACON은 https://syntax-beacon.vercel.app/ 로 연결 |
 
 ## 구조
@@ -112,3 +113,12 @@ PIF영어 어휘·구문 학습 앱을 하나의 주소와 하나의 계정으�
 - 비공개 댓글: 학생이 '비공개'를 체크하면 그 학생과 선생님만 봐요. 선생님 화면에서 **비공개 답장**을 달면 그 학생에게만 보여요. 공개 댓글에 단 답장은 모두에게 보여요. (DB: `tools/sql/hub_notice_comments_private.sql`)
 - 좋아요: 댓글마다 ♥ 버튼 (한 번 더 누르면 취소). 선생님이 누르면 학생 화면에 '선생님 ♥'가 따로 보여요. (DB: `tools/sql/hub_notice_comment_likes.sql`)
 - DB: `tools/sql/hub_notice_comments.sql` 을 Supabase SQL Editor에서 한 번 실행해야 댓글 칸이 나타나요. 실행 전에는 영상 카드만 보여요.
+
+## 일일리포트 학생관리 (`/report/`)
+- 조교·선생님용 업무 앱. 로그인은 관리자와 같은 `staff` 계정(관리자에서 로그인했으면 바로 열림).
+- `report/app.js` 앱 본문(Claude에서 만든 앱을 그대로 옮김), `report/hub.js` 통합앱 연결(저장·파일·AI·로그인).
+- 저장: 표 `rp_docs` (path=`cls/tt-it`, `ent/{반}~{날짜}~{학생}`, `tel/{반}`, `bank/*`, `cfg/*`, `log/*`), RLS는 `is_staff()`, 실시간 반영(publication).
+- 파일: 비공개 버킷 `report-files/<id>` (시험지 PDF·단어 데이터·폰트). 앱 코드의 `/_blob/<id>` 요청을 hub.js가 여기로 돌림.
+- AI 초안: Edge Function `rp-ai` (staff만, `ANTHROPIC_API_KEY`, 모델 `RP_AI_MODEL` 또는 `VT_AI_MODEL`). 소스: `tools/functions/rp-ai.ts`
+- 처음 옮기기: Claude 앱 설정 탭 '이전 파일 받기' → `/report/import.html`(원장)에서 올리기.
+- DB 설정: `tools/sql/report_app.sql`
