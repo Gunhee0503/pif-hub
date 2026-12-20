@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>일일리포트 · 옮겨오기</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f5,#111114);--card:light-dark(#fff,#1c1c21);--ink:light-dark(#16161a,#ececf1);--mute:light-dark(#686873,#a0a0ab);--line:light-dark(#e3e3ea,#2e2e36)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:620px;margin:0 auto;padding:28px 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
+h1{font-size:22px;margin:0 0 6px}p{margin:6px 0}.mute{color:var(--mute);font-size:13.5px}
+button,input[type=file]{font:inherit}button{font-weight:800;padding:11px 18px;border:0;border-radius:12px;background:#c2416b;color:#fff;cursor:pointer}button:disabled{opacity:.5}
+#log{white-space:pre-wrap;font-size:13px;color:var(--mute);margin-top:10px;max-height:300px;overflow:auto}
+progress{width:100%;height:10px;margin-top:10px}
+a{color:#2f6fd6}
+</style>
+</head>
+<body>
+<main>
+<h1>일일리포트 학생관리 · 옮겨오기</h1>
+<p class="mute">Claude 앱의 설정 탭에서 받은 <b>'통합앱 이전 파일'(.zip)</b>을 여기서 올리면 반·학생·진도·시험지·단어 데이터가 통합앱으로 옮겨져요. 원장 계정만 쓸 수 있어요. PC에서 해 주세요.</p>
+<div class="card" id="gate"><p id="gm">로그인 확인 중…</p></div>
+<div class="card" id="box" hidden>
+ <input type="file" id="zip" accept=".zip,application/zip">
+ <p style="margin-top:12px"><button id="go" disabled>옮겨오기 시작</button></p>
+ <progress id="pg" value="0" max="1" hidden></progress>
+ <div id="log"></div>
+</div>
+<p class="mute" style="margin-top:16px"><a href="./">← 일일리포트 학생관리</a></p>
+</main>
+<script src="/shared/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(async()=>{
+ const sb=window.supabase.createClient('https://ucacbqkmckucahvsowtu.supabase.co','sb_publishable_Eh7x8AdkJx44szuHJtIbAQ__LmzxNac',{auth:{persistSession:true,autoRefreshToken:true}});
+ const $=id=>document.getElementById(id),log=t=>{$('log').textContent+=t+'\n';$('log').scrollTop=1e9};
+ const s=await sb.auth.getSession(),u=s.data.session&&s.data.session.user;
+ if(!u||u.is_anonymous){$('gm').innerHTML='먼저 <a href="./">일일리포트</a>나 <a href="/admin/">통합앱 관리자</a>에서 로그인해 주세요.';return}
+ const r=await sb.from('staff').select('role').eq('email',(u.email||'').toLowerCase());
+ if(!r.data||!r.data[0]||r.data[0].role!=='owner'){$('gm').textContent='원장 계정만 옮겨올 수 있어요.';return}
+ $('gate').hidden=true;$('box').hidden=false;
+ $('zip').onchange=()=>{$('go').disabled=!$('zip').files.length};
+ $('go').onclick=async()=>{
+  const f=$('zip').files[0];if(!f)return;$('go').disabled=true;$('log').textContent='';
+  try{
+   log('파일 여는 중…');const z=await JSZip.loadAsync(f);
+   const docs=JSON.parse(await z.file('docs.json').async('string'));
+   const man=JSON.parse(await z.file('manifest.json').async('string'));
+   const ids=Object.keys(man),paths=Object.keys(docs);
+   log(`문서 ${paths.length}개 · 파일 ${ids.length}개`);
+   const pg=$('pg');pg.hidden=false;pg.max=ids.length+paths.length;pg.value=0;
+   let ok=0,skip=0,fail=[];
+   const have=new Set();let off=0;
+   for(;;){const l=await sb.storage.from('report-files').list('',{limit:1000,offset:off});if(l.error)break;for(const x of l.data||[])have.add(x.name);if(!l.data||l.data.length<1000)break;off+=1000}
+   for(let i=0;i<ids.length;i+=4){
+    await Promise.all(ids.slice(i,i+4).map(async id=>{
+     if(have.has(id)){skip++;pg.value++;return}
+     const zf=z.file('files/'+id);if(!zf){fail.push(id);pg.value++;return}
+     const b=await zf.async('blob');
+     const up=await sb.storage.from('report-files').upload(id,new Blob([b],{type:man[id]}),{contentType:man[id],upsert:true});
+     if(up.error)fail.push(id+' '+up.error.message);else ok++;pg.value++;
+    }));
+    if(i%40===0)log(`파일 ${Math.min(i+4,ids.length)}/${ids.length}`);
+   }
+   log(`파일 완료 · 새로 올림 ${ok} · 이미 있음 ${skip}${fail.length?` · 실패 ${fail.length}`:''}`);
+   const rows=paths.map(p=>({path:p,data:docs[p],updated_at:new Date().toISOString()}));
+   for(let i=0;i<rows.length;i+=50){const w=await sb.from('rp_docs').upsert(rows.slice(i,i+50));if(w.error){log('문서 저장 실패: '+w.error.message);throw w.error}pg.value+=Math.min(50,rows.length-i)}
+   log(`문서 ${rows.length}개 저장 완료`);
+   if(fail.length)log('실패한 파일: '+fail.slice(0,10).join(', '));
+   log('\n끝났어요. 일일리포트 학생관리를 열어 확인해 주세요.');
+  }catch(e){log('중단: '+(e&&e.message||e))}
+  $('go').disabled=false;
+ };
+})();
+</script>
+</body>
+</html>
