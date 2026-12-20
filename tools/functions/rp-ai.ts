@@ -23,8 +23,8 @@ Deno.serve(async (req) => {
   if (!key) return json({ error: "NO_KEY" }, 503);
   const auth = req.headers.get("Authorization") || "";
   const userClient = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: auth } } });
-  const { data: ok, error } = await userClient.rpc("is_staff");
-  if (error || ok !== true) return json({ error: "NOT_STAFF" }, 403);
+  const { data: ok, error } = await userClient.rpc("is_report_user");
+  if (error || ok !== true) return json({ error: "NOT_REPORT_USER" }, 403);
   let body: any; try { body = await req.json(); } catch { return json({ error: "BAD_JSON" }, 400); }
   const prompt = String(body.prompt || "").slice(0, 12000).trim();
   if (!prompt) return json({ error: "EMPTY" }, 400);

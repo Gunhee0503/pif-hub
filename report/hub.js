@@ -114,7 +114,7 @@
   function start() {
     if (started) return; started = true;
     $('rpLogin').hidden = true; $('rpBar').hidden = false;
-    $('rpWho').textContent = (STAFF.name || STAFF.email) + (STAFF.role === 'owner' ? ' · 원장' : ' · 선생님');
+    $('rpWho').textContent = (STAFF.name || STAFF.email) + (STAFF.role === 'owner' ? ' · 원장' : STAFF.role === 'ta' ? ' · 조교' : ' · 선생님');
     var s = document.createElement('script'); s.src = 'app.js?v=' + (window.RP_VER || '1'); document.body.appendChild(s);
   }
   async function boot() {
