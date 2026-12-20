@@ -116,6 +116,7 @@ PIF영어 어휘·구문 학습 앱을 하나의 주소와 하나의 계정으�
 
 ## 일일리포트 학생관리 (`/report/`)
 - 조교·선생님용 업무 앱. 로그인은 관리자와 같은 `staff` 계정(관리자에서 로그인했으면 바로 열림).
+- 권한: `staff.role` = owner·teacher·ta·desk. 실장(`desk`)은 일일리포트 + 관리자의 '승인 대기'·'학생 반 배정' 탭만 — `is_desk()`로 classes·students·devices 보기, decide_device·remove_device·vt_move_student 허용, 학습 기록은 못 봄 (`tools/sql/desk_role.sql`).
 - 권한: `staff.role` = owner·teacher·ta. 조교(`ta`)는 일일리포트만 — `is_staff()`에서 빠지고 `is_report_user()`로만 rp_docs·report-files 접근, 관리자(/admin/)로 오면 /report/로 보냄.
 - `report/app.js` 앱 본문(Claude에서 만든 앱을 그대로 옮김), `report/hub.js` 통합앱 연결(저장·파일·AI·로그인).
 - 저장: 표 `rp_docs` (path=`cls/tt-it`, `ent/{반}~{날짜}~{학생}`, `tel/{반}`, `bank/*`, `cfg/*`, `log/*`), RLS는 `is_report_user()`, 실시간 반영(publication).
