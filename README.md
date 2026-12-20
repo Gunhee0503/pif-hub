@@ -116,8 +116,9 @@ PIF영어 어휘·구문 학습 앱을 하나의 주소와 하나의 계정으�
 
 ## 일일리포트 학생관리 (`/report/`)
 - 조교·선생님용 업무 앱. 로그인은 관리자와 같은 `staff` 계정(관리자에서 로그인했으면 바로 열림).
+- 권한: `staff.role` = owner·teacher·ta. 조교(`ta`)는 일일리포트만 — `is_staff()`에서 빠지고 `is_report_user()`로만 rp_docs·report-files 접근, 관리자(/admin/)로 오면 /report/로 보냄.
 - `report/app.js` 앱 본문(Claude에서 만든 앱을 그대로 옮김), `report/hub.js` 통합앱 연결(저장·파일·AI·로그인).
-- 저장: 표 `rp_docs` (path=`cls/tt-it`, `ent/{반}~{날짜}~{학생}`, `tel/{반}`, `bank/*`, `cfg/*`, `log/*`), RLS는 `is_staff()`, 실시간 반영(publication).
+- 저장: 표 `rp_docs` (path=`cls/tt-it`, `ent/{반}~{날짜}~{학생}`, `tel/{반}`, `bank/*`, `cfg/*`, `log/*`), RLS는 `is_report_user()`, 실시간 반영(publication).
 - 파일: 비공개 버킷 `report-files/<id>` (시험지 PDF·단어 데이터·폰트). 앱 코드의 `/_blob/<id>` 요청을 hub.js가 여기로 돌림.
 - AI 초안: Edge Function `rp-ai` (staff만, `ANTHROPIC_API_KEY`, 모델 `RP_AI_MODEL` 또는 `VT_AI_MODEL`). 소스: `tools/functions/rp-ai.ts`
 - 처음 옮기기: Claude 앱 설정 탭 '이전 파일 받기' → `/report/import.html`(원장)에서 올리기.

@@ -297,6 +297,7 @@ async function boot(){
   const r = await SB.from('staff').select('*').eq('email', (u.email||'').toLowerCase());
   STAFF = r.data && r.data[0];
   if (!STAFF) { $('v-login').hidden = false; say('lm','등록된 선생님 계정이 아니에요. 원장님께 등록을 요청하세요.'); await SB.auth.signOut(); return; }
+  if (STAFF.role === 'ta') { location.replace('/report/'); return; }
   IS_OWNER = STAFF.role === 'owner';
   $('v-login').hidden = true; $('v-app').hidden = false;
   $('meName').textContent = STAFF.name || STAFF.email; $('meRole').textContent = IS_OWNER ? '원장 · 전체 권한' : '선생님 · 담당 반';
@@ -460,7 +461,7 @@ function bindReportBtns(S){
 
 /* ---------- 반·수강 관리 ---------- */
 function renderClasses(){
-  const teachers = STAFFS;
+  const teachers = STAFFS.filter(t => t.role !== 'ta');
   const card = c => {
     const n = D.students.filter(s => s.class_code === c.code).length, dis = IS_OWNER ? '' : 'disabled';
     return `<div class="cc" data-code="${esc(c.code)}"><div class="t"><b>${esc(c.name)}</b><code>${esc(c.code)}</code><span class="n">학생 ${n}명</span></div>
@@ -552,13 +553,13 @@ function renderPending(){
 
 /* ---------- 선생님 (원장 전용) ---------- */
 function renderStaff(){
-  let h = `<div class="tw"><table><tr><th>이름</th><th>이메일</th><th>권한</th><th>담당 반</th><th></th></tr>${STAFFS.map(t => `<tr><td><b>${esc(t.name || '—')}</b></td><td>${esc(t.email)}</td><td>${t.role === 'owner' ? '원장 (전체)' : '선생님'}</td>
+  let h = `<div class="tw"><table><tr><th>이름</th><th>이메일</th><th>권한</th><th>담당 반</th><th></th></tr>${STAFFS.map(t => `<tr><td><b>${esc(t.name || '—')}</b></td><td>${esc(t.email)}</td><td>${t.role === 'owner' ? '원장 (전체)' : t.role === 'ta' ? '조교 (일일리포트만)' : '선생님'}</td>
     <td class="muted" style="white-space:normal">${D.classes.filter(c => teachersOf(c.code).includes(t.email)).map(c => esc(c.name)).join(', ') || '—'}</td>
     <td style="text-align:right">${t.email === STAFF.email ? '<span class="muted">나</span>' : `<button class="btn sm red" data-del="${esc(t.email)}">삭제</button>`}</td></tr>`).join('')}</table></div>
     <div class="cc" style="margin-top:14px;max-width:520px"><div class="t"><b>선생님 등록</b></div>
       <div class="fld"><label>이메일</label><input id="nsE" type="email" placeholder="teacher@example.com"></div>
       <div class="fld"><label>이름</label><input id="nsN" placeholder="홍길동"></div>
-      <div class="fld"><label>권한</label><select id="nsR"><option value="teacher">선생님 — 담당 반만 보기</option><option value="owner">원장 — 전체 관리</option></select></div>
+      <div class="fld"><label>권한</label><select id="nsR"><option value="teacher">선생님 — 담당 반만 보기</option><option value="ta">조교 — 일일리포트만</option><option value="owner">원장 — 전체 관리</option></select></div>
       <div class="foot"><button class="btn sm" id="nsGo">등록</button></div><div class="msg" id="nsMsg"></div>
       <div class="note">등록한 이메일로 이 페이지에서 "처음이면 가입하기"를 하면 바로 쓸 수 있어요. 담당 반은 '반·수강 관리'에서 정합니다.</div></div>`;
   $('body').innerHTML = h;
