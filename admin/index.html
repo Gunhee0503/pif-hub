@@ -194,6 +194,7 @@ tr.top:hover td{background:#e6f5ea}tr.low:hover td{background:#fbe5e5}
       <a class="ext" href="https://pif-consultcard.vercel.app/" target="_blank" rel="noopener" title="PIF 상담카드 (새 창)">PIF 상담카드 ↗</a>
       <a class="ext" href="https://pif-board.vercel.app/" target="_blank" rel="noopener" title="PIF영어 직원 게시판 (새 창)">직원 게시판 ↗</a>
       <a class="ext" href="/report/" title="일일리포트 학생관리">일일리포트 학생관리</a>
+      <a class="ext" id="manLink" href="/manual/" title="처음 오신 분을 위한 업무 매뉴얼">📘 업무 매뉴얼</a>
     </nav>
     <div class="me"><b id="meName"></b><br><span id="meRole"></span></div>
     <button class="btn sm sec" id="out">로그아웃</button>
@@ -304,6 +305,9 @@ async function boot(){
   $('v-login').hidden = true; $('v-app').hidden = false;
   $('meName').textContent = STAFF.name || STAFF.email; $('meRole').textContent = IS_OWNER ? '원장 · 전체 권한' : IS_DESK ? '실장 · 승인·반 배정' : '선생님 · 담당 반';
   $('tabStaff').hidden = !IS_OWNER;
+  { const mr = { teacher:'t', ta:'a', desk:'d' }[STAFF.role] || 'all'; $('manLink').href = '/manual/?role=' + mr;
+    let seen = null; try { seen = localStorage.getItem('pif_manual_seen'); } catch(e) {}
+    if (!seen && !$('manTip')) document.querySelector('#v-app header').insertAdjacentHTML('afterend', `<div id="manTip" style="background:#f1eaf8;color:#5b2d8e;padding:10px 16px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap">처음 오셨나요? 역할별 업무 매뉴얼을 먼저 읽어 보세요. <a href="/manual/?role=${mr}" style="color:#fff;background:#5b2d8e;padding:5px 12px;border-radius:99px;text-decoration:none">업무 매뉴얼 열기</a><button type="button" onclick="try{localStorage.setItem('pif_manual_seen','1')}catch(e){};this.parentNode.remove()" style="font:inherit;background:none;border:0;color:#5b2d8e;cursor:pointer;text-decoration:underline">다음에</button></div>`); }
   if (IS_DESK) { // 실장: 승인 대기 + 학생 반 배정만 (학습 기록은 볼 수 없음)
     document.querySelectorAll('#tabs button').forEach(b => { b.hidden = !['pending','desk'].includes(b.dataset.t); b.classList.toggle('on', b.dataset.t === 'pending'); });
     TAB = 'pending';

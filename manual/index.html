@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PIF 업무 매뉴얼 · 처음 오신 선생님께</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icons/favicon-32.png">
+<style>
+@font-face{font-family:'Pretendard';src:url('/fonts/PretendardVariable.woff2') format('woff2-variations');font-weight:45 920;font-display:swap}
+:root{--ink:#1d1d24;--mute:#6b6b76;--line:#e4e4ea;--bg:#f6f6f9;--card:#fff;--acc:#5b2d8e;--accT:#f1eaf8;--ok:#1f8a5b;--warn:#b4570b;--warnT:#fff3e4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;word-break:keep-all;letter-spacing:-.01em;font-size:15.5px}
+header{background:var(--acc);color:#fff}
+header .in{max-width:900px;margin:0 auto;padding:28px 20px 24px}
+header small{opacity:.8;font-weight:700;letter-spacing:.06em;font-size:12px}
+header h1{margin:4px 0 6px;font-size:28px;line-height:1.3}
+header p{margin:0;opacity:.92}
+nav.toc{position:sticky;top:0;z-index:5;background:#fffffff0;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .in{max-width:900px;margin:0 auto;padding:8px 14px;display:flex;gap:6px;overflow-x:auto}
+nav.toc button{white-space:nowrap;font:inherit;border:0;cursor:pointer;color:var(--ink);font-weight:800;font-size:15px;padding:9px 18px;border-radius:99px;background:var(--bg)}
+nav.toc button:hover{background:var(--accT);color:var(--acc)}nav.toc button.on{background:var(--acc);color:#fff}
+section[hidden]{display:none}.rolehint{font-size:13.5px;color:var(--mute);margin:0 0 4px}
+main{max-width:900px;margin:0 auto;padding:18px 20px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:16px 0;scroll-margin-top:64px}
+h2{font-size:21px;margin:0 0 10px}
+h3{font-size:16.5px;margin:18px 0 6px}
+p{margin:6px 0}
+ul,ol{margin:6px 0;padding-left:22px}li{margin:3px 0}
+.lead{color:var(--mute)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.role{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.role b{display:block;font-size:15.5px}
+.role span{font-size:13.5px;color:var(--mute)}
+.role a{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:700;white-space:nowrap}
+.flow{list-style:none;padding:0;counter-reset:f;display:grid;gap:8px}
+.flow li{counter-increment:f;position:relative;padding:10px 12px 10px 48px;border:1px solid var(--line);border-radius:12px}
+.flow li::before{content:counter(f);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+.flow li b{display:block}
+.who{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:99px;background:var(--accT);color:var(--acc);margin-left:6px;vertical-align:1px}
+.tip{background:var(--warnT);border-left:4px solid var(--warn);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.why{background:var(--accT);border-radius:12px;padding:12px 16px;margin:10px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+a{color:var(--acc)}
+.top{display:inline-block;margin-top:8px;font-size:13px}
+@media print{nav.toc{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <small>PIF ENGLISH · STAFF MANUAL</small>
+  <h1>업무 매뉴얼</h1>
+  <p>처음 오신 강사·조교·실장님이 따로 설명을 듣지 않아도 하루 업무를 할 수 있도록 정리했어요. 아래에서 내 역할을 고르면 필요한 내용만 보여요.</p>
+</div></header>
+<nav class="toc"><div class="in" id="rtabs" role="tablist" aria-label="역할 고르기">
+  <button type="button" data-r="all" role="tab">전체</button><button type="button" data-r="t" role="tab">👩‍🏫 강사</button><button type="button" data-r="a" role="tab">📝 조교</button><button type="button" data-r="d" role="tab">🗂️ 실장</button>
+</div></nav>
+<main>
+
+<section id="start" data-roles="t a d">
+  <h2>시작하기 · 어디로 들어가나요</h2>
+  <p>모든 업무는 아래 네 곳에서 해요. 계정은 원장님이 만들어 드려요. 이메일(아이디)과 비밀번호는 원장님께 받으세요.</p>
+  <table>
+    <tr><th>곳</th><th>주소</th><th>무엇을 하나요</th></tr>
+    <tr><td><b>관리자</b></td><td><a href="/admin/">pif-hub.vercel.app/admin</a></td><td>학생 학습 진도·리포트, 반 관리, 학생 기기 승인</td></tr>
+    <tr><td><b>일일리포트</b></td><td><a href="/report/">pif-hub.vercel.app/report</a></td><td>매 수업 출결·테스트·과제 입력, 시험지 출력, 학부모 카톡 리포트 문구 만들기</td></tr>
+    <tr><td><b>직원 게시판</b></td><td><a href="https://pif-board.vercel.app/" target="_blank" rel="noopener">pif-board.vercel.app</a></td><td>공지, 사진·자료 공유, 직원끼리 소통 (원장님이 등록한 직원만 열림)</td></tr>
+    <tr><td><b>상담카드</b></td><td><a href="https://pif-consultcard.vercel.app/" target="_blank" rel="noopener">pif-consultcard.vercel.app</a></td><td>신규·재원 상담 기록 (원장·실장)</td></tr>
+  </table>
+  <div class="roles">
+    <div class="role"><b>강사 (선생님)</b><span>담당 반 학생의 학습 기록, AI 리포트, 일일리포트 최종 확인</span><br><a href="?role=t#teacher">강사 매뉴얼 →</a></div>
+    <div class="role"><b>조교</b><span>일일리포트만. 출결·점수·과제 등급·피드백 입력</span><br><a href="?role=a#ta">조교 매뉴얼 →</a></div>
+    <div class="role"><b>실장</b><span>일일리포트, 학생 기기 승인, 학생 반 배정</span><br><a href="?role=d#desk">실장 매뉴얼 →</a></div>
+    <div class="role"><b>원장</b><span>전체 권한. 반 만들기, 선생님·직원 계정 관리</span></div>
+  </div>
+  <p class="tip">관리자 화면에 로그인하면 내 권한에 맞는 메뉴만 보여요. 보이지 않는 메뉴는 권한이 없는 것이니 원장님께 말씀해 주세요.</p>
+</section>
+
+<section id="why" data-roles="t a d">
+  <h2>왜 이렇게 일하나요</h2>
+  <div class="why">
+    <p><b>PIF는 "좋은 수업 + 실행 관리"로 성적을 만듭니다.</b> 수업을 잘하는 것만큼, 학생이 과제를 실제로 하고 시험을 통과했는지 매번 확인하고 바로 개입하는 것이 중요해요.</p>
+    <p>그래서 모든 기록은 일일리포트에 남기고, 프로그램이 <b>"오늘 먼저 봐야 할 학생"</b>을 자동으로 골라 줘요. 선생님은 전체 명단을 훑지 않고, 개입이 필요한 학생부터 챙기면 됩니다.</p>
+  </div>
+  <ul>
+    <li><b>기록은 그날 바로</b> · 다음 수업 범위와 재시험이 자동으로 정해지려면 그날 입력이 끝나야 해요.</li>
+    <li><b>판단은 기준으로</b> · 통과·재시험·상담 기준이 정해져 있어요(<a href="#rules">판정 기준</a>). 사람마다 다르게 판단하지 않아요.</li>
+    <li><b>학부모 리포트는 매 수업</b> · 같은 형식으로, 선생님 확인을 거쳐 나가요.</li>
+  </ul>
+</section>
+
+<section id="teacher" data-roles="t">
+  <h2>강사 할 일</h2>
+  <h3>수업 날</h3>
+  <ol>
+    <li><b>수업 전</b> · 일일리포트 <b>시험지 출제</b> 탭에서 오늘 시험지(학생별 단어 시험, 재시험지)를 출력해요.</li>
+    <li><b>수업 후</b> · 조교가 입력을 끝내면 <b>선생님 확인</b> 탭으로 가요.
+      <ul>
+        <li>맨 위 <b>오늘 확인 필요</b> 목록부터 봐요. 미입력, 발송 전 오류, 재시험 미통과, 3회 연속 미통과·과제 미완료 학생이 위에 있어요. 이름을 누르면 그 학생 카드로 가요.</li>
+        <li><b>수업 내용</b>을 반 공통으로 한 번 써요. "AI 2줄 초안"이나 "지난 수업 → 오늘 회차"를 누르면 빨라요.</li>
+        <li>예외 학생(재시험, 이월 등)은 하나씩 또는 <b>모두 승인</b>해요. 다음 범위를 바꿔야 하면 <b>다음 범위 수정</b>.</li>
+        <li>필요하면 <b>선생님 메시지</b>를 반 공통 또는 학생별로 써요.</li>
+      </ul>
+    </li>
+    <li><b>최종 컨펌 → 발송 열기</b>를 누르면 발송 탭이 열려요. 학생별 문구를 복사해 학부모님께 보내고 <b>발송 완료 표시</b>를 눌러요.</li>
+    <li>모두 보냈으면 <b>하루 마감</b>. 진도가 다음 범위로 넘어가고 다음 수업이 열려요.</li>
+  </ol>
+  <h3>주간</h3>
+  <ul>
+    <li>관리자 <b>학습 리포트</b> 탭에서 담당 반 학생의 온라인 학습 진도를 확인해요.</li>
+    <li><b>AI 리포트</b> 탭에서 학생별 리포트 초안을 만들고, 고친 뒤 공유 여부를 정해요.</li>
+    <li>학생 이름을 누르면 상세 화면에서 진단·처방(과제 보내기, 오답 맞춤 시험지 출력)을 할 수 있어요.</li>
+  </ul>
+  <a class="top" href="#start">↑ 맨 위로</a>
+</section>
+
+<section id="ta" data-roles="a">
+  <h2>조교 할 일</h2>
+  <p>조교 아이디로 로그인하면 바로 <b>일일리포트</b>가 열려요.</p>
+  <ol>
+    <li><b>조교 입력</b> 탭 위쪽에서 오늘 <b>작성 조교</b>(내 이름)를 골라요.</li>
+    <li>학생마다 <b>출결</b>(출석·지각·조퇴·결석)을 눌러요. 결석·지각·조퇴면 <b>보충 방식</b>도 골라요.</li>
+    <li><b>테스트 결과</b>를 넣어요. 워드마스터·보카트리는 맞은 개수, 문법 리뷰는 등급이에요. 안 봤으면 N/A와 사유를 골라요.</li>
+    <li><b>과제 등급</b>(자기주도독해, 어휘정리, 보카트리 과제)을 A+~F로 고르고 코멘트 칩을 눌러요. 모두 잘했으면 "출석 학생 과제 전원 A+"가 빨라요.</li>
+    <li>테스트가 같은 범위로 이월되면 그 줄이 노란색이 돼요. 오른쪽 칸에 <b>이월 사유</b>를 적어요.</li>
+    <li><b>조교 피드백</b>을 학생마다 1~2문장 써요. 학생 이름을 꼭 확인하세요. 다른 학생 이름이 섞이면 발송 전 검사에 걸려요.</li>
+    <li><b>다음 미완료 찾기</b>를 눌러 빨간 칸이 하나도 없으면 <b>작성 완료</b>를 눌러요. 이제 선생님이 확인해요.</li>
+  </ol>
+  <p class="tip">입력은 자동 저장되고, 여러 명이 동시에 입력해도 칸 단위로 합쳐져요. 같은 칸을 동시에 다르게 고치면 위쪽에 "동시 수정 확인"이 떠요. 남길 값을 골라 주세요.</p>
+  <a class="top" href="#start">↑ 맨 위로</a>
+</section>
+
+<section id="desk" data-roles="d">
+  <h2>실장 할 일</h2>
+  <ul>
+    <li><b>학생 기기 승인</b> · 학생이 학습 앱(pif-hub.vercel.app/learn)에서 처음 로그인하면 관리자 <b>승인 대기</b>에 떠요. 이름·전화 뒷번호·반을 확인하고 승인 또는 거절해요. 기기를 바꾼 학생은 "기기 해제" 후 다시 로그인하게 해요.</li>
+    <li><b>학생 반 배정</b> · 반을 옮기는 학생은 <b>학생 반 배정</b> 탭에서 옮길 반을 고르고 "옮기기"를 눌러요. 학습 기록은 그대로 따라가요.</li>
+    <li><b>일일리포트</b> · 출결과 보충 일정을 확인하고, 보충 안내 문구를 복사해 보낼 수 있어요. 수업·학생 명단 시간표(학생 수 옆 "학생 N명")에서 반별 장소(본관·2관)와 연락처를 볼 수 있어요.</li>
+    <li><b>상담카드</b> · 신규 상담과 재원 상담 내용을 기록해요.</li>
+  </ul>
+  <p class="tip">실장 계정에서는 학생 성적·학습 기록이 보이지 않아요. 상담에 필요하면 담당 선생님이나 원장님께 요청해 주세요.</p>
+  <a class="top" href="#start">↑ 맨 위로</a>
+</section>
+
+<section id="daily" data-roles="t a d">
+  <h2>일일리포트 하루 흐름</h2>
+  <p class="lead">화면 위쪽 진행 막대(조교 입력 → 작성 완료 → 선생님 컨펌 → 발송 → 마감)가 지금 단계를 보여 줘요.</p>
+  <ol class="flow">
+    <li><b>시험지 출제 <span class="who">선생님·조교</span></b>오늘 시험지와 재시험지를 학생별로 출력해요. 학생마다 문제가 달라요.</li>
+    <li><b>조교 입력 <span class="who">조교</span></b>출결, 점수, 과제 등급, 피드백을 넣고 작성 완료를 눌러요.</li>
+    <li><b>선생님 확인 <span class="who">선생님</span></b>오늘 확인 필요 목록부터 보고, 수업 내용을 쓰고, 예외를 승인한 뒤 최종 컨펌해요.</li>
+    <li><b>발송 <span class="who">선생님·실장</span></b>학생별 문구를 복사해 보내고 발송 완료를 표시해요. 경고가 뜬 학생은 보내기 전에 고쳐요.</li>
+    <li><b>하루 마감 <span class="who">선생님</span></b>기록이 저장되고, 다음 시험 범위와 재시험이 자동으로 정해져요.</li>
+  </ol>
+  <h3>발송 전에 자동으로 잡아내는 것</h3>
+  <ul>
+    <li>수업 내용이 비어 있음</li>
+    <li>피드백이 비어 있음, 피드백·메시지에 다른 학생 이름이 섞임</li>
+    <li>개별 선생님 메시지를 고르고 비워 둠</li>
+    <li>점수가 문항 수를 벗어남, 결석인데 점수가 입력됨</li>
+    <li>아직 입력하지 않은 칸</li>
+  </ul>
+</section>
+
+<section id="rules" data-roles="t a">
+  <h2>판정 기준</h2>
+  <table>
+    <tr><th>항목</th><th>통과 기준</th><th>미통과하면</th></tr>
+    <tr><td>워드마스터 (단어)</td><td>75% 이상</td><td rowspan="3">같은 범위 재시험 (설정에서 "다음 범위 진행 + 재시험 추가"로 바꿀 수 있음)</td></tr>
+    <tr><td>문법 리뷰 (출제자의 시선)</td><td>B 이상</td></tr>
+    <tr><td>보카트리</td><td>75% 이상</td></tr>
+    <tr><td>과제 (독해·어휘정리·보카트리)</td><td>A+ ~ C</td><td>D·F는 "과제 부진"으로 표시</td></tr>
+  </table>
+  <h3>"오늘 확인 필요"에 올라오는 학생</h3>
+  <ul>
+    <li>입력이 덜 끝났거나 발송 전 오류가 있는 학생</li>
+    <li>재시험도 통과하지 못한 학생</li>
+    <li>같은 시험을 3회 연속 통과하지 못한 학생 → <b>상담 필요</b></li>
+    <li>같은 과제를 3회 연속 미완료(D·F 또는 사유 없는 N/A)한 학생 → <b>상담 필요</b></li>
+  </ul>
+  <p>한 번 미통과했거나 과제가 한 번 부진한 학생은 목록 위로 올라오지 않고, 학생 카드에만 표시돼요. 정상 학생은 목록 아래 "정상 진행"을 펼치면 볼 수 있어요.</p>
+</section>
+
+<section id="admin" data-roles="t d">
+  <h2>관리자 메뉴 · 기능과 목적</h2>
+  <table>
+    <tr><th>메뉴</th><th>무엇을 하나요</th><th>누가</th></tr>
+    <tr><td>학습 리포트</td><td>학생별 온라인 학습(보카트리, 구문의 지도, 문법 등) 진도와 점수를 한눈에 봐요.</td><td>선생님·원장</td></tr>
+    <tr><td>반·수강 관리</td><td>반마다 담당 선생님과 수강 코스(어떤 학습 앱이 열리는지)를 정해요. 반 만들기·삭제는 원장만.</td><td>선생님·원장</td></tr>
+    <tr><td>승인 대기</td><td>학생이 처음 로그인한 기기를 승인·거절하고, 기기를 해제해요.</td><td>선생님·실장·원장</td></tr>
+    <tr><td>학생 반 배정</td><td>학생을 다른 반으로 옮겨요.</td><td>실장</td></tr>
+    <tr><td>AI 리포트</td><td>학생 학습 기록으로 리포트 초안을 만들고, 고쳐서 공유해요.</td><td>선생님·원장</td></tr>
+    <tr><td>영상·자료</td><td>단원별 수업 영상 링크, 학생 공지 영상 댓글, 자료 내려받기 기록을 관리해요.</td><td>선생님·원장</td></tr>
+    <tr><td>단어·문법 분석</td><td>반 전체가 자주 틀리는 단어와 문법을 찾아 수업에 반영해요.</td><td>선생님·원장</td></tr>
+    <tr><td>어휘요약문 로드맵</td><td>영동일고 내신반 진도 히트맵, 주의 학생, 종이 시험 점수 입력.</td><td>선생님·원장</td></tr>
+    <tr><td>내신 동형모의고사</td><td>모의고사를 반에 배정·공개하고, 서답형 확인 요청을 판정해요.</td><td>선생님·원장</td></tr>
+    <tr><td>선생님</td><td>직원 계정과 권한(선생님·조교·실장·원장)을 등록·삭제해요.</td><td>원장</td></tr>
+  </table>
+  <p>위쪽 보라색 버튼으로 상담카드, 직원 게시판, 일일리포트, 이 매뉴얼로 바로 갈 수 있어요.</p>
+</section>
+
+<section id="faq" data-roles="t a d">
+  <h2>자주 묻는 것</h2>
+  <details><summary>비밀번호를 잊었어요</summary><p>원장님께 말씀해 주세요. 바로 새로 정해 드려요.</p></details>
+  <details><summary>학생이 "승인 대기"라며 학습 앱에 못 들어가요</summary><p>관리자 <b>승인 대기</b>에서 그 학생을 승인하면 바로 들어가져요. 이름·뒷번호가 틀렸다면 거절 후 다시 로그인하게 해 주세요.</p></details>
+  <details><summary>학생이 휴대폰을 바꿨어요</summary><p>승인 대기 탭 아래 "최근 처리한 기기"에서 예전 기기를 <b>기기 해제</b>하고, 새 기기로 로그인하게 하세요. 학습 기록은 그대로예요.</p></details>
+  <details><summary>테스트 범위를 직접 바꾸고 싶어요</summary><p>선생님 확인 탭의 학생 카드에서 <b>다음 범위 수정</b>을 누르고 사유를 적어요. "자동 계산으로 되돌리기"로 원래대로 돌릴 수 있어요.</p></details>
+  <details><summary>발송했는데 내용이 틀렸어요</summary><p>학부모님께 정정 문구를 따로 보내고, 일일리포트에서 내용을 고친 뒤 담당 선생님께 알려 주세요. 하루 마감 전이면 기록도 고친 내용으로 저장돼요.</p></details>
+  <details><summary>화면이 안 열리거나 버튼이 눌리지 않아요</summary><p>새로고침(Ctrl+F5)하고, 크롬이나 엣지 최신 버전으로 열어 보세요. 그래도 안 되면 화면을 캡처해 직원 게시판에 올려 주세요.</p></details>
+</section>
+
+</main>
+<script>
+try{localStorage.setItem('pif_manual_seen','1')}catch(e){}
+(function(){
+ var q=new URLSearchParams(location.search).get('role'),saved=null;try{saved=localStorage.getItem('pif_manual_role')}catch(e){}
+ var cur=['all','t','a','d'].indexOf(q)>=0?q:(saved||'all');
+ function set(r){cur=r;try{localStorage.setItem('pif_manual_role',r)}catch(e){}
+  document.querySelectorAll('#rtabs button').forEach(function(b){var on=b.dataset.r===r;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  document.querySelectorAll('section[data-roles]').forEach(function(s){s.hidden=r!=='all'&&s.dataset.roles.split(' ').indexOf(r)<0});
+ }
+ document.getElementById('rtabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b){set(b.dataset.r);window.scrollTo({top:document.querySelector('nav.toc').offsetTop})}});
+ set(cur);
+})();
+</script>
+</body>
+</html>

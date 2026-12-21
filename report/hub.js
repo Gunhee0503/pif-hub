@@ -114,6 +114,9 @@
   function start() {
     if (started) return; started = true;
     $('rpLogin').hidden = true; $('rpBar').hidden = false;
+    var mr = { teacher: 't', ta: 'a', desk: 'd' }[STAFF.role] || 'all'; $('rpMan').href = '/manual/?role=' + mr;
+    var seen = null; try { seen = localStorage.getItem('pif_manual_seen'); } catch (e) {}
+    if (!seen) $('rpBar').insertAdjacentHTML('afterend', '<div style="max-width:980px;margin:8px auto 0;padding:10px 16px;background:#f1eaf8;color:#5b2d8e;border-radius:12px;font-size:14px;font-weight:600">처음 오셨나요? <a href="/manual/?role=' + mr + '" style="color:#5b2d8e">역할별 업무 매뉴얼</a>을 먼저 읽어 보세요.</div>');
     $('rpWho').textContent = (STAFF.name || STAFF.email) + (STAFF.role === 'owner' ? ' · 원장' : STAFF.role === 'ta' ? ' · 조교' : STAFF.role === 'desk' ? ' · 실장' : ' · 선생님');
     var s = document.createElement('script'); s.src = 'app.js?v=' + (window.RP_VER || '1'); document.body.appendChild(s);
   }
