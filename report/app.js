@@ -127,6 +127,8 @@ function res(c,v,q){
 }
 function rtxt(c,v,q,pr,nr){const r=res(c,v,q);if(!r)return'';if(r.na)return'N/A'+(nr?` (${nr})`:'');if(r.p)return'PASS'+(pr?` (${pr})`:'');return c.type==='score'?`${r.pass?'PASS':'FAIL'} ${r.pct}% [${fmtN(r.n)}/${fmtN(q)}]`:`${r.pass?'PASS':'FAIL'} [${r.g}]`}
 
+const hwMiss=x=>{const tr=tier(x?.g);return tr==='D'||tr==='F'||(x?.g==='N/A'&&!x?.c)};
+const HWSTREAK=3;
 function calc(s){
  const e=S.en[s.id],T=TK(),ab=e.att==='결석',ex=[],pend=[],out={},miss={};
  for(const k of tracks(s)){
@@ -156,7 +158,7 @@ function calc(s){
  }
  if(e.att!=='출석'&&!e.mk?.how){pend.push('보충 방식');miss.mk=1}
  if(ab)ex.unshift(['결석','테스트 이월']);
- else for(const[k,,nm]of HW(s)){const g=e[k].g,tr=tier(g);if(!g){pend.push(nm);miss[k]=1}else if(tr==='D'||tr==='F')ex.push(['과제 부진',`${nm} ${g}`]);else if(g==='N/A')ex.push(['N/A',`${nm} 사유 확인`])}
+ else for(const[k,,nm]of HW(s)){const g=e[k].g,tr=tier(g);if(!g){pend.push(nm);miss[k]=1}else if(tr==='D'||tr==='F')ex.push(['과제 부진',`${nm} ${g}`]);else if(g==='N/A')ex.push(['N/A',`${nm} 사유 확인`]);const hs=(s.hwf?.[k]||0)+(g&&hwMiss(e[k])?1:0);if(hs>=HWSTREAK)ex.push(['연속 과제 미완료',`${nm} ${hs}회 연속 — 상담 필요`])}
  const assign=[{key:'a-rd',t:RDs(s),carry:false},{key:'a-vc',t:VCs(s),carry:false}];
  if(s.vt?.on)assign.push({key:'a-vt',t:`[보카트리] ${VTL[s.vt.lv].name} ${out.vt.i}강 복습`,carry:false});
  assign.push({key:'a-gr',t:`[문법] 출제자의 시선 [${s.gr.lv==='gb'?'기본':'실력'} ${out.gr.i}회]${out.gr.same&&out.gr.fail?' 오답 다시 풀기':''}`,carry:out.gr.same});
@@ -464,12 +466,13 @@ function sendCheck(s,r){
  }
  return out;
 }
-const IVW={'연속 미통과':3,'재시험 미통과':3,'과제 부진':2,'같은 범위':2,'결석':1,'N/A':1,'교재 종료':1};
+// 기준(원장 12/21 완화안): 과제 3회 연속 미완료, 단어 등 테스트는 재시험 미통과·3회 연속 미통과만 '먼저 볼 학생'
+const IVW={'연속 미통과':3,'재시험 미통과':3,'연속 과제 미완료':3,'과제 부진':1,'같은 범위':1,'결석':1,'N/A':1,'교재 종료':1};
 function todayItems(){
  return all().map(x=>{const it=[];
   if(x.r.pend.length)it.push({w:3,c:'miss',t:x.r.pend.join(', ')});
   for(const m of sendCheck(x.s,x.r))it.push({w:3,c:'err',t:m});
-  for(const[k,v]of x.r.ex)it.push({w:x.r.ab&&k==='같은 범위'?1:(IVW[k]??1),c:'ex',t:`${k} · ${v}`});
+  for(const[k,v]of x.r.ex)it.push({w:IVW[k]??1,c:'ex',t:`${k} · ${v}`});
   it.sort((a,b)=>b.w-a.w);
   return{...x,it,w:it.reduce((a,b)=>Math.max(a,b.w),0)};
  });
@@ -1486,6 +1489,7 @@ async function saveDay(final){
 }
 async function closeDay(){
  await saveDay(true);
+ for(const s of S.students){const e0=S.en[s.id];if(e0&&e0.att!=='결석'){s.hwf??={};for(const[k]of HW(s)){const x=e0[k];if(!x?.g)continue;s.hwf[k]=hwMiss(x)?(s.hwf[k]||0)+1:0}}}
  for(const s of S.students){const r=calc(s);for(const k of tracks(s)){const o=r.out[k];Object.assign(s[k],{i:o.i,rts:o.rts,f:o.f,why:o.same?o.why:''});if(k==='wm'){s.wm.n=o.n;s.wm.b=o.b}}}
  if(S.lesson.trim())S.lib=[{date:S.date,cls:S.cls.name,mat:S.mat,text:S.lesson},...(S.lib||[]).filter(x=>!(x.date===S.date&&x.cls===S.cls.name))].slice(0,80);
  {const cut=fd(new Date(Date.now()-30*864e5));S.mk=mkItems().map(({live,...x})=>x).filter(x=>!x.done||(x.when||x.from)>=cut).slice(0,200)}
