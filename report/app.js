@@ -1594,7 +1594,7 @@ const TTLV={A:'파운데이션',B:'인터(심화)',P:'예비고1 프라임'};
 const TTDEF={'mf-fd':['A-1','e'],'tt-fd':['A-2','e'],'tt-it':['B-2','e'],'mf-it':['B-1','l'],'mf-pr':['P-1','l'],'tt-pr':['P-2','l']};
 const slotOf=c=>c.slot||TTDEF[c.id]?.[0]||'',tOf=c=>c.t||TTDEF[c.id]?.[1]||'';
 const TTPL={'A-1':'본관','B-1':'본관','P-1':'2관','A-2':'본관','B-2':'본관','P-2':'2관'};
-const placeOf=c=>c.place||TTPL[slotOf(c)]||'';
+const placeOf=c=>window.PIF_TT?.[c.id]?.place||c.place||TTPL[slotOf(c)]||'';
 const TEL={};
 const loadTel=async id=>{if(!db||local||!id||id==='main')return;try{const sn=await db.doc('tel/'+id).get();TEL[id]=sn.exists?sn.data():{list:[]}}catch(e){TEL[id]={list:[]}}if($('roster')?.open&&(CID||'main')===id)drawRoster(true)};
 const telA=t=>{const d=String(t||'').replace(/[^0-9]/g,'');return d.length>=9?`<a class="tel" href="tel:${d}">${h(t)}</a>`:`<span class="note">없음</span>`};

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PIF 수업 시간표</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icons/favicon-32.png">
+<style>
+@font-face{font-family:'Pretendard';src:url('/fonts/PretendardVariable.woff2') format('woff2-variations');font-weight:45 920;font-display:swap}
+:root{--ink:#1d1d24;--mute:#6b6b76;--line:#e4e4ea;--bg:#f6f6f9;--card:#fff;--acc:#5b2d8e;--accT:#f1eaf8;--p1:#3b6fd4;--p2:#d2691e;--red:#d6455d}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;letter-spacing:-.01em;font-size:14.5px;line-height:1.55}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:900;font-size:17px;text-decoration:none;color:var(--ink)}.logo span{color:var(--acc)}
+.seg{display:inline-flex;background:var(--bg);border-radius:99px;padding:3px}
+.seg button{font:inherit;font-weight:800;border:0;background:none;padding:7px 18px;border-radius:99px;cursor:pointer;color:var(--mute)}
+.seg button.on{background:var(--acc);color:#fff}
+.sp{flex:1}
+.me{font-size:13px;color:var(--mute)}
+a.back{font-size:13px;color:var(--mute);text-decoration:none}
+main{max-width:1180px;margin:0 auto;padding:16px 18px 80px}
+.blk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.bh{display:flex;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.bh h2{margin:0;font-size:19px}
+.tag{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--accT);color:var(--acc)}
+.btn{font:inherit;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 13px;cursor:pointer;color:var(--ink)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.r{color:var(--red);border-color:#f0c4cc}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.col{min-width:0}
+.dh{text-align:center;font-weight:800;background:var(--bg);border-radius:8px;padding:5px 0;margin-bottom:6px}
+.it{border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:7px 9px;margin-bottom:6px;background:#fff;text-align:left;font:inherit;width:100%;display:block}
+button.it{cursor:pointer}button.it:hover{background:var(--accT)}
+.it b{display:block;font-size:13.5px;line-height:1.35}
+.it .t{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pl{display:inline-block;font-size:11px;font-weight:800;padding:0 7px;border-radius:99px;color:#fff;background:var(--p1);margin-right:4px;vertical-align:1px}.pl.p2{background:var(--p2)}.pl.px{background:#777}
+.rm{font-size:12px;color:var(--ink)}
+.empty{color:var(--mute);font-size:13.5px;padding:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:12px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{background:var(--bg);white-space:nowrap}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);box-shadow:0 20px 60px #0004}
+dialog::backdrop{background:#0006}
+.fm{padding:18px 20px}
+.fm h3{margin:0 0 12px}
+.fr{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;margin:8px 0}
+.fr label{font-weight:700;font-size:13.5px}
+.fr input,.fr select,.fr textarea{font:inherit;border:1px solid #d2d2d7;border-radius:9px;padding:7px 10px;width:100%;background:#fff}
+.days{display:flex;gap:4px;flex-wrap:wrap}.days label{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-weight:600;cursor:pointer}
+.tm{display:flex;gap:6px;align-items:center}.tm input{width:auto;flex:1}
+.ft{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}.ft .sp{flex:1}
+.msg{color:var(--red);font-size:13px;min-height:18px;margin-top:6px}
+.note{color:var(--mute);font-size:13px}
+#gate{max-width:420px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+#gate input{font:inherit;width:100%;border:1px solid #d2d2d7;border-radius:9px;padding:9px 11px;margin:5px 0}
+@media (max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{header .seg,header .btn,.btn,a.back{display:none}body{background:#fff}.blk{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="/admin/">PIF <span>수업 시간표</span></a>
+  <div class="seg" id="divs"><button data-d="mid" class="on">중등부</button><button data-d="high">고등부</button></div>
+  <span class="sp"></span>
+  <span class="me" id="me"></span>
+  <a class="back" href="/admin/">← 관리자</a>
+</div></header>
+<main id="main"><p class="note">불러오는 중…</p></main>
+<div id="gate" hidden>
+  <b style="font-size:17px">로그인</b>
+  <p class="note">관리자·일일리포트와 같은 계정이에요.</p>
+  <input id="gE" type="email" placeholder="이메일" autocomplete="username">
+  <input id="gP" type="password" placeholder="비밀번호" autocomplete="current-password">
+  <button class="btn p" id="gGo" style="width:100%;margin-top:6px">로그인</button>
+  <div class="msg" id="gM"></div>
+</div>
+<dialog id="dlg"><form class="fm" id="fm" method="dialog">
+  <h3 id="fT">반 수정</h3>
+  <div class="fr"><label>구분</label><select id="fDiv"><option value="mid">중등부</option><option value="high">고등부</option></select></div>
+  <div class="fr"><label>종류</label><select id="fKind"><option value="regular">정규</option><option value="naesin">내신</option></select></div>
+  <div class="fr"><label id="fNameL">반 이름</label><input id="fName" placeholder="예: A-1 월금 중등 파운데이션 / 영동일고 1학년 내신"></div>
+  <div class="fr"><label>요일</label><div class="days" id="fDays"></div></div>
+  <div class="fr"><label>수업 시간</label><div class="tm"><input id="fS" type="time"> ~ <input id="fE" type="time"></div></div>
+  <div class="fr"><label>수업 장소</label><input id="fPlace" list="places" placeholder="본관 / 2관"><datalist id="places"><option value="본관"><option value="2관"></datalist></div>
+  <div class="fr"><label>강의실</label><input id="fRoom" placeholder="예: 301호, A강의실"></div>
+  <div class="fr"><label>담당 선생님</label><input id="fTeacher" placeholder="이름"></div>
+  <div class="fr"><label>메모</label><input id="fMemo" placeholder="예: 1/5부터 시간 변경"></div>
+  <div class="msg" id="fM"></div>
+  <div class="ft"><button type="button" class="btn r" id="fDel">삭제</button><span class="sp"></span><button type="button" class="btn" id="fX">취소</button><button type="button" class="btn p" id="fOk">저장</button></div>
+</form></dialog>
+<script src="/shared/supabase.js"></script>
+<script>
+const SB=window.supabase.createClient('https://ucacbqkmckucahvsowtu.supabase.co','sb_publishable_Eh7x8AdkJx44szuHJtIbAQ__LmzxNac',{auth:{persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAYS=['일','월','화','수','목','금','토'],SHOW=[1,2,3,4,5,6];
+const KIND={regular:'정규반',naesin:'내신반'},DIV={mid:'중등부',high:'고등부'};
+const COL=['#5b2d8e','#2f6fd6','#1f8a5b','#d2691e','#c2185b','#00838f','#6d4c41','#7b1fa2'];
+let ME=null,CAN=false,ROWS=[],DV=(()=>{try{return localStorage.getItem('pif_tt_div')||'mid'}catch(e){return 'mid'}})(),EDIT=null;
+const plc=p=>p==='2관'?'p2':p==='본관'?'':'px';
+const tm=r=>r.start_t?`${r.start_t}${r.end_t?'~'+r.end_t:''}`:'시간 미정';
+function render(){
+  document.querySelectorAll('#divs button').forEach(b=>b.classList.toggle('on',b.dataset.d===DV));
+  let h='';
+  for(const k of ['regular','naesin']){
+    const L=ROWS.filter(r=>r.div===DV&&r.kind===k).sort((a,b)=>(a.start_t||'').localeCompare(b.start_t||'')||a.sort-b.sort||a.name.localeCompare(b.name));
+    h+=`<section class="blk"><div class="bh"><h2>${DIV[DV]} ${KIND[k]}</h2><span class="tag">${L.length}개 반</span><span class="sp" style="flex:1"></span>${CAN?`<button class="btn" data-add="${k}">+ ${KIND[k]} 추가</button>`:''}</div>`;
+    if(!L.length){h+=`<div class="empty">아직 등록된 ${KIND[k]}이 없어요.${CAN?' 오른쪽 위 버튼으로 추가해 주세요.':''}</div></section>`;continue}
+    h+=`<div class="grid">${SHOW.map(d=>`<div class="col"><div class="dh">${DAYS[d]}</div>${L.filter(r=>(r.days||[]).includes(d)).map(r=>card(r)).join('')||'<div class="empty" style="text-align:center">-</div>'}</div>`).join('')}</div>`;
+    h+=`<table><tr><th>반 이름</th><th>요일</th><th>시간</th><th>장소</th><th>강의실</th><th>담당</th><th>메모</th></tr>${L.map(r=>`<tr><td><b>${esc(r.name)||'<span class="note">(이름 없음)</span>'}</b></td><td>${(r.days||[]).map(d=>DAYS[d]).join('·')}</td><td>${esc(tm(r))}</td><td>${r.place?`<span class="pl ${plc(r.place)}">${esc(r.place)}</span>`:''}</td><td>${esc(r.room)}</td><td>${esc(r.teacher)}</td><td class="note">${esc(r.memo)}</td></tr>`).join('')}</table></section>`;
+  }
+  h+=`<p class="note">${CAN?'반 칸을 누르면 수정할 수 있어요. 바꾼 내용은 바로 모든 직원에게 보여요.':'보기 전용이에요. 수정은 선생님·실장·원장만 할 수 있어요.'}</p>`;
+  $('main').innerHTML=h;
+}
+function card(r){
+  const c=COL[Math.abs([...r.id].reduce((a,ch)=>a*31+ch.charCodeAt(0)|0,0))%COL.length];
+  const inner=`<b>${esc(r.name)||'(이름 없음)'}</b><div class="t">${esc(tm(r))}</div><div>${r.place?`<span class="pl ${plc(r.place)}">${esc(r.place)}</span>`:''}${r.room?`<span class="rm">${esc(r.room)}</span>`:''}</div>${r.teacher?`<div class="t">${esc(r.teacher)}</div>`:''}`;
+  return CAN?`<button type="button" class="it" style="border-left-color:${c}" data-ed="${esc(r.id)}">${inner}</button>`:`<div class="it" style="border-left-color:${c}">${inner}</div>`;
+}
+function openForm(r,kind){
+  EDIT=r||null;
+  $('fT').textContent=r?'반 수정':'반 추가';
+  $('fDiv').value=r?r.div:DV;$('fKind').value=r?r.kind:kind;
+  $('fName').value=r?.name||'';$('fS').value=r?.start_t||'';$('fE').value=r?.end_t||'';
+  $('fPlace').value=r?.place||'';$('fRoom').value=r?.room||'';$('fTeacher').value=r?.teacher||'';$('fMemo').value=r?.memo||'';
+  $('fDays').innerHTML=SHOW.map(d=>`<label><input type="checkbox" value="${d}"${(r?.days||[]).includes(d)?' checked':''}>${DAYS[d]}</label>`).join('');
+  $('fDel').hidden=!r;$('fM').textContent='';nameLabel();
+  $('dlg').showModal();
+}
+const nameLabel=()=>{$('fNameL').textContent=$('fKind').value==='regular'?'반 이름 (필수)':'반 이름'};
+$('fKind').onchange=nameLabel;
+$('fX').onclick=()=>$('dlg').close();
+$('fOk').onclick=async()=>{
+  const row={div:$('fDiv').value,kind:$('fKind').value,name:$('fName').value.trim(),days:[...$('fDays').querySelectorAll('input:checked')].map(x=>+x.value),
+    start_t:$('fS').value,end_t:$('fE').value,place:$('fPlace').value.trim(),room:$('fRoom').value.trim(),teacher:$('fTeacher').value.trim(),memo:$('fMemo').value.trim(),updated_at:new Date().toISOString(),updated_by:ME.email};
+  if(row.kind==='regular'&&!row.name)return $('fM').textContent='정규반은 반 이름을 꼭 적어 주세요.';
+  if(!row.name&&row.kind==='naesin')row.name='내신반';
+  if(!row.days.length)return $('fM').textContent='요일을 하나 이상 골라 주세요.';
+  if(row.start_t&&row.end_t&&row.end_t<=row.start_t)return $('fM').textContent='끝나는 시간이 시작 시간보다 늦어야 해요.';
+  $('fOk').disabled=true;
+  const q=EDIT?SB.from('hub_timetable').update(row).eq('id',EDIT.id):SB.from('hub_timetable').insert({...row,id:'c'+Date.now().toString(36),sort:ROWS.length+1});
+  const {error}=await q;$('fOk').disabled=false;
+  if(error)return $('fM').textContent='저장하지 못했어요: '+error.message;
+  $('dlg').close();load();
+};
+$('fDel').onclick=async()=>{
+  if(!EDIT||!confirm(`'${EDIT.name}' 반을 시간표에서 지울까요?`))return;
+  const {error}=await SB.from('hub_timetable').delete().eq('id',EDIT.id);
+  if(error)return $('fM').textContent='지우지 못했어요: '+error.message;
+  $('dlg').close();load();
+};
+$('main').addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');if(a)return openForm(null,a.dataset.add);
+  const b=e.target.closest('[data-ed]');if(b)return openForm(ROWS.find(r=>r.id===b.dataset.ed));
+});
+$('divs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;DV=b.dataset.d;try{localStorage.setItem('pif_tt_div',DV)}catch(x){}render()});
+async function load(){
+  const {data,error}=await SB.from('hub_timetable').select('*');
+  if(error){$('main').innerHTML='<p class="note">시간표를 불러오지 못했어요. 새로고침해 주세요.</p>';return}
+  ROWS=data||[];render();
+}
+async function boot(){
+  const s=await SB.auth.getSession(),u=s.data.session&&s.data.session.user;
+  if(!u||u.is_anonymous){$('main').hidden=true;$('gate').hidden=false;return}
+  const r=await SB.from('staff').select('email,name,role').eq('email',(u.email||'').toLowerCase());
+  ME=r.data&&r.data[0];
+  if(!ME){$('main').hidden=true;$('gate').hidden=false;$('gM').textContent='등록된 직원 계정이 아니에요.';return}
+  CAN=['owner','teacher','desk'].includes(ME.role);
+  $('gate').hidden=true;$('main').hidden=false;
+  $('me').textContent=(ME.name||ME.email)+' · '+({owner:'원장',teacher:'선생님',ta:'조교',desk:'실장'}[ME.role]||'')+(CAN?' · 수정 가능':' · 보기 전용');
+  load();
+}
+$('gGo').onclick=async()=>{$('gM').textContent='로그인 중…';const r=await SB.auth.signInWithPassword({email:$('gE').value.trim(),password:$('gP').value});if(r.error){$('gM').textContent='이메일이나 비밀번호가 맞지 않아요.';return}$('gM').textContent='';boot()};
+$('gP').onkeydown=e=>{if(e.key==='Enter')$('gGo').click()};
+boot();
+</script>
+</body>
+</html>

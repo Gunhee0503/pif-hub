@@ -32,7 +32,7 @@
       ]
     },
     {
-      "source": "/manual/(.*)",
+      "source": "/(manual|timetable)/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
