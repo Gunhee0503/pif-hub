@@ -879,6 +879,11 @@ function vSpare(){
  return `<details class="blk spd" id="spd"${S.ui?.spOpen?' open':''}><summary><b>여분시험지 출력</b>${cnt?` <span class="bx p">${on.length}종 ${cnt}부</span>`:''}<span class="cap"></span></summary><p class="note" style="margin:6px 0 0">이름 칸은 비우고 날짜만 넣어요 · 당일 재시험·선생님 확인용</p>
  ${ty.length?ty.map(t=>{const v=spOf(t.key);return `<div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:10px;padding:5px 0"><label class="ck" style="flex:1">${''}<input type="checkbox" id="sp-${h(t.key)}" data-sp="${h(t.key)}"${v.on?' checked':''}> ${h(t.lab)}</label><span class="spn"><input type="number" inputmode="numeric" min="1" max="30" id="spn-${h(t.key)}" data-spn="${h(t.key)}" value="${v.n||1}" aria-label="여분 매수">부</span></div>`}).join(''):'<p class="note" style="margin:6px 0 0">오늘 출제할 시험지가 정해지면 여기에 종류가 나와요.</p>'}</details>`;
 }
+// 시험지 출제 첫 화면: 신규 학생 추가
+function addStuCard(){
+ const u=S.ui?.ns||{},L=S.students,fr=u.from??(L[0]?.id||'');
+ return `<section class="card" id="nscard"><span class="lb"><b>신규 학생 추가</b> · 진도는 고른 학생과 같게 시작해요. 추가한 뒤 아래 카드에서 단어 Day·문법 회차를 바로 고칠 수 있어요</span><div class="row"><input type="text" id="ns-name" data-ns="name" value="${h(u.name||'')}" placeholder="이름" style="flex:1;min-width:90px"><input type="text" id="ns-sch" data-ns="sch" value="${h(u.sch||'')}" placeholder="학교·학년 (선택) 예: 배명중1" style="flex:1.4;min-width:130px"></div><div class="row" style="margin-top:8px"><span class="note">진도 맞출 학생</span><select id="ns-from" data-ns="from">${L.map(x=>`<option value="${h(x.id)}"${fr===x.id?' selected':''}>${h(x.name)}</option>`).join('')}<option value="-"${fr==='-'?' selected':''}>처음부터 (Day 1 · 1회)</option></select><button class="btn r s" data-a="addstu">+ 학생 추가</button></div></section>`;
+}
 function vTests(){
  const T=TK(),nb=Object.keys(BANK).length;
  let o=`<h2>${h(md(genDate()))} 시험지 출제${AH()?` <span class="bx p">${AHL[AH()]} 미리 출제</span>`:''}</h2><p class="lead">학생마다 ${AH()?AHL[AH()]:'오늘'} 범위의 시험지를 찾아 이름과 날짜를 넣고, 한 파일로 묶어 저장해요. 정답 페이지는 빼고 학생용만 묶습니다.</p>`;
@@ -887,13 +892,18 @@ function vTests(){
  ${AH()?`<p class="note hlnote">${AHL[AH()]} 시험지는 그 사이 테스트를 모두 <b>통과</b>한다고 보고 범위를 미리 당겨서 만들어요. 미통과·결석이 생기면 그 학생 것은 다시 뽑아야 해요. 재시험지는 오늘 기준으로만 만들 수 있어요.</p>`:''}<div class="row"><span class="lb" style="margin:0"><b>정답지</b></span><label class="ck"><input type="checkbox" id="ans-s" data-gen="ansS"${ANS_S()?' checked':''}> 학생별 배부용</label><label class="ck"><input type="checkbox" id="gen-cover" data-gen="cover"${S.gen?.cover!==false?' checked':''}> 테스트표지</label><span class="seg">${[['student','학생별로 묶기'],['kind','종류별로 묶기']].map(([v,t])=>`<button class="${(S.gen?.order||'student')===v?'on':''}" data-a="genorder" data-v="${v}">${t}</button>`).join('')}</span></div>
  ${vSpare()}<p class="note" style="margin:8px 0 0">양면 인쇄 기준으로 시험지마다 짝수 쪽에서 끝나도록 빈 쪽을 넣어요. 시험지가 바뀌면 항상 새 종이에서 시작합니다.</p>
  <div class="bar" style="margin:12px 0 0"><button class="btn r" data-a="gen" data-v="today"${busy?' disabled':''}>${AHL[AH()]} 시험지 PDF 만들기</button><button class="btn" data-a="gen" data-v="retest"${busy||AH()?' disabled':''}>재시험지 PDF 만들기</button><button class="btn" data-a="gen" data-v="spare"${busy?' disabled':''}>여분만 만들기</button><button class="btn hwb" data-a="gen" data-v="hw"${busy?' disabled':''}>[문법] 과제배부 (출제자의 시선)</button><span class="note" id="genmsg">${busy?'만드는 중…':`등록된 시험지 ${nb}개`}</span></div></section>`;
+ o+=addStuCard();
  for(const[ix,s]of S.students.entries()){
-  o+=`<section class="card st" style="--sc:${col(ix)}">${cardHead(s,ix,S.en[s.id]?.att==='결석'?'<span class="bx">오늘 결석 표시</span>':'')}<div class="sbody gl">`;
+  const da=S.ui?.delAsk===s.id,delB=da?`<span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn s" data-a="delstu" data-s="${s.id}" style="color:#c0392b;border-color:#e6b0aa">정말 빼기</button><button class="btn s" data-a="delno">취소</button></span>`:`<button class="btn s" data-a="delask" data-s="${s.id}" aria-label="${h(s.name)} 명단에서 빼기">빼기</button>`;
+  o+=`<section class="card st" style="--sc:${col(ix)}">${cardHead(s,ix,(S.en[s.id]?.att==='결석'?'<span class="bx">오늘 결석 표시</span> ':'')+delB)}<div class="sbody gl">`;
   for(const k of tracks(s)){
    const st=s[k],c=T[k],ai=atI(s,k),docs=bankFor(s,k,ai),rr=AH()?[]:retestRanges(s,k);
    const rtDocs=rr.flatMap(x=>k==='wm'?bankFor({...s,wm:{...s.wm,n:x.n||s.wm.n}},k,x.i):bankFor(s,k,x.i));
    const name=k==='wm'?`${bookOf(st.b).custom?'어휘':'워드마스터'} ${bookOf(st.b).name}`:k==='gr'?'문법 출제자의 시선':'보카트리';
-   o+=`<div class="gi${st.why||(st.rts||[]).length?' hl':''}"><div class="gn"><b>${h(name)}</b> ${h(c.lab(st,ai))}${k==='wm'?` · ${fmtN(c.q(st,{}))}문항`:''} ${docs.length?(docs[0].gen?`<span class="ok">✓ 자동 출제</span>`:`<span class="ok">✓ 시험지</span>`):'<span class="no">파일 없음</span>'}${rr.length?`<div class="note">재시험 대상: ${h(rr.map(x=>x.lab).join(', '))}${st.why?' · '+h(st.why):''}${rtDocs.length?'':' · 파일 없음'}</div>`:''}</div><label class="ck"><input type="checkbox" id="inc-${s.id}-${k}" data-inc="${k}" data-s="${s.id}"${genInc(s.id,k)?' checked':''}> 출제</label><label class="ck"><input type="checkbox" id="rt-${s.id}-${k}" data-rtc="${k}" data-s="${s.id}"${genRt(s,k)?' checked':''}> 재시험</label></div>`;
+   const ed=k==='wm'?`<div class="row ged"><select id="twb-${s.id}" data-sb="b" data-s="${s.id}" aria-label="어휘 교재">${bookOpts(st.b,false)}</select><select id="twi-${s.id}" data-sb="i" data-s="${s.id}" aria-label="단어 Day">${Array.from({length:bookDays(st.b)},(_,j)=>j+1).map(d=>`<option value="${d}"${st.i===d?' selected':''}>${AH()?'오늘 ':''}Day ${d}부터</option>`).join('')}</select><select id="twn-${s.id}" data-sw="n" data-s="${s.id}" aria-label="배부 Day 수">${[1,2,3,4].map(d=>`<option value="${d}"${(st.n||2)===d?' selected':''}>${d}일 배부</option>`).join('')}</select></div>`
+    :k==='gr'?`<div class="row ged"><span class="seg">${[['gs','실력'],['gb','기본']].map(([v,t])=>`<button class="${st.lv===v?'on':''}" data-a="grlv" data-s="${s.id}" data-v="${v}">${t}</button>`).join('')}</span><select id="tgi-${s.id}" data-sg="i" data-s="${s.id}" aria-label="문법 회차">${Array.from({length:GMAX},(_,j)=>j+1).map(d=>`<option value="${d}"${st.i===d?' selected':''}>${AH()?'오늘 ':''}${d}회</option>`).join('')}</select></div>`
+    :`<div class="row ged"><select id="tvi-${s.id}" data-sv="i" data-s="${s.id}" aria-label="보카트리 강">${Array.from({length:c.max(st)},(_,j)=>j+1).map(d=>`<option value="${d}"${st.i===d?' selected':''}>${AH()?'오늘 ':''}${h(VTL[st.lv]?.name||'')} ${d}강</option>`).join('')}</select></div>`;
+   o+=`<div class="gi${st.why||(st.rts||[]).length?' hl':''}"><div class="gn"><b>${h(name)}</b> ${h(c.lab(st,ai))}${k==='wm'?` · ${fmtN(c.q(st,{}))}문항`:''}${cyB(st.cy)} ${docs.length?(docs[0].gen?`<span class="ok">✓ 자동 출제</span>`:`<span class="ok">✓ 시험지</span>`):'<span class="no">파일 없음</span>'}${rr.length?`<div class="note">재시험 대상: ${h(rr.map(x=>x.lab).join(', '))}${st.why?' · '+h(st.why):''}${rtDocs.length?'':' · 파일 없음'}</div>`:''}${ed}</div><label class="ck"><input type="checkbox" id="inc-${s.id}-${k}" data-inc="${k}" data-s="${s.id}"${genInc(s.id,k)?' checked':''}> 출제</label><label class="ck"><input type="checkbox" id="rt-${s.id}-${k}" data-rtc="${k}" data-s="${s.id}"${genRt(s,k)?' checked':''}> 재시험</label></div>`;
    if(k==='gr'){const v=hwOf(s),hd=hwDoc(s,v.i);o+=`<div class="gi hw"><div class="gn"><b>과제용</b> 출제자의 시선 ${st.lv==='gb'?'기본':'실력'} <span class="spn"><input type="number" inputmode="numeric" min="1" max="${GMAX}" id="hwi-${s.id}" data-hwi="${s.id}" value="${v.i}" aria-label="과제 회차">회</span> ${hd?'<span class="ok">✓ 과제지</span>':'<span class="no">파일 없음</span>'}<div class="note">다음 수업 과제로 배부 · 과제지 PDF에 따로 묶여요</div></div><label class="ck"><input type="checkbox" id="hwc-${s.id}" data-hwc="${s.id}"${v.on?' checked':''}> 배부</label></div>`}
   }
   o+=`</div></section>`;
@@ -1331,6 +1341,22 @@ $('main').addEventListener('click',async ev=>{
  const a=b.dataset.a,sid=b.dataset.s,k=b.dataset.k,v=b.dataset.v,e=sid?S?.en[sid]:null;
  if(a==='hand'){S.handed??={};S.handed[sid]=b.checked;save();return}
  if(a==='seed'){S=seed();save(true);render();return}
+ if(a==='addstu'){
+  const nm=($('ns-name')?.value||'').trim(),sch=($('ns-sch')?.value||'').trim(),fid=$('ns-from')?.value||'';
+  if(!nm){toast('이름을 써 주세요');$('ns-name')?.focus();return}
+  if(S.students.some(x=>x.name===nm)&&S.ui?.nsDup!==nm){S.ui.nsDup=nm;S.ui.ns={name:nm,sch,from:fid};toast(`'${nm}' 학생이 이미 있어요. 그래도 추가하려면 한 번 더 누르세요`);return}
+  const f=fid&&fid!=='-'?stu(fid):null,f0=S.students[0],id=`${CID||'main'}-n${Date.now().toString(36)}`;
+  const ns={id,name:nm,...(sch?{sch}:{}),
+   wm:{b:(f||f0)?.wm.b||'hc',i:f?f.wm.i:1,n:(f||f0)?.wm.n||2,rts:[],f:0},
+   gr:{lv:(f||f0)?.gr.lv||'gs',i:f?f.gr.i:1,rts:[],f:0},
+   vt:f?.vt?{on:!!f.vt.on,lv:f.vt.lv,i:f.vt.i,rts:[],f:0}:{on:false,lv:'e',i:1,rts:[],f:0}};
+  if(f?.rdT)ns.rdT=f.rdT;if(f?.vcT)ns.vcT=f.vcT;
+  S.students.push(ns);S.en[id]=fresh();S.ui.ns={from:fid};S.ui.nsDup=null;save(true);render();
+  setTimeout(()=>{const el=document.querySelectorAll('#main section.card.st');el[el.length-1]?.scrollIntoView({behavior:'smooth',block:'center'})},80);
+  toast(`${nm} 학생을 추가했어요`);return}
+ if(a==='delask'){S.ui.delAsk=sid;render();return}
+ if(a==='delno'){S.ui.delAsk=null;render();return}
+ if(a==='delstu'){const nm=stu(sid)?.name||'';S.students=S.students.filter(x=>x.id!==sid);delete S.en[sid];S.ui.delAsk=null;save(true);render();toast(`${nm} 학생을 명단에서 뺐어요`);return}
  if(a==='goto'){const el=document.getElementById('st-'+v);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1400)}return}
  if(a==='cfgo'){$('cfx')?.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(a==='cfmine'||a==='cftheirs'){const c=CONF.find(x=>x.id===v);CONF=CONF.filter(x=>x.id!==v);if(c&&a==='cfmine'){if(c.kind==='c')setP(S,c.path,CP(c.mine));else setP(S.en[c.sid],c.path,CP(c.mine));save(true)}render();return}
@@ -1447,6 +1473,7 @@ $('main').addEventListener('change',ev=>{
  if(el.dataset.mkrep){const e=S.en[sid];e.mk={...(e.mk||{}),rep:el.checked};save();render();return}
  if(el.dataset.hwt){const s=stu(sid),f=el.dataset.hwt==='rd'?'rdT':'vcT',v=el.value.trim();if(v&&v!==(f==='rdT'?RD:VC))s[f]=v;else delete s[f];save();render();return}
  if(el.dataset.up){S.ui.up??={};S.ui.up[el.dataset.up]=el.value;return}
+ if(el.dataset.ns){S.ui??={};S.ui.ns??={};S.ui.ns[el.dataset.ns]=el.value;return}
  if(el.dataset.sb==='b'&&el.value==='__new'){S.ui??={};S.ui.nb=sid;render();setTimeout(()=>$('nb-name-'+sid)?.focus(),50);return}
  if(el.dataset.sb){const s=stu(sid);if(el.dataset.sb==='b'){s.wm.b=el.value;s.wm.i=Math.min(s.wm.i,bookDays(el.value));s.wm.rts=[]}else{s.wm.i=+el.value}S.en[sid].wm.rt={};save();render();return}
  if(el.dataset.sg){stu(sid).gr.i=+el.value;S.en[sid].gr.rt={};save();render();return}
