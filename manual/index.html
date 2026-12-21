@@ -14,6 +14,8 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;word-break:keep-all;letter-spacing:-.01em;font-size:15.5px}
 header{background:var(--acc);color:#fff}
 header .in{max-width:900px;margin:0 auto;padding:28px 20px 24px}
+header .close{position:absolute;right:20px;top:22px;font:inherit;font-weight:800;font-size:14px;border:1px solid #ffffff80;background:#ffffff26;color:#fff;border-radius:99px;padding:6px 14px;cursor:pointer}header .close:hover{background:#ffffff40}
+nav.toc .close2{margin-left:auto;font-weight:800;background:none;color:var(--mute)}
 header small{opacity:.8;font-weight:700;letter-spacing:.06em;font-size:12px}
 header h1{margin:4px 0 6px;font-size:28px;line-height:1.3}
 header p{margin:0;opacity:.92}
@@ -48,17 +50,18 @@ details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin
 summary{cursor:pointer;font-weight:700}
 a{color:var(--acc)}
 .top{display:inline-block;margin-top:8px;font-size:13px}
-@media print{nav.toc{display:none}section{break-inside:avoid}}
+@media print{nav.toc,header .close{display:none}section{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header><div class="in">
+<header><div class="in" style="position:relative">
+  <button type="button" class="close" id="mClose" aria-label="매뉴얼 닫기">닫기 ✕</button>
   <small>PIF ENGLISH · STAFF MANUAL</small>
   <h1>업무 매뉴얼</h1>
   <p>처음 오신 강사·조교·실장님이 따로 설명을 듣지 않아도 하루 업무를 할 수 있도록 정리했어요. 아래에서 내 역할을 고르면 필요한 내용만 보여요.</p>
 </div></header>
 <nav class="toc"><div class="in" id="rtabs" role="tablist" aria-label="역할 고르기">
-  <button type="button" data-r="all" role="tab">전체</button><button type="button" data-r="t" role="tab">👩‍🏫 강사</button><button type="button" data-r="a" role="tab">📝 조교</button><button type="button" data-r="d" role="tab">🗂️ 실장</button>
+  <button type="button" data-r="all" role="tab">전체</button><button type="button" data-r="t" role="tab">👩‍🏫 강사</button><button type="button" data-r="a" role="tab">📝 조교</button><button type="button" data-r="d" role="tab">🗂️ 실장</button><button type="button" class="close2" id="mClose2" aria-label="매뉴얼 닫기">닫기 ✕</button>
 </div></nav>
 <main>
 
@@ -227,7 +230,9 @@ try{localStorage.setItem('pif_manual_seen','1')}catch(e){}
   document.querySelectorAll('#rtabs button').forEach(function(b){var on=b.dataset.r===r;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   document.querySelectorAll('section[data-roles]').forEach(function(s){s.hidden=r!=='all'&&s.dataset.roles.split(' ').indexOf(r)<0});
  }
- document.getElementById('rtabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b){set(b.dataset.r);window.scrollTo({top:document.querySelector('nav.toc').offsetTop})}});
+ function closeM(){var r=document.referrer;if(r&&r.indexOf(location.origin)===0&&history.length>1)history.back();else location.href='/admin/'}
+ document.getElementById('mClose').onclick=closeM;
+ document.getElementById('rtabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.id==='mClose2')return closeM();if(b){set(b.dataset.r);window.scrollTo({top:document.querySelector('nav.toc').offsetTop})}});
  set(cur);
 })();
 </script>
