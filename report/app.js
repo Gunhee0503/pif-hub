@@ -449,12 +449,48 @@ function tmBlock(s,e,dis){
  if(m==='p')o+=`<textarea id="tm-${s.id}" data-tm="1" data-s="${s.id}" placeholder="${h(s.name)} 학생·학부모님께 보낼 말 (예: 이번 주 상담 일정 안내, 칭찬, 부탁 등)" style="min-height:84px;margin-top:8px"${dis}>${h(e.tm||'')}</textarea>${com?`<div class="chips"><button class="chip" data-a="tmcopy" data-s="${s.id}"${dis}>공통 메시지 불러와서 고치기</button></div>`:''}`;
  return o+`</div>`;
 }
+// ───────── 오늘 확인 필요: 개입이 필요한 학생부터 (미입력 · 발송 전 오류 · 예외) ─────────
+const given=n=>{n=String(n||'').trim();return n.length>=3?n.slice(1):n};
+function sendCheck(s,r){
+ const e=r.e,T=r.T,out=[];
+ if(!r.ab&&!(e.note||'').trim()&&!e.noteSkip)out.push('피드백이 비어 있어요');
+ const mine=given(s.name),txt=[e.note||'',tmOf(e)].join(' ');
+ for(const o of S.students){if(o.id===s.id)continue;const g=given(o.name);if(g.length>=2&&g!==mine&&!mine.includes(g)&&txt.includes(g)){out.push(`피드백·메시지에 다른 학생 이름(${o.name})이 들어 있어요`);break}}
+ if(e.tmM==='p'&&!(e.tm||'').trim())out.push('개별 선생님 메시지가 비어 있어요');
+ for(const k of tracks(s)){const c=T[k],st=s[k],en=e[k];if(c.type!=='score')continue;
+  const chk=(v,q,lab)=>{if(v===''||v==null||v==='P'||v==='N/A')return;const n=+v;if(isNaN(n))out.push(`${lab} 점수가 숫자가 아니에요 (${v})`);else if(n<0||n>q)out.push(`${lab} 점수 ${v}점이 문항 수 ${q}개를 벗어나요`)};
+  if(r.ab){if(en.v!==''&&en.v!=null)out.push(`결석인데 ${c.short} 점수가 입력돼 있어요`);continue}
+  chk(en.v,c.q(st,en),c.short);for(const ri of(st.rts||[]))chk(en.rt?.[ri],c.qR(st,ri),c.short+' 재시험');
+ }
+ return out;
+}
+const IVW={'연속 미통과':3,'재시험 미통과':3,'과제 부진':2,'같은 범위':2,'결석':1,'N/A':1,'교재 종료':1};
+function todayItems(){
+ return all().map(x=>{const it=[];
+  if(x.r.pend.length)it.push({w:3,c:'miss',t:x.r.pend.join(', ')});
+  for(const m of sendCheck(x.s,x.r))it.push({w:3,c:'err',t:m});
+  for(const[k,v]of x.r.ex)it.push({w:x.r.ab&&k==='같은 범위'?1:(IVW[k]??1),c:'ex',t:`${k} · ${v}`});
+  it.sort((a,b)=>b.w-a.w);
+  return{...x,it,w:it.reduce((a,b)=>Math.max(a,b.w),0)};
+ });
+}
+function todayPanel(){
+ const L=todayItems(),need=L.filter(x=>x.w>=2).sort((a,b)=>b.w-a.w||b.it.length-a.it.length||a.ix-b.ix),ok=L.filter(x=>x.w<2),cls=[];
+ if(!S.lesson.trim())cls.push('수업 내용이 비어 있어요 (모든 학생 리포트에 "선생님 작성 전"으로 나가요)');
+ const lab={miss:'미입력',err:'발송 전 오류',ex:'확인'};
+ let o=`<section class="card tdp"><div class="top"><div><b>오늘 확인 필요 · ${need.length}명</b><div class="note">미입력, 발송 전 오류, 연속 미통과처럼 선생님이 먼저 봐야 할 학생부터 보여요. 이름을 누르면 그 학생 카드로 가요.</div></div></div>`;
+ if(cls.length)o+=`<div class="tdc">${cls.map(t=>`<div><span class="bx w">반 공통</span>${h(t)}</div>`).join('')}</div>`;
+ o+=need.length?`<ol class="tdl">${need.map(x=>`<li style="--sc:${col(x.ix)}"><button type="button" class="tdn" data-a="goto" data-v="${h(x.s.id)}">${x.ix+1}. ${h(x.s.name)}</button><div>${x.it.filter(i=>i.w>=2||x.it.length<=3).slice(0,6).map(i=>`<div class="tdi ${i.c}"><span class="bx${i.c==='ex'?'':' w'}">${lab[i.c]}</span>${h(i.t)}</div>`).join('')}</div></li>`).join('')}</ol>`:`<p class="note" style="margin:8px 0 0">먼저 볼 학생이 없어요.</p>`;
+ if(ok.length)o+=`<details class="nbd"><summary><span>정상 진행 ${ok.length}명</span><span class="cap"></span></summary><div class="chips">${ok.map(x=>`<button type="button" class="chip" data-a="goto" data-v="${h(x.s.id)}">${h(x.s.name)}${x.it.length?' · '+h(x.it[0].t):''}</button>`).join('')}</div></details>`;
+ return o+'</section>';
+}
+
 function vReview(){
  const A=all(),exs=A.filter(x=>x.r.ex.length);
  const can=true,dis='',sd='';
  let o=`<h2>선생님 확인</h2>${S.ta?.name?`<p class="note" style="margin:0 0 6px">작성 조교: <b>${h(S.ta.name)}</b>${isSub()?' <span class="bx w">대타</span>':''}</p>`:''}<p class="lead">학생마다 카드가 나뉘어 있어요. 예외 학생을 하나씩 또는 맨 아래 '모두 승인'으로 승인하고, 선생님 메시지는 공통으로 쓰거나 학생별로 따로 씁니다.</p>`;
  o+=`<div class="live"><b>조교 입력</b> <span class="stt ${S.taDone?'ok':'wip'}">${S.taDone?'완료':'초안 작업 중'}</span>${S.ta?.name?` <span class="note">${h(S.ta.name)}</span>`:''}${S.stage==='send'?' <span class="note">· 최종 컨펌 완료</span>':''}</div>`;
- o+=attBar();
+ o+=attBar()+todayPanel();
  const nm=nextMat();
  o+=`<section class="card"><span class="lb"><b>수업 내용</b> · 반 공통, 반당 1회</span>
  <div class="row"><input type="text" id="mat" data-m="mat" value="${h(S.mat)}" placeholder="오늘 교재·회차"${sd}></div>
@@ -471,7 +507,8 @@ function vReview(){
  for(const{s,r,ix}of A){
   const e=r.e,ed=S.ui?.edit===s.id,hasEx=r.ex.length>0;
   const right=hasEx?(e.ok?'<span class="bx ok">승인됨</span>':'<span class="bx w">승인 대기</span>'):'<span class="bx ok">자동 확정</span>';
-  o+=`<section class="card st${r.tests.some(x=>x.same)?' hl':''}" style="--sc:${col(ix)}">${cardHead(s,ix,right)}<div class="sbody">`;
+  o+=`<section class="card st${r.tests.some(x=>x.same)?' hl':''}" id="st-${h(s.id)}" style="--sc:${col(ix)}">${cardHead(s,ix,right)}<div class="sbody">`;
+  {const sc=sendCheck(s,r);if(sc.length)o+=`<div class="tdx">${sc.map(t=>`<div><span class="bx w">발송 전 오류</span>${h(t)}</div>`).join('')}</div>`}
   if(hasEx)o+=`<div>${r.ex.map(x=>`<div class="note"><span class="bx">${h(x[0])}</span>${h(x[1])}</div>`).join('')}</div>`;
   o+=nextBox(s,r,false);
   if(ed){
@@ -491,7 +528,8 @@ function vSend(){
  const A=all(),open=S.stage==='send',sent=A.filter(x=>x.r.e.sent).length;
  let o=`<h2>발송</h2><p class="lead">학생별 문구를 복사해 학부모·학생·학원 단톡방에 붙여 넣고 '발송 완료'를 눌러 주세요.</p>`;
  if(!open)o+=`<div class="lock">선생님 최종 컨펌 후에 복사·발송이 열려요. 아래는 지금 상태의 미리보기입니다.</div>`;
- for(const{s,r,ix}of A)o+=`<section class="card st" style="--sc:${col(ix)}">${cardHead(s,ix,`<button class="btn s inv" data-a="copy" data-s="${s.id}"${open?'':' disabled'}>복사</button><button class="btn inv2" data-a="sent" data-s="${s.id}"${open?'':' disabled'}>${r.e.sent?'✓ 발송 완료':'발송 완료 표시'}</button>`)}<div class="sbody"><pre class="msg">${h(msg(s))}</pre></div></section>`;
+ o+=todayPanel();
+ for(const{s,r,ix}of A){const sc=sendCheck(s,r).concat(r.pend.map(p=>p+' 미입력'));o+=`<section class="card st" id="st-${h(s.id)}" style="--sc:${col(ix)}">${cardHead(s,ix,`<button class="btn s inv" data-a="copy" data-s="${s.id}"${open?'':' disabled'}>복사</button><button class="btn inv2" data-a="sent" data-s="${s.id}"${open?'':' disabled'}>${r.e.sent?'✓ 발송 완료':'발송 완료 표시'}</button>`)}<div class="sbody">${sc.length?`<div class="tdx">${sc.map(t=>`<div><span class="bx w">발송 전 확인</span>${h(t)}</div>`).join('')}</div>`:''}<pre class="msg">${h(msg(s))}</pre></div></section>`}
  o+=`<section class="card"><div class="top"><div><b>하루 마감 · 다음 수업 준비</b><div class="note">마감하면 오늘 리포트가 기록에 남고, 학생별 진도가 다음 범위로 넘어가며 ${h(md(nextDay(S.date)))} 수업이 열립니다.</div></div>`;
  if(ask==='close')o+=`<span class="row"><button class="btn r" data-a="close2">마감하기</button><button class="btn s" data-a="cancel">취소</button></span>`;
  else o+=`<button class="btn r" data-a="close"${open?'':' disabled'}>하루 마감</button>`;
@@ -1287,6 +1325,7 @@ $('main').addEventListener('click',async ev=>{
  const a=b.dataset.a,sid=b.dataset.s,k=b.dataset.k,v=b.dataset.v,e=sid?S?.en[sid]:null;
  if(a==='hand'){S.handed??={};S.handed[sid]=b.checked;save();return}
  if(a==='seed'){S=seed();save(true);render();return}
+ if(a==='goto'){const el=document.getElementById('st-'+v);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1400)}return}
  if(a==='cfgo'){$('cfx')?.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(a==='cfmine'||a==='cftheirs'){const c=CONF.find(x=>x.id===v);CONF=CONF.filter(x=>x.id!==v);if(c&&a==='cfmine'){if(c.kind==='c')setP(S,c.path,CP(c.mine));else setP(S.en[c.sid],c.path,CP(c.mine));save(true)}render();return}
  if(a==='findmiss'){findMiss();save();return}
@@ -1357,7 +1396,7 @@ $('main').addEventListener('click',async ev=>{
  else if(a==='mvexport'){mvExport();return}
  else if(a==='unconfirm'){S.stage='input';toast('컨펌을 취소했어요')}
  else if(a==='confirm'){S.stage='send';tab='send';saveDay(false);toast('발송이 열렸어요 · 오늘 결과를 기록에 저장했어요')}
- else if(a==='copy'){copy(msg(stu(sid)));return}
+ else if(a==='copy'){const st=stu(sid),rr=calc(st),sc=sendCheck(st,rr).concat(rr.pend.map(p=>p+' 미입력'));copy(msg(st));if(sc.length)setTimeout(()=>toast(`복사했어요 · 확인할 것 ${sc.length}개: ${sc[0]}`),50);return}
  else if(a==='sent'){e.sent=!e.sent}
  else if(a==='close'||a==='reset'||a==='unsub'){ask=a;render();return}
  else if(a==='unsub2'){if(S.stage!=='review'){toast('이미 최종 컨펌되어 취소할 수 없어요');ask=null;render();return}S.stage='input';S.reopen=true;for(const x of S.students)S.en[x.id].ok=false;ask=null;toast('제출을 취소했어요. 고친 뒤 다시 제출해 주세요')}
