@@ -575,6 +575,10 @@ const shortM=(m,lim=17)=>{const first=String(m).split(';')[0].trim(),it=first.sp
 const C_INK=[0.114,0.141,0.2],C_RED=[0.878,0.322,0.357],C_GRAY=[0.353,0.384,0.455],C_LIGHT=[0.788,0.804,0.839],C_PINK=[0.992,0.925,0.929],C_MUTE=[0.42,0.45,0.52];
 async function needFontkit(){if(!window.fontkit){try{await loadScript('https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js')}catch(e){await loadScript('/_blob/509b3a0a75e7868c5906b7359827f1c6')}}return window.fontkit}
 const fontBytes={};
+// 이름·날짜용 필기체 (나눔손글씨 펜, OFL)
+const HAND_URL='/report/fonts/NanumPenScript-Regular.ttf';
+let handBytes=null;const getHand=()=>handBytes??=fetch(HAND_URL).then(r=>{if(!r.ok)throw new Error('필기체 폰트를 불러오지 못했어요');return r.arrayBuffer()});
+let handFace=null;const loadHandFace=()=>handFace??=getHand().then(async b=>{const ff=new FontFace('PIFHand',b);await ff.load();document.fonts.add(ff);return ff});
 async function getFont(k){return fontBytes[k]??=fetch('/_blob/'+FONT_IDS[k]).then(r=>{if(!r.ok)throw new Error('폰트를 불러오지 못했어요');return r.arrayBuffer()})}
 async function emojiPng(ch){
  const cv=document.createElement('canvas');cv.width=cv.height=96;const cx=cv.getContext('2d');
@@ -592,7 +596,8 @@ async function makeWmKit(out){
  const T=(pg,t,x,y,f,sz,c=C_INK)=>{pg.drawText(t,{x,y,size:sz,font:F[f],color:col(c)});return W(f,sz,t)};
  const L=(pg,x1,y1,x2,y2,c=C_LIGHT,th=0.7)=>pg.drawLine({start:{x:x1,y:y1},end:{x:x2,y:y2},thickness:th,color:col(c)});
  const E=async(pg,ch,x,y,sz)=>{em[ch]??=await out.embedPng(await emojiPng(ch));pg.drawImage(em[ch],{x,y:y-sz*0.18,width:sz,height:sz})};
- return{F,W,fit,T,L,E,col};
+ const hp={};const HI=async(pg,t,x,y,hgt,c)=>{const k=t+c;hp[k]??=await textPng(t,c,true).then(async p=>({e:await out.embedPng(p.bytes),ar:p.ar}));const {e,ar}=hp[k];pg.drawImage(e,{x,y,width:hgt*ar,height:hgt});return hgt*ar};
+ return{F,W,fit,T,L,E,col,HI};
 }
 const PW=595.28,PH=841.89,MX=37,MT=34;
 function secHead(K,pg,y,tag,name,desc,cnt){
@@ -616,9 +621,9 @@ async function drawWmTest(K,out,o){
  pg.drawRectangle({x:bx,y:by,width:bw,height:rh*3,borderColor:col(C_INK),borderWidth:1});
  for(let j=1;j<3;j++)L(pg,bx,by+rh*j,bx+bw,by+rh*j,C_LIGHT,0.6);L(pg,bx+42,by,bx+42,by+rh*3,C_LIGHT,0.6);
  ['이름','날짜','점수'].forEach((t,j)=>{const yy=by+rh*(2-j)+7;T(pg,t,bx+21-W('S',8.6,t)/2,yy,'S',8.6,C_GRAY)});
- const nz=fit('B',12,name,bw-60);const nw=T(pg,name,bx+50,by+rh*2+6.5,'B',nz);
+ const nw=name?await K.HI(pg,name,bx+50,by+rh*2+1.5,rh-3,'#1b2a4a'):0;
  if(re)T(pg,'재시험',bx+50+nw+7,by+rh*2+6.5,'B',10.5,[0.76,0.09,0.36]);
- T(pg,date,bx+50,by+rh+6.5,'S',10.5);const sc=`/ ${total}`;T(pg,sc,bx+bw-10-W('S',9,sc),by+7,'S',9,[0.54,0.57,0.63]);
+ await K.HI(pg,date,bx+50,by+rh+1.5,rh-3,'#1b2a4a');const sc=`/ ${total}`;T(pg,sc,bx+bw-10-W('S',9,sc),by+7,'S',9,[0.54,0.57,0.63]);
  y=by-9;pg.drawLine({start:{x:MX,y},end:{x:PW-MX,y},thickness:2.2,color:col(C_INK)});
  const rowH=total>=40?33:(total>=30?45:38),colW=(PW-2*MX-20)/2;
  let n=0;
@@ -959,11 +964,13 @@ function loadScript(src){return libP[src]??=new Promise((ok,no)=>{const s=docume
 async function needPdfLib(){if(!window.PDFLib)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js');return window.PDFLib}
 async function needPdfJs(){if(!window.pdfjsLib){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}return window.pdfjsLib}
 // 이름·날짜를 그림으로 만들어 PDF에 붙임 (한글 글꼴 문제 없이)
-async function textPng(text,color){
- try{await document.fonts.load('700 64px "Noto Sans KR"')}catch(e){}
- const px=64,cv=document.createElement('canvas'),cx=cv.getContext('2d');cx.font=`700 ${px}px "Noto Sans KR", sans-serif`;
- const w=Math.ceil(cx.measureText(text).width)+8;cv.width=w;cv.height=Math.ceil(px*1.3);
- cx.font=`700 ${px}px "Noto Sans KR", sans-serif`;cx.fillStyle=color||'#111';cx.textBaseline='middle';cx.fillText(text,4,cv.height/2);
+async function textPng(text,color,hand){
+ let fnt='700 64px "Noto Sans KR", sans-serif',hk=1.3;
+ if(hand){try{await loadHandFace();fnt='64px "PIFHand", "Noto Sans KR", sans-serif';hk=1.12}catch(e){hand=false}}
+ if(!hand)try{await document.fonts.load('700 64px "Noto Sans KR"')}catch(e){}
+ const px=64,cv=document.createElement('canvas'),cx=cv.getContext('2d');cx.font=fnt;
+ const w=Math.ceil(cx.measureText(text).width)+8;cv.width=w;cv.height=Math.ceil(px*hk);
+ cx.font=fnt;cx.fillStyle=color||'#111';cx.textBaseline='middle';cx.fillText(text,4,cv.height/2);
  const b=await new Promise(r=>cv.toBlob(r,'image/png'));return{bytes:new Uint8Array(await b.arrayBuffer()),ar:cv.width/cv.height};
 }
 const setMsg=t=>{const m=$('genmsg');if(m)m.textContent=t};
@@ -988,7 +995,7 @@ async function genPack(mode){
   const {PDFDocument}=await needPdfLib();
   const out=await PDFDocument.create(),src={},img={};
   const getSrc=async d=>{if(src[d.key])return src[d.key];setMsg(`시험지 불러오는 중… ${Object.keys(src).length+1}`);const r=await fetch('/_blob/'+d.id);if(!r.ok)throw new Error(`${d.key} 파일을 열 수 없어요 (${r.status})`);return src[d.key]=await PDFDocument.load(await r.arrayBuffer(),{ignoreEncryption:true})};
-  const stamp=async(page,text,at,color,dx)=>{const key=text+color;img[key]??=await textPng(text,color).then(async p=>({e:await out.embedPng(p.bytes),ar:p.ar}));const {e,ar}=img[key];const hgt=Math.max(12,at[2]*0.62),x=at[0]+5+(dx||0),y=at[1]+Math.max(0,(at[2]-hgt)/2);page.drawImage(e,{x,y,width:hgt*ar,height:hgt});return hgt*ar};
+  const stamp=async(page,text,at,color,dx,hand)=>{const key=text+color+(hand?'~h':'');img[key]??=await textPng(text,color,hand).then(async p=>({e:await out.embedPng(p.bytes),ar:p.ar}));const {e,ar}=img[key];const hgt=Math.max(hand?15:12,at[2]*(hand?0.82:0.62)),x=at[0]+5+(dx||0),y=at[1]+Math.max(0,(at[2]-hgt)/2);page.drawImage(e,{x,y,width:hgt*ar,height:hgt});return hgt*ar};
   const dateTxt=md(genDate()).replace(/ \(.\)/,'');
   let n=0,K=null;const answers=[];
   // 양면 인쇄: 시험지마다 짝수 쪽에서 끝나게 빈 쪽을 채움 → 다음 시험지는 항상 새 종이 앞면
@@ -1015,8 +1022,8 @@ async function genPack(mode){
    const pages=await out.copyPages(sd,[...Array(end).keys()]);
    pages.forEach(p=>out.addPage(p));
    const p0=pages[0],sz=p0.getSize(),nm=d.nm||[sz.width-170,sz.height-34,16];
-   if(!j.spare){const w=await stamp(p0,j.s.name,nm,'#111');if(j.re)await stamp(p0,'재시험',nm,'#c2185b',w+6)}
-   if(d.dt&&!j.hw)await stamp(p0,dateTxt,d.dt,'#111');
+   if(!j.spare){const w=await stamp(p0,j.s.name,nm,'#1b2a4a',0,true);if(j.re)await stamp(p0,'재시험',nm,'#c2185b',w+6)}
+   if(d.dt&&!j.hw)await stamp(p0,dateTxt,d.dt,'#1b2a4a',0,true);
    pad();
   }
   const AS=mode!=='hw'&&ANS_S(),AT=mode!=='hw'&&ANS_T();
