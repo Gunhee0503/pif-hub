@@ -1549,6 +1549,8 @@ const TTROWS=[{k:'e',time:['16:30','19:30'],wed:'보강 수업 및\n개별 클�
 const TTLV={A:'파운데이션',B:'인터(심화)',P:'예비고1 프라임'};
 const TTDEF={'mf-fd':['A-1','e'],'tt-fd':['A-2','e'],'tt-it':['B-2','e'],'mf-it':['B-1','l'],'mf-pr':['P-1','l'],'tt-pr':['P-2','l']};
 const slotOf=c=>c.slot||TTDEF[c.id]?.[0]||'',tOf=c=>c.t||TTDEF[c.id]?.[1]||'';
+const TTPL={'A-1':'본관','B-1':'본관','P-1':'2관','A-2':'본관','B-2':'본관','P-2':'2관'};
+const placeOf=c=>c.place||TTPL[slotOf(c)]||'';
 const TEL={};
 const loadTel=async id=>{if(!db||local||!id||id==='main')return;try{const sn=await db.doc('tel/'+id).get();TEL[id]=sn.exists?sn.data():{list:[]}}catch(e){TEL[id]={list:[]}}if($('roster')?.open&&(CID||'main')===id)drawRoster(true)};
 const telA=t=>{const d=String(t||'').replace(/[^0-9]/g,'');return d.length>=9?`<a class="tel" href="tel:${d}">${h(t)}</a>`:`<span class="note">없음</span>`};
@@ -1560,10 +1562,10 @@ function drawRoster(noFetch){
   if(day===3)return`<div class="tc wed">${h(row.wed).replace(/\n/g,'<br>')}</div>`;
   const C=L.filter(c=>tOf(c)===row.k&&(c.days||[]).includes(day)).sort((a,b)=>slotOf(a).localeCompare(slotOf(b)));
   if(!C.length)return`<div class="tc wed empty"></div>`;
-  return`<div class="tcs">${C.map(c=>{const sl=slotOf(c),lv=TTLV[sl[0]]||'';return`<button type="button" class="tc s${sl.replace('-','')}${c.id===cur?' on':''}" data-rcls="${h(c.id)}" aria-pressed="${c.id===cur}"><b>${h(sl)}</b><span>${h(lv).replace('(','<wbr>(').replace(' ','<br>')}</span><small class="cn">${c.n??'?'}명</small></button>`}).join('')}</div>`};
+  return`<div class="tcs">${C.map(c=>{const sl=slotOf(c),lv=TTLV[sl[0]]||'';return`<button type="button" class="tc s${sl.replace('-','')}${c.id===cur?' on':''}" data-rcls="${h(c.id)}" aria-pressed="${c.id===cur}"><b>${h(sl)}</b><span>${h(lv).replace('(','<wbr>(').replace(' ','<br>')}</span><small class="cn">${c.n??'?'}명</small>${placeOf(c)?`<small class="pl ${placeOf(c)==='2관'?'p2':'p1'}">${h(placeOf(c))}</small>`:''}</button>`}).join('')}</div>`};
  const tt=`<div class="tt" role="group" aria-label="중등부 정규수업 시간표"><div class="th first">시간</div>${['월','화','수','목','금'].map(d=>`<div class="th">${d}</div>`).join('')}${TTROWS.map(r=>`<div class="tm">${r.time[0]}<br>~<br>${r.time[1]}</div>${[1,2,3,4,5].map(d=>cell(r,d)).join('')}`).join('')}</div><p class="note" style="margin:8px 0 0">파운데이션 | 중학 문법과 어휘 기초 · 인터(심화) | 심화 어법과 긴 지문 독해 · 칸을 누르면 그 반으로 바뀌어요.</p>`;
  const st=S?.students||[],T=TEL[cur],tl=n=>(T?.list||[]).find(x=>x.name===n)||{};
- const list=S?`<div class="rhead"><b>${h((L.find(c=>c.id===cur)||{}).name||S.cls?.name||'')}</b><span class="note">학생 ${st.length}명${T?.from?` · 연락처: ${h(T.from)}`:(cur!=='main'&&!T?' · 연락처 불러오는 중…':'')}</span></div><ol class="rl">${st.map((x,i)=>{const t=tl(x.name);return`<li style="--sc:${col(i)}"><div class="rn"><span class="ri">${i+1}</span><b>${h(x.name)}</b>${x.sch?`<span class="note">${h(x.sch)}</span>`:''}</div><div class="rt"><span><em>학생</em>${telA(t.tel||x.tel)}</span><span><em>학부모</em>${telA(t.ptel||x.ptel)}</span></div></li>`}).join('')}</ol>`:'<p class="note">불러오는 중…</p>';
+ const list=S?`<div class="rhead"><b>${h((L.find(c=>c.id===cur)||{}).name||S.cls?.name||'')}</b>${(()=>{const c=L.find(c=>c.id===cur);const p=c&&placeOf(c);return p?`<small class="pl ${p==='2관'?'p2':'p1'}">${h(p)}</small>`:''})()}<span class="note">학생 ${st.length}명${T?.from?` · 연락처: ${h(T.from)}`:(cur!=='main'&&!T?' · 연락처 불러오는 중…':'')}</span></div><ol class="rl">${st.map((x,i)=>{const t=tl(x.name);return`<li style="--sc:${col(i)}"><div class="rn"><span class="ri">${i+1}</span><b>${h(x.name)}</b>${x.sch?`<span class="note">${h(x.sch)}</span>`:''}</div><div class="rt"><span><em>학생</em>${telA(t.tel||x.tel)}</span><span><em>학부모</em>${telA(t.ptel||x.ptel)}</span></div></li>`}).join('')}</ol>`:'<p class="note">불러오는 중…</p>';
  $('rbody').innerHTML=tt+list;
 }
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.dataset?.gro&&S){S.ui.gro??={};S.ui.gro[d.dataset.gro]=d.open}},true);
