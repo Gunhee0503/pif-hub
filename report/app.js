@@ -211,6 +211,7 @@ function head(){
  $('clssel').innerHTML=grps.map(g=>{const opts=L.filter(c=>(c.grp||'')===g).map(c=>`<option value="${h(c.id)}"${c.id===cur?' selected':''}>${h(c.name)}</option>`).join('');return g?`<optgroup label="${h(g)}">${opts}</optgroup>`:opts}).join('');
  $('clssel').disabled=local||L.length<2;
  $('sub').innerHTML=S?`${h(md(S.date))} 수업 · <button type="button" class="rlink" id="rosterbtn" aria-haspopup="dialog">학생 ${S.students.length}명 <span aria-hidden="true">›</span></button>${local?' · 미리보기 모드(저장 안 됨)':''}`:(loaded?'저장된 반이 없어요':'불러오는 중…');
+ if(S&&location.hash==='#timetable'&&!head._tt){head._tt=1;setTimeout(()=>$('rosterbtn')?.click(),0)}
  const ix=S?stageIx():-1;
  [...$('steps').children].forEach((li,j)=>li.className=j<ix?'done':j===ix?'now':'');
  if(!S){$('stat').innerHTML='';return}
