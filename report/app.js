@@ -114,6 +114,7 @@ const TK=()=>{const c=S.cfg,qn=n=>n===1?(+c.q1||30):(+c.q2||40);return{
   lab:(st,i=st.i)=>`${VTL[st.lv]?.name||''} ${i}강`,labR:(st,k)=>`${VTL[st.lv]?.name||''} ${k}강`,key:(st,i=st.i)=>i,
   test:(st,i=st.i)=>`[보카트리] ${VTL[st.lv]?.name||''} ${i}강`,testR:(st,k)=>`[보카트리] 재시험 ${VTL[st.lv]?.name||''} ${k}강`,max:st=>+(c.vtMax?.[st.lv])||VTL[st.lv]?.max||10}}};
 const tracks=s=>['wm','gr',...(s.vt?.on?['vt']:[])];
+const cyB=n=>n>0?` <span class="bx w">${n}번째 이월</span>`:'';
 const RDs=s=>s.rdT||RD,VCs=s=>s.vcT||VC;
 const HW=s=>[['rd',RDs(s),'자기주도독해'],['vc',VCs(s),'어휘정리'],...(s.vt?.on?[['vh',`[보카트리] ${VTL[s.vt.lv].name} ${s.vt.i}강 복습`,'보카트리 과제']]:[])];
 const fmtN=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
@@ -154,17 +155,18 @@ function calc(s){
   if(k==='wm'&&o?.b)b=o.b;
   if(k==='wm'&&!ab&&!o&&i>bookDays(st.b)){const nb=nextBook(st.b);if(nb){ex.push(['교재 종료',`${bookOf(st.b).name} 완료 → ${nb.name} Day 1`]);i=1;b=nb.id;rts=[]}else ex.push(['교재 종료',`${bookOf(st.b).name} 완료 — 다음 교재 선택 필요`])}
   if(k!=='wm'&&!ab&&i>c.max(st))ex.push(['교재 종료',`${c.short} ${c.lab(st,c.max(st))} 완료 — 다음 단계 선택 필요`]);
-  out[k]={i,n:step,rts,f,same,why,auto,fail,b,na};
+  const cy=i===st.i&&(k!=='wm'||b===st.b)?(st.cy||0)+1:0,rc={};for(const x of rts)rc[x]=(st.rc?.[x]||0)+1;
+  out[k]={i,n:step,rts,f,same,why,auto,fail,b,na,cy,rc};
  }
  if(e.att!=='출석'&&!e.mk?.how){pend.push('보충 방식');miss.mk=1}
  if(ab)ex.unshift(['결석','테스트 이월']);
  else for(const[k,,nm]of HW(s)){const g=e[k].g,tr=tier(g);if(!g){pend.push(nm);miss[k]=1}else if(tr==='D'||tr==='F')ex.push(['과제 부진',`${nm} ${g}`]);else if(g==='N/A')ex.push(['N/A',`${nm} 사유 확인`]);const hs=(s.hwf?.[k]||0)+(g&&hwMiss(e[k])?1:0);if(hs>=HWSTREAK)ex.push(['연속 과제 미완료',`${nm} ${hs}회 연속 — 상담 필요`])}
  const assign=[{key:'a-rd',t:RDs(s),carry:false},{key:'a-vc',t:VCs(s),carry:false}];
- if(s.vt?.on)assign.push({key:'a-vt',t:`[보카트리] ${VTL[s.vt.lv].name} ${out.vt.i}강 복습`,carry:false});
+ if(s.vt?.on)assign.push({key:'a-vt',t:`[보카트리] ${VTL[s.vt.lv].name} ${out.vt.i}강 복습${out.vt.same?` (${out.vt.cy}번째 이월)`:''}`,carry:out.vt.same});
  assign.push({key:'a-gr',t:`[문법] 출제자의 시선 [${s.gr.lv==='gb'?'기본':'실력'} ${out.gr.i}회]${out.gr.same&&out.gr.fail?' 오답 다시 풀기':''}`,carry:out.gr.same});
- const tag=o=>o.same?(ab||o.na?' (이월)':o.fail?' (재시험)':' (반복)'):'';
+ const tag=o=>o.same?` (${o.cy}번째 이월${ab||o.na?'':o.fail?' · 재시험':' · 반복'})`:'';
  const tests=[];
- for(const k of tracks(s)){const c=T[k],o=out[k];tests.push({key:k,t:c.test(s[k],o.i,o.b)+tag(o),same:o.same,track:k});for(const x of o.rts)tests.push({key:`rt-${k}-${x}`,t:c.testR(s[k],x),same:true})}
+ for(const k of tracks(s)){const c=T[k],o=out[k];tests.push({key:k,t:c.test(s[k],o.i,o.b)+tag(o),same:o.same,track:k});for(const x of o.rts)tests.push({key:`rt-${k}-${x}`,t:c.testR(s[k],x)+` (${o.rc[x]}번째 이월)`,same:true})}
  return{e,ex,pend,out,assign,tests,ab,T,miss};
 }
 const MKOPT={결석:['수요일 보강 수업','수업 영상 시청','개별 클리닉','다음 수업 전 일찍 등원','보충 없음'],지각:['수업 후 남아서 보충','다음 수업 전 일찍 등원','수업 영상 시청','수요일 보강 수업','개별 클리닉','보충 없음'],조퇴:['수업 영상 시청','수요일 보강 수업','개별 클리닉','다음 수업 전 일찍 등원','보충 없음']};
@@ -295,7 +297,7 @@ const mcls=(r,k)=>S.ui?.miss&&r.miss[k]?' miss':'';
 function scoreRow(s,k,r,dis){
  const c=r.T[k],st=s[k],en=r.e[k],q=c.q(st,en);
  let o=`<div class="row"><input type="number" inputmode="decimal" step="0.5" min="0" max="${q}" id="${k}-${s.id}" data-f="${k}.v" data-s="${s.id}" value="${h(en.v==='P'||en.v==='N/A'?'':en.v)}" placeholder="점수"${dis||(en.v==='P'||en.v==='N/A'?' disabled':'')}> / <span data-q="${s.id}-${k}">${fmtN(q)}</span><button class="g ps${en.v==='P'?' on':''}" data-a="tp" data-s="${s.id}" data-k="${k}" data-v="P"${dis}>PASS</button><button class="g na${en.v==='N/A'?' on':''}" data-a="tp" data-s="${s.id}" data-k="${k}" data-v="N/A"${dis}>N/A</button> <span class="res" data-r="${s.id}-${k}">${h(en.v==='P'||en.v==='N/A'?'':rtxt(c,en.v,q))}</span></div>${en.v==='P'?passWhy(s.id,k,en.pr,dis):en.v==='N/A'?naWhy(s.id,k,en.nr,dis):''}`;
- for(const ri of(st.rts||[]))o+=`<div class="row" style="margin-top:8px"><span class="lb" style="margin:0">재시험 ${h(c.labR(st,ri))}</span><input type="number" inputmode="decimal" step="0.5" id="${k}rt-${s.id}-${ri}" data-f="${k}.rt.${ri}" data-s="${s.id}" value="${h(en.rt?.[ri]??'')}"${dis}> / ${fmtN(c.qR(st,ri))}</div>`;
+ for(const ri of(st.rts||[]))o+=`<div class="row" style="margin-top:8px"><span class="lb" style="margin:0">재시험 ${h(c.labR(st,ri))}${cyB(st.rc?.[ri])}</span><input type="number" inputmode="decimal" step="0.5" id="${k}rt-${s.id}-${ri}" data-f="${k}.rt.${ri}" data-s="${s.id}" value="${h(en.rt?.[ri]??'')}"${dis}> / ${fmtN(c.qR(st,ri))}</div>`;
  return o;
 }
 
@@ -344,17 +346,17 @@ function vInput(){
   o+=`<section class="card st${same?' hl':''}" style="--sc:${col(ix)}">${cardHead(s,ix,`<span class="seg inv">${['출석','지각','조퇴','결석'].map(a=>`<button class="${e.att===a?'on':''}" data-a="att" data-s="${s.id}" data-v="${a}"${dis}>${a}</button>`).join('')}</span>`)}<div class="sbody"><div>${badges(r)}</div>`+mkBlock(s,r,dis);
   if(!r.ab){
    const c=T.wm,n=s.wm.n||2;
-   o+=`<div class="blk${mcls(r,'wm')}" data-mk="1"><span class="lb"><b>${bookOf(s.wm.b).custom?'어휘':'워드마스터'}</b> ${bdg(s.wm.b)} ${h(bookLabel(bookOf(s.wm.b)))} ${h(c.lab(s.wm))} · 통과 ${c.pass}%</span>
+   o+=`<div class="blk${mcls(r,'wm')}" data-mk="1"><span class="lb"><b>${bookOf(s.wm.b).custom?'어휘':'워드마스터'}</b> ${bdg(s.wm.b)} ${h(bookLabel(bookOf(s.wm.b)))} ${h(c.lab(s.wm))} · 통과 ${c.pass}%${cyB(s.wm.cy)}</span>
    <div class="row" style="margin-bottom:8px"><select id="wmb-${s.id}" data-sb="b" data-s="${s.id}" aria-label="어휘 교재"${dis}>${bookOpts(s.wm.b,false)}</select><select id="wmi-${s.id}" data-sb="i" data-s="${s.id}" aria-label="시작 Day"${dis}>${Array.from({length:bookDays(s.wm.b)},(_,j)=>j+1).map(d=>`<option value="${d}"${s.wm.i===d?' selected':''}>Day ${d}부터</option>`).join('')}</select></div>${dis?'':`<details class="nbd"><summary><span>어휘교재 추가</span><span class="cap"></span></summary>${newBookForm(s.id)}</details>`}
    <div class="row" style="margin-bottom:8px"><select id="wmn-${s.id}" data-sw="n" data-s="${s.id}" aria-label="배부 Day 수"${dis}>${[1,2,3,4].map(d=>`<option value="${d}"${n===d?' selected':''}>${d}일 배부</option>`).join('')}</select><span class="note">문항 수</span><input type="number" inputmode="decimal" min="1" id="wmq-${s.id}" data-f="wm.q" data-s="${s.id}" value="${h(e.wm.q)}" placeholder="${c.q(s.wm,{})}"${dis}></div>`+scoreRow(s,'wm',r,dis)+grChips(s,e,dis,'wm')+sameBtn(s,'wm',r,dis)+`</div>`;
    const g=T.gr,tp=topic(s.gr.i),gv=res(g,e.gr.v);
-   o+=`<div class="blk${mcls(r,'gr')}" data-mk="1"><span class="lb"><b>문법 리뷰테스트</b> 출제자시선 ${h(g.lab(s.gr))} · ${h(tp)} · ${h(g.min)} 이상 통과</span><div class="row" style="margin-bottom:8px"><span class="seg">${[['gs','실력'],['gb','기본']].map(([v,t])=>`<button class="${s.gr.lv===v?'on':''}" data-a="grlv" data-s="${s.id}" data-v="${v}"${dis}>${t}</button>`).join('')}</span><select id="gri-${s.id}" data-sg="i" data-s="${s.id}" aria-label="문법 회차"${dis}>${Array.from({length:GMAX},(_,j)=>j+1).map(d=>`<option value="${d}"${s.gr.i===d?' selected':''}>${d}회</option>`).join('')}</select></div>${gradeRow(s.id,'gr',e.gr.v,dis,true)}${grChips(s,e,dis,'gr')}<div class="res ${gv&&!gv.na?(gv.pass?'pass':'fail'):''}" style="margin-top:6px">${gv?(gv.na?'N/A · 이월':gv.p?'PASS 처리':`${h(gv.g)} · ${gv.pass?'PASS':'FAIL'}`):''}</div>${e.gr.v==='P'?passWhy(s.id,'gr',e.gr.pr,dis):e.gr.v==='N/A'?naWhy(s.id,'gr',e.gr.nr,dis):''}`;
-   for(const ri of(s.gr.rts||[]))o+=`<div style="margin-top:8px"><span class="lb">재시험 ${h(g.labR(s.gr,ri))}</span><div class="row">${LET.map(x=>`<button class="g${['C','D','F'].includes(x)?' lo':''}${e.gr.rt?.[ri]===x?' on':''}" data-a="grt" data-s="${s.id}" data-k="${ri}" data-v="${x}"${dis}>${x}</button>`).join('')}</div></div>`;
+   o+=`<div class="blk${mcls(r,'gr')}" data-mk="1"><span class="lb"><b>문법 리뷰테스트</b> 출제자시선 ${h(g.lab(s.gr))} · ${h(tp)} · ${h(g.min)} 이상 통과${cyB(s.gr.cy)}</span><div class="row" style="margin-bottom:8px"><span class="seg">${[['gs','실력'],['gb','기본']].map(([v,t])=>`<button class="${s.gr.lv===v?'on':''}" data-a="grlv" data-s="${s.id}" data-v="${v}"${dis}>${t}</button>`).join('')}</span><select id="gri-${s.id}" data-sg="i" data-s="${s.id}" aria-label="문법 회차"${dis}>${Array.from({length:GMAX},(_,j)=>j+1).map(d=>`<option value="${d}"${s.gr.i===d?' selected':''}>${d}회</option>`).join('')}</select></div>${gradeRow(s.id,'gr',e.gr.v,dis,true)}${grChips(s,e,dis,'gr')}<div class="res ${gv&&!gv.na?(gv.pass?'pass':'fail'):''}" style="margin-top:6px">${gv?(gv.na?'N/A · 이월':gv.p?'PASS 처리':`${h(gv.g)} · ${gv.pass?'PASS':'FAIL'}`):''}</div>${e.gr.v==='P'?passWhy(s.id,'gr',e.gr.pr,dis):e.gr.v==='N/A'?naWhy(s.id,'gr',e.gr.nr,dis):''}`;
+   for(const ri of(s.gr.rts||[]))o+=`<div style="margin-top:8px"><span class="lb">재시험 ${h(g.labR(s.gr,ri))}${cyB(s.gr.rc?.[ri])}</span><div class="row">${LET.map(x=>`<button class="g${['C','D','F'].includes(x)?' lo':''}${e.gr.rt?.[ri]===x?' on':''}" data-a="grt" data-s="${s.id}" data-k="${ri}" data-v="${x}"${dis}>${x}</button>`).join('')}</div></div>`;
    if(gv&&!gv.p&&!gv.na)o+=chips(s.id,'gr',gv.pass?[`${tp} 잘 이해했어요`,'서답형까지 정확해요']:[`${tp} 복습해봅시다`,'서답형 오답을 다시 써 봅시다','오답 노트 정리해 오세요'],e.gr.c,dis);
    o+=(e.gr.v==='P'||e.gr.v==='N/A'?'':`<div class="row" style="margin-top:8px"><input type="text" id="grc-${s.id}" data-f="gr.c" data-s="${s.id}" value="${h(e.gr.c)}" placeholder="코멘트 직접 입력"${dis}></div>`)+sameBtn(s,'gr',r,dis)+`</div>`;
    if(s.vt?.on){
     const v=T.vt;
-    o+=`<div class="blk${mcls(r,'vt')}" data-mk="1"><span class="lb"><b>보카트리 리뷰테스트</b> [${h(VTL[s.vt.lv].name)}] ${s.vt.i}강 · 통과 ${v.pass}%</span><div class="row" style="margin-bottom:8px"><span class="seg">${VTK.map(l=>`<button class="${s.vt.lv===l?'on':''}" data-a="vtlv" data-s="${s.id}" data-v="${l}"${dis}>${VTL[l].name}</button>`).join('')}</span><select id="vti-${s.id}" data-sv="i" data-s="${s.id}" aria-label="보카트리 강"${dis}>${Array.from({length:v.max(s.vt)},(_,j)=>j+1).map(d=>`<option value="${d}"${s.vt.i===d?' selected':''}>${d}강</option>`).join('')}</select><span class="note">문항 수</span><input type="number" min="1" id="vtq-${s.id}" data-f="vt.q" data-s="${s.id}" value="${h(e.vt.q)}" placeholder="${v.q(s.vt,{})}"${dis}><button class="btn s" data-a="vtoff" data-s="${s.id}"${dis}>보카트리 빼기</button></div>`+scoreRow(s,'vt',r,dis)+sameBtn(s,'vt',r,dis)+`</div>`;
+    o+=`<div class="blk${mcls(r,'vt')}" data-mk="1"><span class="lb"><b>보카트리 리뷰테스트</b> [${h(VTL[s.vt.lv].name)}] ${s.vt.i}강 · 통과 ${v.pass}%${cyB(s.vt.cy)}</span><div class="row" style="margin-bottom:8px"><span class="seg">${VTK.map(l=>`<button class="${s.vt.lv===l?'on':''}" data-a="vtlv" data-s="${s.id}" data-v="${l}"${dis}>${VTL[l].name}</button>`).join('')}</span><select id="vti-${s.id}" data-sv="i" data-s="${s.id}" aria-label="보카트리 강"${dis}>${Array.from({length:v.max(s.vt)},(_,j)=>j+1).map(d=>`<option value="${d}"${s.vt.i===d?' selected':''}>${d}강</option>`).join('')}</select><span class="note">문항 수</span><input type="number" min="1" id="vtq-${s.id}" data-f="vt.q" data-s="${s.id}" value="${h(e.vt.q)}" placeholder="${v.q(s.vt,{})}"${dis}><button class="btn s" data-a="vtoff" data-s="${s.id}"${dis}>보카트리 빼기</button></div>`+scoreRow(s,'vt',r,dis)+sameBtn(s,'vt',r,dis)+`</div>`;
    }else o+=`<div class="blk"><button class="btn s" data-a="vton" data-s="${s.id}"${dis}>+ 보카트리 리뷰테스트·과제 추가</button></div>`;
    for(const[k,lab,nm]of HW(s)){
     o+=`<div class="blk${mcls(r,k)}" data-mk="1"><span class="lb"><b>${nm}</b> 과제${e[k].g&&e[k].g!=='P'?` · <b>${h(e[k].g)}</b>`:''}</span>${k==='rd'||k==='vc'?`<details class="nbd hwd"><summary><span>${h(lab.replace(/^\[[^\]]*\]\s*/,''))}</span><span class="cap"></span></summary><div class="row"><input type="text" id="hwt-${k}-${s.id}" data-hwt="${k}" data-s="${s.id}" value="${h(lab)}" aria-label="${nm} 과제 내용"${dis}></div><p class="note" style="margin:4px 0 0">이 학생만 바뀌어요. 비우면 기본 과제로 돌아가요.</p></details>`:''}${gradeRow(s.id,k,e[k].g,dis,true)}${e[k].g==='P'?passWhy(s.id,k,e[k].pr,dis):`<div class="row" style="margin-top:8px"><input type="text" id="${k}c-${s.id}" data-f="${k}.c" data-s="${s.id}" value="${h(e[k].c)}" placeholder="코멘트 직접 입력"${dis}></div>`}${k==='vh'?chips(s.id,k,CH[tier(e[k].g)]||[],e[k].c,dis):grChips(s,e,dis,k)}</div>`;
@@ -1472,7 +1474,7 @@ function stat(s){
   const c=T[k],st=s[k],en=e[k],q=c.type==='score'?c.q(st,en):0,x=r.ab?null:res(c,en.v,q),o=r.out[k];
   tests[k]={lab:c.test(st),book:k==='wm'?st.b:null,lv:st.lv||null,i:st.i,n:k==='wm'?(st.n||2):1,v:en.v??'',q:q||null,
    pct:x&&!x.na&&!x.p&&c.type==='score'?x.pct:null,pass:x?(x.na?null:!!x.pass):null,P:!!x?.p,na:!!x?.na,nr:en.v==='N/A'?(en.nr||'미응시'):'',
-   same:!!o.same,fail:!!o.fail,why:o.same?(o.why||''):'',f:o.f||0,
+   same:!!o.same,fail:!!o.fail,why:o.same?(o.why||''):'',f:o.f||0,cy:st.cy||0,
    rt:(st.rts||[]).map(ri=>{const rr=r.ab?null:res(c,en.rt?.[ri],c.type==='score'?c.qR(st,ri):0);return{k:String(ri),v:en.rt?.[ri]??'',pass:rr?!!rr.pass:null}})};
  }
  return{id:s.id,name:s.name,att:e.att,hw,tests,ex:r.ex.map(x=>x[0]),note:!!e.note,tm:!!tmOf(e)};
@@ -1491,7 +1493,7 @@ async function saveDay(final){
 async function closeDay(){
  await saveDay(true);
  for(const s of S.students){const e0=S.en[s.id];if(e0&&e0.att!=='결석'){s.hwf??={};for(const[k]of HW(s)){const x=e0[k];if(!x?.g)continue;s.hwf[k]=hwMiss(x)?(s.hwf[k]||0)+1:0}}}
- for(const s of S.students){const r=calc(s);for(const k of tracks(s)){const o=r.out[k];Object.assign(s[k],{i:o.i,rts:o.rts,f:o.f,why:o.same?o.why:''});if(k==='wm'){s.wm.n=o.n;s.wm.b=o.b}}}
+ for(const s of S.students){const r=calc(s);for(const k of tracks(s)){const o=r.out[k];Object.assign(s[k],{i:o.i,rts:o.rts,f:o.f,cy:o.cy,rc:o.rc,why:o.same?o.why:''});if(k==='wm'){s.wm.n=o.n;s.wm.b=o.b}}}
  if(S.lesson.trim())S.lib=[{date:S.date,cls:S.cls.name,mat:S.mat,text:S.lesson},...(S.lib||[]).filter(x=>!(x.date===S.date&&x.cls===S.cls.name))].slice(0,80);
  {const cut=fd(new Date(Date.now()-30*864e5));S.mk=mkItems().map(({live,...x})=>x).filter(x=>!x.done||(x.when||x.from)>=cut).slice(0,200)}
  S.lesson='';S.mat='';S.kw='';S.tmsg='';S.ta={name:''};S.date=nextDay(S.date);S.stage='input';S.taDone=false;S.handed={};S.ui={};S.gen={inc:{},rt:{},ans:S.gen?.ans||false,ansMode:S.gen?.ansMode,cover:S.gen?.cover,order:S.gen?.order||'student'};
