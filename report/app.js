@@ -849,7 +849,8 @@ function drawCover(K,out,o){
 // 채점 기록표 (1쪽, 파트별) — 선생님용
 const ANSM=()=>S.gen?.ansMode||(S.gen?.ans?'teacher':'none');
 // 정답지: 학생별 배부용 / 선생님용 통합 — 둘 다 고를 수 있음
-const ANS_S=()=>S.gen?.ansS??(ANSM()!=='none');
+// 학생별 배부용 정답지는 기본으로 켬 (원장 12/22). 정답지는 시험지 뒤에 학생별로 새 종이에서 따로 나옴
+const ANS_S=()=>S.gen?.ansS??true;
 const ANS_T=()=>false; // 선생님용 통합은 쪽수가 많아 뺌
 function drawScoreSheet(K,out,o){
  const {T,W,L,fit,col}=K,NAVY=[0.07,0.13,0.27],GOLD=[0.98,0.78,0.25],GR=C_GRAY,cw=PW-MX*2;
