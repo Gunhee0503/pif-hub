@@ -116,7 +116,9 @@ const TK=()=>{const c=S.cfg,qn=n=>n===1?(+c.q1||30):(+c.q2||40);return{
 const tracks=s=>['wm','gr',...(s.vt?.on?['vt']:[])];
 const cyB=n=>n>0?` <span class="bx w">${n}번째 이월</span>`:'';
 const RDs=s=>s.rdT||RD,VCs=s=>s.vcT||VC;
-const HW=s=>[['rd',RDs(s),'자기주도독해'],['vc',VCs(s),'어휘정리'],...(s.vt?.on?[['vh',`[보카트리] ${VTL[s.vt.lv].name} ${s.vt.i}강 복습`,'보카트리 과제']]:[])];
+// 추가 과제(s.hx): 낸 날(from) 다음 수업부터 과제 검사에 나옴. once면 한 번 검사하고 하루 마감 때 빠짐
+const HXc=s=>(s.hx||[]).filter(x=>x.from<S.date);
+const HW=s=>[['rd',RDs(s),'자기주도독해'],['vc',VCs(s),'어휘정리'],...(s.vt?.on?[['vh',`[보카트리] ${VTL[s.vt.lv].name} ${s.vt.i}강 복습`,'보카트리 과제']]:[]),...HXc(s).map(x=>{const k='x_'+x.id,en=S.en[s.id];if(en)en[k]??={g:'',c:''};return[k,x.t,x.t]})];
 const fmtN=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
 
 function res(c,v,q){
@@ -167,6 +169,7 @@ function calc(s){
  if(ab)ex.unshift(['결석','어휘 테스트 이월 · 문법은 다음 회차']);
  else for(const[k,,nm]of HW(s)){const g=e[k].g,tr=tier(g);if(!g){pend.push(nm);miss[k]=1}else if(tr==='D'||tr==='F')ex.push(['과제 부진',`${nm} ${g}`]);else if(g==='N/A')ex.push(['N/A',`${nm} 사유 확인`]);const hs=(s.hwf?.[k]||0)+(g&&hwMiss(e[k])?1:0);if(hs>=HWSTREAK)ex.push(['연속 과제 미완료',`${nm} ${hs}회 연속 — 상담 필요`])}
  const assign=[{key:'a-rd',t:RDs(s),carry:false},{key:'a-vc',t:VCs(s),carry:false}];
+ for(const x of(s.hx||[]))if(!x.once||x.from>=S.date)assign.push({key:'a-x'+x.id,t:x.t,carry:false});
  if(s.vt?.on)assign.push({key:'a-vt',t:`[보카트리] ${VTL[s.vt.lv].name} ${out.vt.i}강 복습${out.vt.same?` (${out.vt.cy}번째 이월)`:''}`,carry:out.vt.same});
  assign.push({key:'a-gr',t:`[문법] 출제자의 시선 [${s.gr.lv==='gb'?'기본':'실력'} ${out.gr.i}회]${out.gr.same&&out.gr.fail?' 오답 다시 풀기':''}`,carry:out.gr.same});
  const tag=o=>o.same?` (${o.cy}번째 이월${ab||o.na?'':o.fail?' · 재시험':' · 반복'})`:'';
@@ -299,6 +302,12 @@ function sameBtn(s,k,r,dis){
 }
 const mcls=(r,k)=>S.ui?.miss&&r.miss[k]?' miss':'';
 // 점수형 테스트(워드마스터·보카트리) 점수 줄
+function hxBlock(s,dis){
+ const L=s.hx||[],u=S.ui?.hx?.[s.id]||{};
+ return`<div class="blk hxb"><span class="lb"><b>+ 과제 추가</b> · 다음 시간 과제에 들어가고, 그다음 수업부터 여기서 검사해요</span>${L.length?`<ul class="gel">${L.map(x=>`<li><span>${h(x.t)} <small class="note">${x.once?'한 번만':'매번'} · ${h(md(x.from).replace(/ \(.\)/,''))}부터</small></span><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn s xs" data-a="hxonce" data-s="${s.id}" data-v="${h(x.id)}"${dis}>${x.once?'매번으로':'한 번만으로'}</button><button class="btn s xs" data-a="hxdel" data-s="${s.id}" data-v="${h(x.id)}"${dis}>빼기</button></span></li>`).join('')}</ul>`:''}
+ <div class="row" style="margin-top:6px"><input type="text" id="hx-${s.id}" placeholder="예: 문법 프린트 3~4쪽 풀어오기" value="${h(u.t||'')}"${dis}></div>
+ <div class="row" style="margin-top:6px"><label class="ck"><input type="checkbox" id="hxe-${s.id}"${u.every?' checked':''}${dis}> 매번 내기 (안 고르면 한 번만)</label><button class="btn s" data-a="hxadd" data-s="${s.id}"${dis}>이 학생만 추가</button><button class="btn s" data-a="hxadd" data-s="${s.id}" data-v="all"${dis}>반 전체에 추가</button></div></div>`;
+}
 function scoreRow(s,k,r,dis){
  const c=r.T[k],st=s[k],en=r.e[k],q=c.q(st,en);
  let o=`<div class="row"><input type="number" inputmode="decimal" step="0.5" min="0" max="${q}" id="${k}-${s.id}" data-f="${k}.v" data-s="${s.id}" value="${h(en.v==='P'||en.v==='N/A'?'':en.v)}" placeholder="점수"${dis||(en.v==='P'||en.v==='N/A'?' disabled':'')}> / <span data-q="${s.id}-${k}">${fmtN(q)}</span><button class="g ps${en.v==='P'?' on':''}" data-a="tp" data-s="${s.id}" data-k="${k}" data-v="P"${dis}>PASS</button><button class="g na${en.v==='N/A'?' on':''}" data-a="tp" data-s="${s.id}" data-k="${k}" data-v="N/A"${dis}>N/A</button> <span class="res" data-r="${s.id}-${k}">${h(en.v==='P'||en.v==='N/A'?'':rtxt(c,en.v,q))}</span></div>${en.v==='P'?passWhy(s.id,k,en.pr,dis):en.v==='N/A'?naWhy(s.id,k,en.nr,dis):''}`;
@@ -358,6 +367,7 @@ function vInput(){
   o+=`<section class="card st${same?' hl':''}" style="--sc:${col(ix)}">${cardHead(s,ix,`<span class="seg inv">${['출석','지각','조퇴','결석'].map(a=>`<button class="${e.att===a?'on':''}" data-a="att" data-s="${s.id}" data-v="${a}"${dis}>${a}</button>`).join('')}</span>`)}<div class="sbody"><div>${badges(r)}</div>`+mkBlock(s,r,dis);
   if(!r.ab){
    const c=T.wm,n=s.wm.n||2;
+   o+=`<div class="sec tst"><div class="sech">📝 리뷰 테스트</div>`;
    o+=`<div class="blk${mcls(r,'wm')}" data-mk="1"><span class="lb"><b>${bookOf(s.wm.b).custom?'어휘':'워드마스터'}</b> ${bdg(s.wm.b)} ${h(bookLabel(bookOf(s.wm.b)))} ${h(c.lab(s.wm))} · 통과 ${c.pass}%${cyB(s.wm.cy)}</span>
    <div class="row" style="margin-bottom:8px"><select id="wmb-${s.id}" data-sb="b" data-s="${s.id}" aria-label="어휘 교재"${dis}>${bookOpts(s.wm.b,false)}</select><select id="wmi-${s.id}" data-sb="i" data-s="${s.id}" aria-label="시작 Day"${dis}>${Array.from({length:bookDays(s.wm.b)},(_,j)=>j+1).map(d=>`<option value="${d}"${s.wm.i===d?' selected':''}>Day ${d}부터</option>`).join('')}</select></div>${dis?'':`<details class="nbd"><summary><span>어휘교재 추가</span><span class="cap"></span></summary>${newBookForm(s.id)}</details>`}
    <div class="row" style="margin-bottom:8px"><select id="wmn-${s.id}" data-sw="n" data-s="${s.id}" aria-label="배부 Day 수"${dis}>${[1,2,3,4,5].map(d=>`<option value="${d}"${n===d?' selected':''}>${d}일 배부</option>`).join('')}</select><span class="note">문항 수</span><input type="number" inputmode="decimal" min="1" id="wmq-${s.id}" data-f="wm.q" data-s="${s.id}" value="${h(e.wm.q)}" placeholder="${c.q(s.wm,{})}"${dis}></div>`+scoreRow(s,'wm',r,dis)+grChips(s,e,dis,'wm')+sameBtn(s,'wm',r,dis)+`</div>`;
@@ -370,9 +380,11 @@ function vInput(){
     const v=T.vt;
     o+=`<div class="blk${mcls(r,'vt')}" data-mk="1"><span class="lb"><b>보카트리 리뷰테스트</b> [${h(VTL[s.vt.lv].name)}] ${s.vt.i}강 · 통과 ${v.pass}%${cyB(s.vt.cy)}</span><div class="row" style="margin-bottom:8px"><span class="seg">${VTK.map(l=>`<button class="${s.vt.lv===l?'on':''}" data-a="vtlv" data-s="${s.id}" data-v="${l}"${dis}>${VTL[l].name}</button>`).join('')}</span><select id="vti-${s.id}" data-sv="i" data-s="${s.id}" aria-label="보카트리 강"${dis}>${Array.from({length:v.max(s.vt)},(_,j)=>j+1).map(d=>`<option value="${d}"${s.vt.i===d?' selected':''}>${d}강</option>`).join('')}</select><span class="note">문항 수</span><input type="number" min="1" id="vtq-${s.id}" data-f="vt.q" data-s="${s.id}" value="${h(e.vt.q)}" placeholder="${v.q(s.vt,{})}"${dis}><button class="btn s" data-a="vtoff" data-s="${s.id}"${dis}>보카트리 빼기</button></div>`+scoreRow(s,'vt',r,dis)+sameBtn(s,'vt',r,dis)+`</div>`;
    }else o+=`<div class="blk"><button class="btn s" data-a="vton" data-s="${s.id}"${dis}>+ 보카트리 리뷰테스트·과제 추가</button></div>`;
+   o+=`</div><div class="sec hwk"><div class="sech">📚 과제 검사</div>`;
    for(const[k,lab,nm]of HW(s)){
-    o+=`<div class="blk${mcls(r,k)}" data-mk="1"><span class="lb"><b>${nm}</b> 과제${e[k].g&&e[k].g!=='P'?` · <b>${h(e[k].g)}</b>`:''}</span>${k==='rd'||k==='vc'?`<details class="nbd hwd"><summary><span>${h(lab.replace(/^\[[^\]]*\]\s*/,''))}</span><span class="cap"></span></summary><div class="row"><input type="text" id="hwt-${k}-${s.id}" data-hwt="${k}" data-s="${s.id}" value="${h(lab)}" aria-label="${nm} 과제 내용"${dis}></div><p class="note" style="margin:4px 0 0">이 학생만 바뀌어요. 비우면 기본 과제로 돌아가요.</p></details>`:''}${gradeRow(s.id,k,e[k].g,dis,true)}${e[k].g==='P'?passWhy(s.id,k,e[k].pr,dis):`<div class="row" style="margin-top:8px"><input type="text" id="${k}c-${s.id}" data-f="${k}.c" data-s="${s.id}" value="${h(e[k].c)}" placeholder="코멘트 직접 입력"${dis}></div>`}${k==='vh'?chips(s.id,k,CH[tier(e[k].g)]||[],e[k].c,dis):grChips(s,e,dis,k)}</div>`;
+    o+=`<div class="blk${mcls(r,k)}" data-mk="1"><span class="lb"><b>${nm}</b> 과제${e[k].g&&e[k].g!=='P'?` · <b>${h(e[k].g)}</b>`:''}</span>${k==='rd'||k==='vc'?`<details class="nbd hwd"><summary><span>${h(lab.replace(/^\[[^\]]*\]\s*/,''))}</span><span class="cap"></span></summary><div class="row"><input type="text" id="hwt-${k}-${s.id}" data-hwt="${k}" data-s="${s.id}" value="${h(lab)}" aria-label="${nm} 과제 내용"${dis}></div><p class="note" style="margin:4px 0 0">이 학생만 바뀌어요. 비우면 기본 과제로 돌아가요.</p></details>`:''}${gradeRow(s.id,k,e[k].g,dis,true)}${e[k].g==='P'?passWhy(s.id,k,e[k].pr,dis):`<div class="row" style="margin-top:8px"><input type="text" id="${k}c-${s.id}" data-f="${k}.c" data-s="${s.id}" value="${h(e[k].c)}" placeholder="코멘트 직접 입력"${dis}></div>`}${k==='vh'||k.startsWith('x_')?chips(s.id,k,CH[tier(e[k].g)]||[],e[k].c,dis):grChips(s,e,dis,k)}</div>`;
    }
+   o+=hxBlock(s,dis)+`</div>`;
   }else o+=`<p class="note" style="margin:10px 0 0">결석 — 어휘 테스트는 다음 시간으로 자동 이월되고, 문법(출제자의 시선)은 반 진도대로 다음 회차로 넘어가요.</p>`;
   o+=noteBlock(s,r,dis)+nextBox(s,r,!lock)+`</div></section>`;
  }
@@ -1409,6 +1421,7 @@ $('main').addEventListener('click',async ev=>{
  else if(a==='grdelc'){S.ui.grdc='';render();return}
  else if(a==='grdel2'){if(v.startsWith('u'))GRADD=GRADD.filter(x=>x.id!==v);else GRDEL=[...new Set([...GRDEL,v])];GRSEL=GRSEL.filter(x=>x!==v);S.ui.grdc='';saveGrc();toast('삭제했어요');render();return}
  else if(a==='grundel'){const ids=[...GRC,...GRC_WM,...GRC_HW].filter(x=>(x.tr||'gr')===v).map(x=>x.id);GRDEL=GRDEL.filter(x=>!ids.includes(x));saveGrc();render();return}
+ else if(a==='grg'){const x=grAll().find(y=>y.id===v);if(!x)return;const g=b.dataset.g,L=[...glOf(x)];GRGL={...GRGL,[v]:L.includes(g)?L.filter(y=>y!==g):GLV.filter(y=>y===g||L.includes(y))};saveGrc();render();return}
  else if(a==='gre'){S.ui.gre??={};S.ui.gre[v]=!S.ui.gre[v];GRO=v;S.ui.grdc='';render();return}
  else if(a==='mkhow'){e.mk={...(e.mk||{}),how:v};if(!e.mk.when&&v==='수요일 보강 수업')e.mk.when=nextWed(S.date);if(!e.mk.when&&v==='수업 후 남아서 보충'){e.mk.when=S.date;e.mk.time=e.mk.time||clsEnd()}if(!e.mk.when&&v==='다음 수업 전 일찍 등원')e.mk.when=nextDay(S.date)}
  else if(a==='mkdone'||a==='mkcopy'){const x=mkItems().find(y=>y.id===v);if(!x)return;
@@ -1419,6 +1432,9 @@ $('main').addEventListener('click',async ev=>{
  else if(a==='delbook'){if(S.students.some(x=>x.wm.b===k)){toast('이 교재를 쓰는 학생이 있어 지울 수 없어요');return}S.cfg.cb=(S.cfg.cb||[]).filter(x=>x.id!==k)}
  else if(a==='gl'){const f=k==='gr'?'v':'g',cur=e[k][f]||'';e[k][f]=tier(cur)===v?'':v;if(k==='gr'){e.gr.c='';if(e.gr.v==='N/A'&&!e.gr.nr)e.gr.nr='미응시'}else if(!(CH[tier(e[k].g)]||[]).includes(e[k].c))e[k].c=''}
  else if(a==='gm'){const f=k==='gr'?'v':'g',cur=e[k][f]||'';if(cur)e[k][f]=cur[0]+v}
+ else if(a==='hxadd'){const t=$('hx-'+sid)?.value.trim();if(!t){toast('과제 내용을 써 주세요');return}const once=!$('hxe-'+sid)?.checked,id=Date.now().toString(36);for(const x of(v==='all'?S.students:[stu(sid)])){x.hx=[...(x.hx||[]),{id,t,from:S.date,once}]}if(S.ui.hx)delete S.ui.hx[sid];toast(v==='all'?'반 전체에 과제를 추가했어요':'과제를 추가했어요')}
+ else if(a==='hxdel'){const x=stu(sid);x.hx=(x.hx||[]).filter(y=>y.id!==v)}
+ else if(a==='hxonce'){const x=stu(sid);x.hx=(x.hx||[]).map(y=>y.id===v?{...y,once:!y.once}:y)}
  else if(a==='s2how'){e[k].s2??={};e[k].s2.how=e[k].s2.how===v?'':v}
  else if(a==='s2go'){e[k].s2??={};e[k].s2.go=!e[k].s2.go}
  else if(a==='tp'){e[k].v=e[k].v===v?'':v;if(v==='N/A'&&e[k].v&&!e[k].nr)e[k].nr='미응시'}
@@ -1548,6 +1564,7 @@ async function saveDay(final){
 async function closeDay(){
  await saveDay(true);
  for(const s of S.students){const e0=S.en[s.id];if(e0&&e0.att!=='결석'){s.hwf??={};for(const[k]of HW(s)){const x=e0[k];if(!x?.g)continue;s.hwf[k]=hwMiss(x)?(s.hwf[k]||0)+1:0}}}
+ for(const s of S.students)if(s.hx?.length)s.hx=s.hx.filter(x=>!(x.once&&x.from<S.date));
  for(const s of S.students){const r=calc(s);for(const k of tracks(s)){const o=r.out[k];Object.assign(s[k],{i:o.i,rts:o.rts,f:o.f,cy:o.cy,rc:o.rc,why:o.same?o.why:''});if(k==='wm'){s.wm.n=o.n;s.wm.b=o.b}}}
  if(S.lesson.trim())S.lib=[{date:S.date,cls:S.cls.name,mat:S.mat,text:S.lesson},...(S.lib||[]).filter(x=>!(x.date===S.date&&x.cls===S.cls.name))].slice(0,80);
  {const cut=fd(new Date(Date.now()-30*864e5));S.mk=mkItems().map(({live,...x})=>x).filter(x=>!x.done||(x.when||x.from)>=cut).slice(0,200)}
@@ -1600,11 +1617,11 @@ const GRVER=2,GRNEW={2:GRC_HW.map(x=>x.id)};
 const GRDEF=()=>[...GRC.filter(x=>x.cat==='c'||x.n>=2),...GRC_WM,...GRC_HW].map(x=>x.id);
 const GRTR={gr:'문법 리뷰테스트',wm:'워드마스터',rd:'자기주도독해',vc:'어휘정리',fb:'조교 피드백'};
 const HWK=['rd','vc','vh'];
-let GRSEL=null,GRADD=[],GRDEL=[],GRO=null;
+let GRSEL=null,GRADD=[],GRDEL=[],GRO=null,GRGL={};
 const grAll=()=>[...GRC,...GRC_WM,...GRC_HW,...GRADD].filter(x=>!GRDEL.includes(x.id));const trOf=x=>x.tr||'gr';
 const grKeyLab=k=>(k.startsWith('gb')?'기본 ':'실력 ')+k.slice(2)+'회';
-async function loadGrc(){if(!db||local){GRSEL=GRSEL||GRDEF();return}try{const d=await db.doc('cfg/grcom').get();const x=d.exists?d.data():{};GRSEL=Array.isArray(x.sel)?x.sel:GRDEF();for(let v=(x.ver||1)+1;v<=GRVER;v++)GRSEL=[...new Set([...GRSEL,...(GRNEW[v]||[])])];GRADD=x.add||[];GRDEL=x.del||[]}catch(e){GRSEL=GRDEF()}render()}
-function saveGrc(){const c=$('grccnt');if(c)c.textContent=GRSEL.length;if(!db||local)return;db.doc('cfg/grcom').set({sel:GRSEL,add:GRADD,del:GRDEL,ver:GRVER,at:new Date().toISOString()}).catch(()=>toast('문구 저장 실패'))}
+async function loadGrc(){if(!db||local){GRSEL=GRSEL||GRDEF();return}try{const d=await db.doc('cfg/grcom').get();const x=d.exists?d.data():{};GRSEL=Array.isArray(x.sel)?x.sel:GRDEF();for(let v=(x.ver||1)+1;v<=GRVER;v++)GRSEL=[...new Set([...GRSEL,...(GRNEW[v]||[])])];GRADD=x.add||[];GRDEL=x.del||[];GRGL=x.gl&&typeof x.gl==='object'?x.gl:{}}catch(e){GRSEL=GRDEF()}render()}
+function saveGrc(){const c=$('grccnt');if(c)c.textContent=GRSEL.length;if(!db||local)return;db.doc('cfg/grcom').set({sel:GRSEL,add:GRADD,del:GRDEL,gl:GRGL,ver:GRVER,at:new Date().toISOString()}).catch(()=>toast('문구 저장 실패'))}
 const GRADDC=k=>k==='wm'?[['w','재시·보완'],['h','학습 안내'],['n','상황·N/A']]:HWK.includes(k)?[['p','칭찬'],['h','보완 요청'],['w','학원 보완'],['n','상황·N/A']]:k==='fb'?[['p','칭찬·격려'],['h','당부·보완']]:[['p','칭찬·향상'],['h','태도·과제'],['w','부진·보완']];
 // 문구 삭제(한 번 더 확인) · 추가 — 설정과 조교 입력 양쪽에서 같이 씀
 function grDelBtn(id,dis){
@@ -1617,16 +1634,33 @@ function grAddForm(pre,k,key,dis){
 function grChips(s,e,dis,k='gr'){
  const en=e[k];if(GRSEL==null||!en)return'';
  const hw=HWK.includes(k),val=hw?en.g:en.v,na=val==='N/A',key=k==='gr'?s.gr.lv+s.gr.i:'',sel=grAll().filter(x=>GRSEL.includes(x.id)&&trOf(x)===k);
- const tr=hw?tier(val):'',ordc=hw&&val&&tr!=='A'&&val!=='P'?['h','w','p','n']:['p','h','w','n'];
- const L=na?sel.filter(x=>x.cat==='n'):[...sel.filter(x=>x.cat==='c'&&x.k.includes(key)),...ordc.flatMap(c=>sel.filter(x=>x.cat===c))];
+ const gt=GTR(k),tr=hw?tier(val):'',ordc=hw&&val&&tr!=='A'&&val!=='P'?['h','w','p','n']:['p','h','w','n'];
+ const L=gt?[...sel.filter(x=>x.cat==='c'&&x.k.includes(key)),...sel.filter(x=>x.cat!=='c')]:na?sel.filter(x=>x.cat==='n'):[...sel.filter(x=>x.cat==='c'&&x.k.includes(key)),...ordc.flatMap(c=>sel.filter(x=>x.cat===c))];
  const cur=na?(hw?en.c:en.nr):val==='P'?en.pr:en.c,gid=s.id+k,edit=S.ui?.gre?.[gid];
  const btn=x=>`<button class="chip${cur===x.t?' on':''}${x.cat==='c'?' cc':''}" data-a="grc" data-s="${s.id}" data-k="${k}" data-v="${h(x.id)}"${dis}>${x.cat==='c'?'<small class="ctag">이 회차</small> ':''}${h(x.t)}</button>`;
  const open=GRO===gid;
  const tools=dis?'':`<div class="gtools"><button class="btn s xs" data-a="gre" data-v="${gid}">${edit?'편집 끝내기':'문구 편집'}</button></div>`;
- const inner=edit?`<ul class="gel">${L.map(x=>`<li><span>${h(x.t)}${x.cat==='c'?` <small class="note">${h(grKeyLab(key))}</small>`:''}</span>${grDelBtn(x.id,dis)}</li>`).join('')||'<li class="note">문구가 없어요.</li>'}</ul>${grAddForm('ga-'+gid,k,key,dis)}`
-  :`${L.length?`<div class="chips grcs">${L.map(btn).join('')}</div>`:'<p class="note" style="margin:6px 0">아래 \'문구 편집\'에서 추가할 수 있어요.</p>'}`;
- return`<details class="nbd grd" data-gro="${gid}"${open?' open':''}><summary><span>자주 쓰는 문구 ${L.length}개</span><span class="cap"></span></summary>${inner}${tools}</details>`;
+ const glBox=x=>gt&&x.cat!=='c'?`<span class="glk">${GLV.map(g=>`<button class="gk${glOf(x).includes(g)?' on':''}" data-a="grg" data-v="${h(x.id)}" data-g="${g}"${dis}>${g}</button>`).join('')}</span>`:'';
+ let body;
+ if(edit)body=`${gt?'<p class="note" style="margin:6px 0 0">문구마다 보여 줄 등급을 고르세요. 여러 개 골라도 돼요.</p>':''}<ul class="gel">${L.map(x=>`<li><span>${h(x.t)}${x.cat==='c'?` <small class="note">${h(grKeyLab(key))}</small>`:''}</span><span class="gelr">${glBox(x)}${grDelBtn(x.id,dis)}</span></li>`).join('')||'<li class="note">문구가 없어요.</li>'}</ul>${grAddForm('ga-'+gid,k,key,dis)}`;
+ else if(!L.length)body='<p class="note" style="margin:6px 0">아래 \'문구 편집\'에서 추가할 수 있어요.</p>';
+ else if(gt){
+  // 등급별로 묶어서: 지금 등급을 맨 위에, 나머지 등급은 그 아래
+  const now=val==='P'?'PASS':na?'N/A':tr||'',cc=L.filter(x=>x.cat==='c'),rest=L.filter(x=>x.cat!=='c');
+  // 문구는 한 번씩만: 지금 등급 묶음에 먼저, 나머지는 처음 맞는 등급 묶음에
+  const seen=new Set(),grp=g=>rest.filter(x=>!seen.has(x.id)&&glOf(x).includes(g)).map(x=>(seen.add(x.id),x));
+  const sec=(g,M,cls='')=>M.length?`<div class="ggr${cls}"><div class="ggh"><span class="gb">${g}</span>${cls?' 지금 등급':''}</div><div class="chips grcs">${M.map(btn).join('')}</div></div>`:'';
+  const top=now?sec(now,grp(now),' now'):'';
+  let others=GLV.filter(g=>g!==now).map(g=>sec(g,grp(g))).join('');const none=rest.filter(x=>!seen.has(x.id));if(none.length)others+=sec('기타',none);
+  body=(cc.length?`<div class="chips grcs">${cc.map(btn).join('')}</div>`:'')+top+(now&&others?`<details class="ggo"><summary>다른 등급 문구 보기</summary>${others}</details>`:others);
+ }else body=`<div class="chips grcs">${L.map(btn).join('')}</div>`;
+ return`<details class="nbd grd" data-gro="${gid}"${open?' open':''}><summary><span>자주 쓰는 문구 ${L.length}개</span><span class="cap"></span></summary>${body}${tools}</details>`;
 }
+// 등급별 문구: 문법·과제(독해·어휘정리)는 A~F·PASS·N/A로 묶음. 문구마다 여러 등급 선택 가능 (원장 12/22)
+const GLV=['A','B','C','D','F','PASS','N/A'];
+const GTR=k=>k==='gr'||k==='rd'||k==='vc';
+const GLDEF={p:['A','PASS'],h:['B','C','D'],w:['D','F'],n:['N/A']};
+const glOf=x=>GRGL[x.id]||x.gl||GLDEF[x.cat]||[];
 function grcSet(){
  if(GRSEL==null){loadGrc();return`<section class="card"><b>자주 쓰는 문구</b><p class="note">불러오는 중…</p></section>`}
  const f=S.ui?.grf||'all',q=(S.ui?.grq||'').trim(),tr=S.ui?.grt||'gr';
