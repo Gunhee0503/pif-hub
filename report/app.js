@@ -204,6 +204,9 @@ const mkItems=()=>{
 const tmCom=e=>e.tmC??(e.tmM?e.tmM==='c':true);
 const tmParts=e=>[e.tmM==='n'?'':(e.tm||'').trim(),tmCom(e)?(S.tmsg||'').trim():''].filter(Boolean);
 const tmOf=e=>tmParts(e).join('\n');
+// 발송 화면에서 직접 고친 최종 문구가 있으면 그것을 보냄 (e.fin)
+const FINED=new Set();
+const finMsg=s=>{const f=S.en[s.id]?.fin;return typeof f==='string'&&f.trim()?f:msg(s)};
 function msg(s){
  const r=calc(s),e=r.e,T=r.T,L=[];
  L.push('안녕하세요, PIF영어학원 일일 리포트입니다. ',`◆ ${md(S.date)} ${s.name} 학생 `,'＊(등하원 문자 자동발송) ');
@@ -589,7 +592,7 @@ function vSend(){
  let o=`<h2>발송</h2><p class="lead">학생별 문구를 복사해 학부모·학생·학원 단톡방에 붙여 넣고 '발송 완료'를 눌러 주세요.</p>`;
  if(!open)o+=`<div class="lock">선생님 최종 컨펌 후에 복사·발송이 열려요. 아래는 지금 상태의 미리보기입니다.</div>`;
  o+=todayPanel();
- for(const{s,r,ix}of A){const sc=sendCheck(s,r).concat(r.pend.map(p=>p+' 미입력'));o+=`<section class="card st" id="st-${h(s.id)}" style="--sc:${col(ix)}">${cardHead(s,ix,`<button class="btn s inv" data-a="copy" data-s="${s.id}"${open?'':' disabled'}>복사</button><button class="btn inv2" data-a="sent" data-s="${s.id}"${open?'':' disabled'}>${r.e.sent?'✓ 발송 완료':'발송 완료 표시'}</button>`)}<div class="sbody">${sc.length?`<div class="tdx">${sc.map(t=>`<div><span class="bx w">발송 전 확인</span>${h(t)}</div>`).join('')}</div>`:''}<pre class="msg">${h(msg(s))}</pre></div></section>`}
+ for(const{s,r,ix}of A){const sc=sendCheck(s,r).concat(r.pend.map(p=>p+' 미입력'));o+=`<section class="card st" id="st-${h(s.id)}" style="--sc:${col(ix)}">${cardHead(s,ix,`<button class="btn s inv" data-a="copy" data-s="${s.id}"${open?'':' disabled'}>복사</button><button class="btn inv2" data-a="sent" data-s="${s.id}"${open?'':' disabled'}>${r.e.sent?'✓ 발송 완료':'발송 완료 표시'}</button>`)}<div class="sbody">${sc.length?`<div class="tdx">${sc.map(t=>`<div><span class="bx w">발송 전 확인</span>${h(t)}</div>`).join('')}</div>`:''}${open&&FINED.has(s.id)?`<textarea class="msg fin" id="fin-${s.id}" data-fin="1" data-s="${s.id}" style="min-height:420px;width:100%">${h(finMsg(s))}</textarea><div class="row" style="margin-top:6px"><button class="btn s" data-a="finok" data-s="${s.id}">수정 끝</button>${r.e.fin?`<button class="btn s" data-a="finreset" data-s="${s.id}">자동 문구로 되돌리기</button>`:''}<span class="note">고친 문구가 그대로 복사·기록돼요</span></div>`:`${r.e.fin?'<div class="note"><span class="bx w">직접 수정됨</span> 앞 탭에서 바꾼 내용은 반영되지 않아요. 반영하려면 \'자동 문구로 되돌리기\'를 눌러요.</div>':''}<pre class="msg">${h(finMsg(s))}</pre>${open?`<div class="row" style="margin-top:6px"><button class="btn s" data-a="finedit" data-s="${s.id}">✎ 최종 문구 수정</button>${r.e.fin?`<button class="btn s" data-a="finreset" data-s="${s.id}">자동 문구로 되돌리기</button>`:''}</div>`:''}`}</div></section>`}
  o+=`<section class="card"><div class="top"><div><b>하루 마감 · 다음 수업 준비</b><div class="note">마감하면 오늘 리포트가 기록에 남고, 학생별 진도가 다음 범위로 넘어가며 ${h(md(nextDay(S.date)))} 수업이 열립니다.</div></div>`;
  if(ask==='close')o+=`<span class="row"><button class="btn r" data-a="close2">마감하기</button><button class="btn s" data-a="cancel">취소</button></span>`;
  else o+=`<button class="btn r" data-a="close"${open?'':' disabled'}>하루 마감</button>`;
@@ -1510,7 +1513,10 @@ $('main').addEventListener('click',async ev=>{
  else if(a==='mvexport'){mvExport();return}
  else if(a==='unconfirm'){S.stage='input';toast('컨펌을 취소했어요')}
  else if(a==='confirm'){S.stage='send';tab='send';saveDay(false);toast('발송이 열렸어요 · 오늘 결과를 기록에 저장했어요')}
- else if(a==='copy'){const st=stu(sid),rr=calc(st),sc=sendCheck(st,rr).concat(rr.pend.map(p=>p+' 미입력'));copy(msg(st));if(sc.length)setTimeout(()=>toast(`복사했어요 · 확인할 것 ${sc.length}개: ${sc[0]}`),50);return}
+ else if(a==='finedit'){FINED.add(sid)}
+ else if(a==='finok'){const t=$('fin-'+sid);if(t)e.fin=t.value===msg(stu(sid))?'':t.value;FINED.delete(sid)}
+ else if(a==='finreset'){e.fin='';FINED.delete(sid)}
+ else if(a==='copy'){const st=stu(sid),rr=calc(st),sc=sendCheck(st,rr).concat(rr.pend.map(p=>p+' 미입력'));copy(finMsg(st));if(sc.length)setTimeout(()=>toast(`복사했어요 · 확인할 것 ${sc.length}개: ${sc[0]}`),50);return}
  else if(a==='sent'){e.sent=!e.sent}
  else if(a==='close'||a==='reset'||a==='unsub'){ask=a;render();return}
  else if(a==='unsub2'){if(S.stage!=='review'){toast('이미 최종 컨펌되어 취소할 수 없어요');ask=null;render();return}S.stage='input';S.reopen=true;for(const x of S.students)S.en[x.id].ok=false;ask=null;toast('제출을 취소했어요. 고친 뒤 다시 제출해 주세요')}
@@ -1531,6 +1537,7 @@ $('main').addEventListener('input',ev=>{
  }
  else if(el.dataset.l){S.lesson=el.value;const c=$('cnt');if(c)c.textContent=`${el.value.length}자 · 교재 줄 + 2줄 권장`;save()}
  else if(el.dataset.n){S.en[sid].note=el.value;save()}
+ else if(el.dataset.fin){const st=stu(sid);S.en[sid].fin=el.value===msg(st)?'':el.value;save()}
  else if(el.dataset.tm){S.en[sid].tm=el.value;save()}
  else if(el.dataset.tmsg){S.tmsg=el.value;save()}
  else if(el.dataset.m){S[el.dataset.m]=el.value;save()}
@@ -1562,7 +1569,7 @@ $('main').addEventListener('change',ev=>{
  if(el.dataset.sv){stu(sid).vt.i=+el.value;S.en[sid].vt.rt={};save();render();return}
  if(el.dataset.sw){const s=stu(sid);s.wm.n=+el.value;S.en[sid].wm.q='';save();render();return}
  if(el.dataset.f||el.dataset.l||el.dataset.n||el.dataset.ow||el.dataset.m||el.dataset.tmsg){later();return}
- if(el.dataset.tm)return;
+ if(el.dataset.tm||el.dataset.fin)return;
  if(el.dataset.lq)return;
  if(el.dataset.o){const e=S.en[sid];if(el.dataset.o==='wmb'){e.ovr.wm.b=el.value;e.ovr.wm.i=Math.min(e.ovr.wm.i,bookDays(el.value));e.ovr.wm.rts=[]}else e.ovr[el.dataset.o].i=+el.value;e.ok=true;save();render();return}
  if(el.dataset.bm){S.cfg.bm??={};const o={...(S.cfg.bm[el.dataset.bm]||{})};o[el.dataset.bf]=el.dataset.bf==='days'?+el.value:el.value;S.cfg.bm[el.dataset.bm]=o;save();render();return}
@@ -1591,7 +1598,7 @@ function stat(s){
 const clsKey=()=>{let h=0;for(const ch of S.cls.name)h=(h*31+ch.charCodeAt(0))>>>0;return h.toString(36)};
 function dayRec(final){
  return JSON.parse(JSON.stringify({date:S.date,cls:S.cls.name,ta:S.ta?.name||'',sub:isSub(),final:!!final,at:new Date().toISOString(),
-  items:S.students.map(s=>({name:s.name,text:msg(s)})),stats:S.students.map(stat)}));
+  items:S.students.map(s=>({name:s.name,text:finMsg(s)})),stats:S.students.map(stat)}));
 }
 async function saveDay(final){
  const rec=dayRec(final);
