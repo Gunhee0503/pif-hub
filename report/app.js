@@ -221,8 +221,8 @@ function msg(s){
  }
  if(e.note)L.push('',`*피드백 : ${e.note}`);
  L.push('','◆ 수업 내용',S.lesson||'(선생님 작성 전)');
- const tp=tmParts(e);for(const x of tp)L.push('','* '+x);
  if(r.ab)L.push('','※ 오늘 결석하여 어휘 테스트는 다음 시간으로 이월되고, 문법(출제자의 시선)은 반 진도에 맞춰 다음 회차로 진행합니다. 과제는 아래대로 해 와 주세요.');
+ const tp=tmParts(e);for(const x of tp)L.push('','* '+x);
  L.push('','◆ 다음시간 과제 ',...r.assign.map((a,j)=>`(${j+1}) ${a.t}`),...(e.rdBuy?['',`※ 자기주도독해 교재를 다 끝내서 새 교재가 필요해요.${e.rdN?` (${e.rdN.replace(/^\[[^\]]*\]\s*/,'')})`:''} 구매 후 다음 시간부터 수행해 주세요.${typeof e.rdBuy==='string'?' '+e.rdBuy:''}`]:[]),'','◆ 다음 수업시간 테스트',...r.tests.map((a,j)=>`(${j+1}) ${a.t}`),'','*[PIF영어 학습통합웹] ','https://pif-hub.vercel.app');
  return L.join('\n');
 }
@@ -505,9 +505,11 @@ ${facts}`;
 
 function tmBlock(s,e,dis){
  const com=(S.tmsg||'').trim(),on=tmCom(e),pv=!!(e.tm||'').trim()||!!S.ui?.tmP?.[s.id];
- let o=`<div class="blk tmb"><span class="lb"><b>선생님 메시지</b> · ${h(s.name)}에게 · 공통과 개별을 함께 보낼 수 있어요</span><div class="row"><button class="btn s${on?' on':''}" data-a="tmc" data-s="${s.id}"${dis}>${on?'✓ 공통 메시지':'공통 메시지'}</button>${pv?'':`<button class="btn s" data-a="tmadd" data-s="${s.id}"${dis}>+ 개별 메시지 추가</button>`}</div>`;
- if(on)o+=`<div class="note" style="margin-top:6px">${com?`공통: ${h(com)}`:'반 공통 메시지가 아직 비어 있어요 (위 "선생님 메시지 · 반 공통" 칸).'}</div>`;
- if(pv)o+=`<textarea id="tm-${s.id}" data-tm="1" data-s="${s.id}" placeholder="${h(s.name)} 학생·학부모님께 따로 보낼 말 (예: 이번 주 상담 일정 안내, 칭찬, 부탁 등)" style="min-height:84px;margin-top:8px"${dis}>${h(e.tm||'')}</textarea><div class="row" style="margin-top:4px"><button class="btn s xs" data-a="tmdel" data-s="${s.id}"${dis}>개별 메시지 빼기</button></div>`;
+ // 리포트 순서와 같게: 개별 메시지 위, 공통 메시지 아래
+ let o=`<div class="blk tmb"><span class="lb"><b>선생님 메시지</b> · ${h(s.name)}에게 · 개별 메시지 다음에 공통 메시지가 들어가요</span>`;
+ o+=pv?`<textarea id="tm-${s.id}" data-tm="1" data-s="${s.id}" placeholder="${h(s.name)} 학생·학부모님께 따로 보낼 말 (예: 이번 주 상담 일정 안내, 칭찬, 부탁 등)" style="min-height:84px;margin-top:4px"${dis}>${h(e.tm||'')}</textarea><div class="row" style="margin-top:4px"><button class="btn s xs" data-a="tmdel" data-s="${s.id}"${dis}>개별 메시지 빼기</button></div>`
+  :`<div class="row"><button class="btn s" data-a="tmadd" data-s="${s.id}"${dis}>+ 개별 메시지 추가</button></div>`;
+ o+=`<div class="row" style="margin-top:8px"><button class="btn s${on?' on':''}" data-a="tmc" data-s="${s.id}"${dis}>${on?'✓ 공통 메시지':'공통 메시지'}</button>${on?`<span class="note">${com?`공통: ${h(com)}`:'반 공통 메시지가 아직 비어 있어요 (위 수업 내용 칸 맨 아래).'}</span>`:'<span class="note">공통 메시지 안 보냄</span>'}</div>`;
  return o+`</div>`;
 }
 // ───────── 오늘 확인 필요: 개입이 필요한 학생부터 (미입력 · 발송 전 오류 · 예외) ─────────
@@ -562,8 +564,8 @@ function vReview(){
  <textarea id="lesson" data-l="1" placeholder="AI 초안이나 지난 수업 패턴으로 시작하면 빨라요"${sd}>${h(S.lesson)}</textarea>
  <div class="bar" style="margin:8px 0 0"><button class="btn s" data-a="tmpl"${sd}>2줄 틀 넣기</button><span class="note" id="cnt">${S.lesson.length}자 · 교재 줄 + 2줄 권장</span></div>
  <div class="blk"><details class="nbd" data-gro="lib"${S.ui?.gro?.lib||S.ui?.lq?' open':''}><summary><span><b>지난 수업내용 검색·추천</b></span><span class="cap"></span></summary><input type="search" id="lq" data-lq="1" value="${h(S.ui?.lq||'')}" placeholder="교재명, 문법 단원, 유형으로 검색" style="width:100%"><div id="libres">${libList()}</div></details></div>
+ <div class="blk tmcom"><span class="lb"><b>선생님 메시지 · 반 공통</b> (수업 내용 맨 아래에 들어가요) · 선택. 비워 두면 공통 메시지는 나가지 않아요</span><textarea id="tmsg" data-tmsg="1" placeholder="예: 다음 주 화요일은 휴강입니다. 보강 일정은 따로 안내드릴게요." style="min-height:90px"${sd}>${h(S.tmsg||'')}</textarea><p class="note" style="margin:6px 0 0">학생 카드에서 '+ 개별 메시지 추가'로 학생마다 따로 쓸 수 있어요. 리포트에는 개별 메시지 다음에 공통 메시지가 들어가요. 공통을 빼려면 학생 카드에서 '✓ 공통 메시지'를 눌러 꺼요.</p></div>
  </section>`;
- o+=`<section class="card"><span class="lb"><b>선생님 메시지 · 반 공통</b> · 선택. 비워 두면 공통 메시지는 나가지 않아요</span><textarea id="tmsg" data-tmsg="1" placeholder="예: 다음 주 화요일은 휴강입니다. 보강 일정은 따로 안내드릴게요." style="min-height:90px"${sd}>${h(S.tmsg||'')}</textarea><p class="note" style="margin:6px 0 0">학생 카드에서 '개별 작성'을 고르면 그 학생에게는 공통 대신 개별 메시지가, '안 보냄'을 고르면 아무것도 나가지 않아요.</p></section>`;
  o+=`<h2 style="font-size:18px;margin-top:24px">학생별 확인 · 예외 ${exs.length}명</h2>`;
  const T=TK();
  for(const{s,r,ix}of A){
