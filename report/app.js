@@ -128,6 +128,10 @@ function res(c,v,q){
 }
 function rtxt(c,v,q,pr,nr){const r=res(c,v,q);if(!r)return'';if(r.na)return'N/A'+(nr?` (${nr})`:'');if(r.p)return'PASS'+(pr?` (${pr})`:'');return c.type==='score'?`${r.pass?'PASS':'FAIL'} ${r.pct}% [${fmtN(r.n)}/${fmtN(q)}]`:`${r.pass?'PASS':'FAIL'} [${r.g}]`}
 
+// 1차 미통과 뒤 2차(당일 재시험·2차 어휘 정리 등): 재시험 통과 또는 '다음 범위로' 선택이면 통과로 인정
+const S2H=['당일 재시험','2차 어휘 정리','오답 노트','기타'];
+const s2Ok=(c,s2,q)=>!!s2?.how&&(s2.how==='당일 재시험'?!!res(c,s2.v,q)?.pass:!!s2.go);
+const s2Txt=(c,s2,q)=>{if(!s2?.how)return'';const t=s2.how==='당일 재시험'?rtxt(c,s2.v,q):'';return ` → 2차 ${s2.how}${t?' '+t:''}${s2.c?` (${s2.c})`:''}${s2.how!=='당일 재시험'&&s2.go?' · 다음 범위 진행':''}`};
 const hwMiss=x=>{const tr=tier(x?.g);return tr==='D'||tr==='F'||(x?.g==='N/A'&&!x?.c)};
 const HWSTREAK=3;
 function calc(s){
@@ -135,12 +139,13 @@ function calc(s){
  for(const k of tracks(s)){
   const c=T[k],st=s[k],en=e[k],step=c.step(st),q=c.type==='score'?c.q(st,en):0;
   let i=st.i,rts=[...(st.rts||[])],f=st.f||0,auto='',fail=false,pn=false,na=false;
-  if(ab){auto='결석 — 범위 이월'}
+  if(ab){if(k==='gr')i=st.i+step;else auto='결석 — 범위 이월'}
   else{
-   const r=res(c,en.v,q);
+   const r=res(c,en.v,q),s2=en.s2||{},s2ok=c.type==='score'&&r&&!r.pass&&!r.na&&s2Ok(c,s2,q);
+   if(r&&!r.pass&&!r.na&&s2.how==='당일 재시험'&&(s2.v===''||s2.v==null)){pend.push(c.short+' 2차 점수');miss[k]=1}
    if(r==null){pend.push(c.short+' 결과');pn=!en.same;miss[k]=1}
    else if(r.na){na=true;auto=`N/A ${en.nr||'미응시'} — 같은 범위 이월`}
-   else if(r.pass){i=st.i+step;f=0}
+   else if(r.pass||s2ok){i=st.i+step;f=0}
    else{fail=true;f++;if(c.pol==='stop'){auto='미통과 — 같은 범위 재시험'}else{i=st.i+step;const kk=c.key(st);if(!rts.includes(kk))rts.push(kk)}}
    for(const ri of(st.rts||[])){const rr=res(c,en.rt?.[ri],c.type==='score'?c.qR(st,ri):0);if(rr==null){pend.push(c.short+' 재시험');miss[k]=1}else if(rr.pass)rts=rts.filter(x=>x!==ri);else ex.push(['재시험 미통과',`${c.short} ${c.labR(st,ri)}`])}
    if(en.same&&!fail)i=st.i;
@@ -159,7 +164,7 @@ function calc(s){
   out[k]={i,n:step,rts,f,same,why,auto,fail,b,na,cy,rc};
  }
  if(e.att!=='출석'&&!e.mk?.how){pend.push('보충 방식');miss.mk=1}
- if(ab)ex.unshift(['결석','테스트 이월']);
+ if(ab)ex.unshift(['결석','어휘 테스트 이월 · 문법은 다음 회차']);
  else for(const[k,,nm]of HW(s)){const g=e[k].g,tr=tier(g);if(!g){pend.push(nm);miss[k]=1}else if(tr==='D'||tr==='F')ex.push(['과제 부진',`${nm} ${g}`]);else if(g==='N/A')ex.push(['N/A',`${nm} 사유 확인`]);const hs=(s.hwf?.[k]||0)+(g&&hwMiss(e[k])?1:0);if(hs>=HWSTREAK)ex.push(['연속 과제 미완료',`${nm} ${hs}회 연속 — 상담 필요`])}
  const assign=[{key:'a-rd',t:RDs(s),carry:false},{key:'a-vc',t:VCs(s),carry:false}];
  if(s.vt?.on)assign.push({key:'a-vt',t:`[보카트리] ${VTL[s.vt.lv].name} ${out.vt.i}강 복습${out.vt.same?` (${out.vt.cy}번째 이월)`:''}`,carry:out.vt.same});
@@ -192,13 +197,13 @@ function msg(s){
  L.push('','◆ 단어 및 리뷰 테스트 : ');let n=1;
  for(const k of tracks(s)){
   const c=T[k],st=s[k],en=e[k],q=c.type==='score'?c.q(st,en):0;
-  L.push(`(${n++}) ${c.test(st)} : ${r.ab?'결석 (다음 시간 응시)':rtxt(c,en.v,q,en.pr,en.nr)+(en.v!=='P'&&en.v!=='N/A'&&en.c?` (${en.c})`:'')}`);
+  L.push(`(${n++}) ${c.test(st)} : ${r.ab?(k==='gr'?'결석 (반 진도대로 다음 회차 진행)':'결석 (다음 시간 응시)'):rtxt(c,en.v,q,en.pr,en.nr)+(en.v!=='P'&&en.v!=='N/A'&&en.c?` (${en.c})`:'')+(c.type==='score'&&en.v!=='P'&&en.v!=='N/A'&&!res(c,en.v,q)?.pass?s2Txt(c,en.s2,q):'')}`);
   for(const ri of(st.rts||[]))L.push(`(${n++}) ${c.short} 재시험 ${c.labR(st,ri)} : ${r.ab?'결석':rtxt(c,en.rt?.[ri],c.type==='score'?c.qR(st,ri):0)}`);
  }
  if(e.note)L.push('',`*피드백 : ${e.note}`);
  L.push('','◆ 수업 내용',S.lesson||'(선생님 작성 전)');
  const tm=tmOf(e);if(tm)L.push('','* '+tm);
- if(r.ab)L.push('','※ 오늘 결석하여 테스트는 다음 시간으로 이월됩니다. 과제는 아래대로 해 와 주세요.');
+ if(r.ab)L.push('','※ 오늘 결석하여 어휘 테스트는 다음 시간으로 이월되고, 문법(출제자의 시선)은 반 진도에 맞춰 다음 회차로 진행합니다. 과제는 아래대로 해 와 주세요.');
  L.push('','◆ 다음시간 과제 ',...r.assign.map((a,j)=>`(${j+1}) ${a.t}`),'','◆ 다음 수업시간 테스트',...r.tests.map((a,j)=>`(${j+1}) ${a.t}`),'','*[PIF영어 학습통합웹] ','https://pif-hub.vercel.app');
  return L.join('\n');
 }
@@ -275,7 +280,7 @@ function noteBlock(s,r,dis){
  const on=t=>v.includes(t)?' on':'';
  const chipsHtml=`<div class="chips grcs">${auto.map(c=>`<button class="chip auto${on(c)}" data-a="warm" data-s="${s.id}" data-v="${h(c)}"${dis||(sk?' disabled':'')}><small class="ctag">자동</small> ${h(c)}</button>`).join('')}${sel.map(x=>`<button class="chip${on(x.t)}" data-a="grc" data-s="${s.id}" data-k="fb" data-v="${h(x.id)}"${dis||(sk?' disabled':'')}>${h(x.t)}</button>`).join('')}</div>`;
  const editHtml=`<ul class="gel">${sel.map(x=>`<li><span>${h(x.t)}</span>${grDelBtn(x.id,dis)}</li>`).join('')||'<li class="note">추가한 문구가 없어요. 자동 추천 문구는 결과에 맞춰 저절로 바뀌어요.</li>'}</ul>${grAddForm('ga-'+gid,'fb','',dis)}`;
- const open=edit||sel.some(x=>v.includes(x.t))||auto.some(c=>v.includes(c))||S.ui?.gro?.[gid];
+ const open=GRO===gid;
  return `<div class="blk note-blk"><span class="lb"><b>조교 피드백</b> · ${h(s.name)} 오늘 결과에 한 줄, 선택 · 리포트에서 테스트 결과 바로 아래에 들어가요</span>
  <div class="row"><input type="text" id="note-${s.id}" data-n="1" data-s="${s.id}" value="${h(v)}" placeholder="${sk?'오늘은 피드백 없이 보내요':'직접 쓰거나 아래에서 골라요'}"${dis||(sk?' disabled':'')}></div>
  <div class="fbx">
@@ -297,6 +302,13 @@ const mcls=(r,k)=>S.ui?.miss&&r.miss[k]?' miss':'';
 function scoreRow(s,k,r,dis){
  const c=r.T[k],st=s[k],en=r.e[k],q=c.q(st,en);
  let o=`<div class="row"><input type="number" inputmode="decimal" step="0.5" min="0" max="${q}" id="${k}-${s.id}" data-f="${k}.v" data-s="${s.id}" value="${h(en.v==='P'||en.v==='N/A'?'':en.v)}" placeholder="점수"${dis||(en.v==='P'||en.v==='N/A'?' disabled':'')}> / <span data-q="${s.id}-${k}">${fmtN(q)}</span><button class="g ps${en.v==='P'?' on':''}" data-a="tp" data-s="${s.id}" data-k="${k}" data-v="P"${dis}>PASS</button><button class="g na${en.v==='N/A'?' on':''}" data-a="tp" data-s="${s.id}" data-k="${k}" data-v="N/A"${dis}>N/A</button> <span class="res" data-r="${s.id}-${k}">${h(en.v==='P'||en.v==='N/A'?'':rtxt(c,en.v,q))}</span></div>${en.v==='P'?passWhy(s.id,k,en.pr,dis):en.v==='N/A'?naWhy(s.id,k,en.nr,dis):''}`;
+ const r1=res(c,en.v,q),s2=en.s2||{};
+ if(r1&&!r1.pass&&!r1.na&&!r1.p||s2.how){
+  const r2=s2.how==='당일 재시험'?res(c,s2.v,q):null;
+  o+=`<div class="s2b"><span class="lb"><b>1차 미통과 후 2차 진행</b> · 당일 재시험이나 2차 어휘 정리 등 이어서 한 것을 남겨요</span><div class="row"><span class="seg">${S2H.map(x=>`<button class="${s2.how===x?'on':''}" data-a="s2how" data-s="${s.id}" data-k="${k}" data-v="${x}"${dis}>${x}</button>`).join('')}</span></div>`
+  +(s2.how==='당일 재시험'?`<div class="row" style="margin-top:6px"><span class="note">2차 점수</span><input type="number" inputmode="decimal" step="0.5" min="0" max="${q}" id="${k}s2-${s.id}" data-f="${k}.s2.v" data-s="${s.id}" value="${h(s2.v??'')}" placeholder="점수"${dis}> / ${fmtN(q)} <span class="res ${r2?(r2.pass?'pass':'fail'):''}">${r2?(r2.pass?'2차 PASS · 다음 범위로':'2차도 미통과 · 같은 범위'):''}</span></div>`:s2.how?`<div class="row" style="margin-top:6px"><button class="btn s${s2.go?' on':''}" data-a="s2go" data-s="${s.id}" data-k="${k}"${dis}>${s2.go?'✓ 통과로 보고 다음 범위로':'통과로 보고 다음 범위로'}</button><span class="note">${s2.go?'다음 시간에 다음 범위를 봐요':'안 누르면 같은 범위를 다시 봐요'}</span></div>`:'')
+  +(s2.how?`<div class="row" style="margin-top:6px"><input type="text" id="${k}s2c-${s.id}" data-f="${k}.s2.c" data-s="${s.id}" value="${h(s2.c||'')}" placeholder="진행 내용 (예: 틀린 단어 3번씩 쓰고 구두 확인)"${dis}></div>`:'')+`</div>`;
+ }
  for(const ri of(st.rts||[]))o+=`<div class="row" style="margin-top:8px"><span class="lb" style="margin:0">재시험 ${h(c.labR(st,ri))}${cyB(st.rc?.[ri])}</span><input type="number" inputmode="decimal" step="0.5" id="${k}rt-${s.id}-${ri}" data-f="${k}.rt.${ri}" data-s="${s.id}" value="${h(en.rt?.[ri]??'')}"${dis}> / ${fmtN(c.qR(st,ri))}</div>`;
  return o;
 }
@@ -361,7 +373,7 @@ function vInput(){
    for(const[k,lab,nm]of HW(s)){
     o+=`<div class="blk${mcls(r,k)}" data-mk="1"><span class="lb"><b>${nm}</b> 과제${e[k].g&&e[k].g!=='P'?` · <b>${h(e[k].g)}</b>`:''}</span>${k==='rd'||k==='vc'?`<details class="nbd hwd"><summary><span>${h(lab.replace(/^\[[^\]]*\]\s*/,''))}</span><span class="cap"></span></summary><div class="row"><input type="text" id="hwt-${k}-${s.id}" data-hwt="${k}" data-s="${s.id}" value="${h(lab)}" aria-label="${nm} 과제 내용"${dis}></div><p class="note" style="margin:4px 0 0">이 학생만 바뀌어요. 비우면 기본 과제로 돌아가요.</p></details>`:''}${gradeRow(s.id,k,e[k].g,dis,true)}${e[k].g==='P'?passWhy(s.id,k,e[k].pr,dis):`<div class="row" style="margin-top:8px"><input type="text" id="${k}c-${s.id}" data-f="${k}.c" data-s="${s.id}" value="${h(e[k].c)}" placeholder="코멘트 직접 입력"${dis}></div>`}${k==='vh'?chips(s.id,k,CH[tier(e[k].g)]||[],e[k].c,dis):grChips(s,e,dis,k)}</div>`;
    }
-  }else o+=`<p class="note" style="margin:10px 0 0">결석 — 오늘 테스트는 다음 시간으로 자동 이월됩니다.</p>`;
+  }else o+=`<p class="note" style="margin:10px 0 0">결석 — 어휘 테스트는 다음 시간으로 자동 이월되고, 문법(출제자의 시선)은 반 진도대로 다음 회차로 넘어가요.</p>`;
   o+=noteBlock(s,r,dis)+nextBox(s,r,!lock)+`</div></section>`;
  }
  o+=`<div class="bar tadone"><span class="stt ${S.taDone?'ok':'wip'}">${S.taDone?'완료':'초안 작업 중'}</span><button class="btn r" data-a="tadone"${S.taDone?' disabled':''}>완료</button><button class="btn s" data-a="taedit"${S.taDone?'':' disabled'}>수정</button>${!S.taDone&&(pend.length||noTA)?`<span class="note">${noTA?'작성 조교를 골라 주세요':`입력이 남은 학생 ${pend.length}명: ${h(pend.map(x=>x.s.name).join(', '))}`}</span>`:''}</div>`;
@@ -915,7 +927,7 @@ function vTests(){
     :k==='gr'?`<div class="row ged"><span class="seg">${[['gs','실력'],['gb','기본']].map(([v,t])=>`<button class="${st.lv===v?'on':''}" data-a="grlv" data-s="${s.id}" data-v="${v}">${t}</button>`).join('')}</span><select id="tgi-${s.id}" data-sg="i" data-s="${s.id}" aria-label="문법 회차">${Array.from({length:GMAX},(_,j)=>j+1).map(d=>`<option value="${d}"${st.i===d?' selected':''}>${AH()?'오늘 ':''}${d}회</option>`).join('')}</select></div>`
     :`<div class="row ged"><select id="tvi-${s.id}" data-sv="i" data-s="${s.id}" aria-label="보카트리 강">${Array.from({length:c.max(st)},(_,j)=>j+1).map(d=>`<option value="${d}"${st.i===d?' selected':''}>${AH()?'오늘 ':''}${h(VTL[st.lv]?.name||'')} ${d}강</option>`).join('')}</select></div>`;
    o+=`<div class="gi${st.why||(st.rts||[]).length?' hl':''}"><div class="gn"><b>${h(name)}</b> ${h(c.lab(st,ai))}${k==='wm'?` · ${fmtN(c.q(st,{}))}문항`:''}${cyB(st.cy)} ${docs.length?(docs[0].gen?`<span class="ok">✓ 자동 출제</span>`:`<span class="ok">✓ 시험지</span>`):'<span class="no">파일 없음</span>'}${rr.length?`<div class="note">재시험 대상: ${h(rr.map(x=>x.lab).join(', '))}${st.why?' · '+h(st.why):''}${rtDocs.length?'':' · 파일 없음'}</div>`:''}${ed}</div><label class="ck"><input type="checkbox" id="inc-${s.id}-${k}" data-inc="${k}" data-s="${s.id}"${genInc(s.id,k)?' checked':''}> 출제</label><label class="ck"><input type="checkbox" id="rt-${s.id}-${k}" data-rtc="${k}" data-s="${s.id}"${genRt(s,k)?' checked':''}> 재시험</label></div>`;
-   if(k==='gr'){const v=hwOf(s),hd=hwDoc(s,v.i);o+=`<div class="gi hw"><div class="gn"><b>과제용</b> 출제자의 시선 ${st.lv==='gb'?'기본':'실력'} <span class="spn"><input type="number" inputmode="numeric" min="1" max="${GMAX}" id="hwi-${s.id}" data-hwi="${s.id}" value="${v.i}" aria-label="과제 회차">회</span> ${hd?'<span class="ok">✓ 과제지</span>':'<span class="no">파일 없음</span>'}<div class="note">다음 수업 과제로 배부 · 과제지 PDF에 따로 묶여요</div></div><label class="ck"><input type="checkbox" id="hwc-${s.id}" data-hwc="${s.id}"${v.on?' checked':''}> 배부</label></div>`}
+   if(k==='gr'){const v=hwOf(s),hd=hwDoc(s,v.i);o+=`<div class="gi hw"><div class="gn"><b>과제용</b> 출제자의 시선 ${st.lv==='gb'?'기본':'실력'} <span class="spn"><input type="number" inputmode="numeric" min="1" max="${GMAX}" id="hwi-${s.id}" data-hwi="${s.id}" value="${v.i}" aria-label="과제 회차">회</span> ${hd?'<span class="ok">✓ 과제지</span>':'<span class="no">파일 없음</span>'}<div class="note">다음 수업 과제로 배부 · 과제지 PDF에 답지까지 함께 묶여요</div></div><label class="ck"><input type="checkbox" id="hwc-${s.id}" data-hwc="${s.id}"${v.on?' checked':''}> 배부</label></div>`}
   }
   o+=`</div></section>`;
  }
@@ -1025,6 +1037,7 @@ async function genPack(mode){
    if(!j.spare){const w=await stamp(p0,j.s.name,nm,'#1b2a4a',0,true);if(j.re)await stamp(p0,'재시험',nm,'#c2185b',w+6)}
    if(d.dt&&!j.hw)await stamp(p0,dateTxt,d.dt,'#1b2a4a',0,true);
    pad();
+   if(j.hw&&end<pc){const ap=await out.copyPages(sd,[...Array(pc-end).keys()].map(x=>x+end));ap.forEach(p=>out.addPage(p));await ansTag(out,ap[0],j.s.name,col(j.ix),stamp);pad()}
   }
   const AS=mode!=='hw'&&ANS_S(),AT=mode!=='hw'&&ANS_T();
   if(AS||AT){
@@ -1396,7 +1409,7 @@ $('main').addEventListener('click',async ev=>{
  else if(a==='grdelc'){S.ui.grdc='';render();return}
  else if(a==='grdel2'){if(v.startsWith('u'))GRADD=GRADD.filter(x=>x.id!==v);else GRDEL=[...new Set([...GRDEL,v])];GRSEL=GRSEL.filter(x=>x!==v);S.ui.grdc='';saveGrc();toast('삭제했어요');render();return}
  else if(a==='grundel'){const ids=[...GRC,...GRC_WM,...GRC_HW].filter(x=>(x.tr||'gr')===v).map(x=>x.id);GRDEL=GRDEL.filter(x=>!ids.includes(x));saveGrc();render();return}
- else if(a==='gre'){S.ui.gre??={};S.ui.gre[v]=!S.ui.gre[v];S.ui.gro??={};S.ui.gro[v]=true;S.ui.grdc='';render();return}
+ else if(a==='gre'){S.ui.gre??={};S.ui.gre[v]=!S.ui.gre[v];GRO=v;S.ui.grdc='';render();return}
  else if(a==='mkhow'){e.mk={...(e.mk||{}),how:v};if(!e.mk.when&&v==='수요일 보강 수업')e.mk.when=nextWed(S.date);if(!e.mk.when&&v==='수업 후 남아서 보충'){e.mk.when=S.date;e.mk.time=e.mk.time||clsEnd()}if(!e.mk.when&&v==='다음 수업 전 일찍 등원')e.mk.when=nextDay(S.date)}
  else if(a==='mkdone'||a==='mkcopy'){const x=mkItems().find(y=>y.id===v);if(!x)return;
   if(a==='mkcopy'){copy(`안녕하세요, PIF영어학원입니다.\n${x.name} 학생 ${md(x.from)} ${x.att} 보충 안내드립니다.\n▶ ${[mkWhen(x),x.how].filter(Boolean).join(' · ')}${x.memo?`\n(${x.memo})`:''}\n감사합니다.`);return}
@@ -1406,6 +1419,8 @@ $('main').addEventListener('click',async ev=>{
  else if(a==='delbook'){if(S.students.some(x=>x.wm.b===k)){toast('이 교재를 쓰는 학생이 있어 지울 수 없어요');return}S.cfg.cb=(S.cfg.cb||[]).filter(x=>x.id!==k)}
  else if(a==='gl'){const f=k==='gr'?'v':'g',cur=e[k][f]||'';e[k][f]=tier(cur)===v?'':v;if(k==='gr'){e.gr.c='';if(e.gr.v==='N/A'&&!e.gr.nr)e.gr.nr='미응시'}else if(!(CH[tier(e[k].g)]||[]).includes(e[k].c))e[k].c=''}
  else if(a==='gm'){const f=k==='gr'?'v':'g',cur=e[k][f]||'';if(cur)e[k][f]=cur[0]+v}
+ else if(a==='s2how'){e[k].s2??={};e[k].s2.how=e[k].s2.how===v?'':v}
+ else if(a==='s2go'){e[k].s2??={};e[k].s2.go=!e[k].s2.go}
  else if(a==='tp'){e[k].v=e[k].v===v?'':v;if(v==='N/A'&&e[k].v&&!e[k].nr)e[k].nr='미응시'}
  else if(a==='nr'){e[k].nr=v}
  else if(a==='grlv'){stu(sid).gr.lv=v}
@@ -1585,7 +1600,7 @@ const GRVER=2,GRNEW={2:GRC_HW.map(x=>x.id)};
 const GRDEF=()=>[...GRC.filter(x=>x.cat==='c'||x.n>=2),...GRC_WM,...GRC_HW].map(x=>x.id);
 const GRTR={gr:'문법 리뷰테스트',wm:'워드마스터',rd:'자기주도독해',vc:'어휘정리',fb:'조교 피드백'};
 const HWK=['rd','vc','vh'];
-let GRSEL=null,GRADD=[],GRDEL=[];
+let GRSEL=null,GRADD=[],GRDEL=[],GRO=null;
 const grAll=()=>[...GRC,...GRC_WM,...GRC_HW,...GRADD].filter(x=>!GRDEL.includes(x.id));const trOf=x=>x.tr||'gr';
 const grKeyLab=k=>(k.startsWith('gb')?'기본 ':'실력 ')+k.slice(2)+'회';
 async function loadGrc(){if(!db||local){GRSEL=GRSEL||GRDEF();return}try{const d=await db.doc('cfg/grcom').get();const x=d.exists?d.data():{};GRSEL=Array.isArray(x.sel)?x.sel:GRDEF();for(let v=(x.ver||1)+1;v<=GRVER;v++)GRSEL=[...new Set([...GRSEL,...(GRNEW[v]||[])])];GRADD=x.add||[];GRDEL=x.del||[]}catch(e){GRSEL=GRDEF()}render()}
@@ -1606,7 +1621,7 @@ function grChips(s,e,dis,k='gr'){
  const L=na?sel.filter(x=>x.cat==='n'):[...sel.filter(x=>x.cat==='c'&&x.k.includes(key)),...ordc.flatMap(c=>sel.filter(x=>x.cat===c))];
  const cur=na?(hw?en.c:en.nr):val==='P'?en.pr:en.c,gid=s.id+k,edit=S.ui?.gre?.[gid];
  const btn=x=>`<button class="chip${cur===x.t?' on':''}${x.cat==='c'?' cc':''}" data-a="grc" data-s="${s.id}" data-k="${k}" data-v="${h(x.id)}"${dis}>${x.cat==='c'?'<small class="ctag">이 회차</small> ':''}${h(x.t)}</button>`;
- const open=edit||L.some(x=>x.t===cur)||S.ui?.gro?.[gid];
+ const open=GRO===gid;
  const tools=dis?'':`<div class="gtools"><button class="btn s xs" data-a="gre" data-v="${gid}">${edit?'편집 끝내기':'문구 편집'}</button></div>`;
  const inner=edit?`<ul class="gel">${L.map(x=>`<li><span>${h(x.t)}${x.cat==='c'?` <small class="note">${h(grKeyLab(key))}</small>`:''}</span>${grDelBtn(x.id,dis)}</li>`).join('')||'<li class="note">문구가 없어요.</li>'}</ul>${grAddForm('ga-'+gid,k,key,dis)}`
   :`${L.length?`<div class="chips grcs">${L.map(btn).join('')}</div>`:'<p class="note" style="margin:6px 0">아래 \'문구 편집\'에서 추가할 수 있어요.</p>'}`;
@@ -1654,7 +1669,10 @@ function drawRoster(noFetch){
  const list=S?`<div class="rhead"><b>${h((L.find(c=>c.id===cur)||{}).name||S.cls?.name||'')}</b>${(()=>{const c=L.find(c=>c.id===cur);const p=c&&placeOf(c);return p?`<small class="pl ${p==='2관'?'p2':'p1'}">${h(p)}</small>`:''})()}<span class="note">학생 ${st.length}명${T?.from?` · 연락처: ${h(T.from)}`:(cur!=='main'&&!T?' · 연락처 불러오는 중…':'')}</span></div><ol class="rl">${st.map((x,i)=>{const t=tl(x.name);return`<li style="--sc:${col(i)}"><div class="rn"><span class="ri">${i+1}</span><b>${h(x.name)}</b>${x.sch?`<span class="note">${h(x.sch)}</span>`:''}</div><div class="rt"><span><em>학생</em>${telA(t.tel||x.tel)}</span><span><em>학부모</em>${telA(t.ptel||x.ptel)}</span></div></li>`}).join('')}</ol>`:'<p class="note">불러오는 중…</p>';
  $('rbody').innerHTML=tt+list;
 }
-document.addEventListener('toggle',e=>{const d=e.target;if(d?.dataset?.gro&&S){S.ui.gro??={};S.ui.gro[d.dataset.gro]=d.open}},true);
+// 자주 쓰는 문구: 이 화면에서 한 번에 하나만 펼침 (다른 칸·다른 기기와 공유하지 않음)
+document.addEventListener('toggle',e=>{const d=e.target;if(!d?.dataset?.gro||!S)return;const g=d.dataset.gro;
+ if(d.classList.contains('grd')){if(d.open){GRO=g;document.querySelectorAll('details.grd[open]').forEach(x=>{if(x!==d)x.open=false})}else if(GRO===g)GRO=null;return}
+ S.ui.gro??={};S.ui.gro[g]=d.open},true);
 document.addEventListener('click',e=>{
  if(e.target.closest('#rosterbtn')){const d=$('roster');delete TEL[CID||'main'];drawRoster();try{d.showModal()}catch(x){d.setAttribute('open','')}return}
  if(e.target.closest('#rclose')){$('roster').close();return}
