@@ -281,7 +281,7 @@ function noteBlock(s,r,dis){
  const e=r.e,v=e.note||'',sk=!!e.noteSkip,gid=s.id+'fb',edit=S.ui?.gre?.[gid];
  const auto=warm(s,r),sel=GRSEL?grAll().filter(x=>GRSEL.includes(x.id)&&trOf(x)==='fb'):[];
  const on=t=>v.includes(t)?' on':'';
- const chipsHtml=`<div class="chips grcs">${auto.map(c=>`<button class="chip auto${on(c)}" data-a="warm" data-s="${s.id}" data-v="${h(c)}"${dis||(sk?' disabled':'')}><small class="ctag">자동</small> ${h(c)}</button>`).join('')}${sel.map(x=>`<button class="chip${on(x.t)}" data-a="grc" data-s="${s.id}" data-k="fb" data-v="${h(x.id)}"${dis||(sk?' disabled':'')}>${h(x.t)}</button>`).join('')}</div>`;
+ const chipsHtml=`<div class="chips grcs">${auto.map(c=>`<button class="chip auto${on(c)}" data-a="warm" data-s="${s.id}" data-v="${h(c)}"${dis||(sk?' disabled':'')}><small class="ctag">자동</small> ${h(c)}</button>`).join('')}${sel.map(x=>`<button class="chip${on(x.t)}${tone(x,'fb')}" data-a="grc" data-s="${s.id}" data-k="fb" data-v="${h(x.id)}"${dis||(sk?' disabled':'')}>${h(x.t)}</button>`).join('')}</div>`;
  const editHtml=`<ul class="gel">${sel.map(x=>`<li><span>${h(x.t)}</span>${grDelBtn(x.id,dis)}</li>`).join('')||'<li class="note">추가한 문구가 없어요. 자동 추천 문구는 결과에 맞춰 저절로 바뀌어요.</li>'}</ul>${grAddForm('ga-'+gid,'fb','',dis)}`;
  const open=GRO===gid;
  return `<div class="blk note-blk"><span class="lb"><b>조교 피드백</b> · ${h(s.name)} 오늘 결과에 한 줄, 선택 · 리포트에서 테스트 결과 바로 아래에 들어가요</span>
@@ -292,8 +292,9 @@ function noteBlock(s,r,dis){
   <div class="fbb b3"><div><b>Skip</b><div class="note">${sk?'이 학생은 오늘 피드백 줄 없이 보내요':'오늘은 피드백 없이 보낼 때'}</div></div><button class="btn s${sk?' on':''}" data-a="noteskip" data-s="${s.id}"${dis}>${sk?'Skip 해제':'Skip'}</button></div>
  </div></div>`;
 }
+const chTone=c=>{for(const g of['A','B'])if(CH[g]?.includes(c))return' gd';for(const g of['C','D','F'])if(CH[g]?.includes(c))return' bd';return''};
 function chips(sid,k,list,cur,dis){
- return `<div class="chips">${list.map(c=>`<button class="chip${cur===c?' on':''}" data-a="chip" data-s="${sid}" data-k="${k}" data-v="${h(c)}"${dis}>${h(c)}</button>`).join('')}</div>`;
+ return `<div class="chips">${list.map(c=>`<button class="chip${cur===c?' on':''}${chTone(c)}" data-a="chip" data-s="${sid}" data-k="${k}" data-v="${h(c)}"${dis}>${h(c)}</button>`).join('')}</div>`;
 }
 function sameBtn(s,k,r,dis){
  const en=r.e[k],o=r.out[k];
@@ -1637,7 +1638,7 @@ function grChips(s,e,dis,k='gr'){
  const gt=GTR(k),tr=hw?tier(val):'',ordc=hw&&val&&tr!=='A'&&val!=='P'?['h','w','p','n']:['p','h','w','n'];
  const L=gt?[...sel.filter(x=>x.cat==='c'&&x.k.includes(key)),...sel.filter(x=>x.cat!=='c')]:na?sel.filter(x=>x.cat==='n'):[...sel.filter(x=>x.cat==='c'&&x.k.includes(key)),...ordc.flatMap(c=>sel.filter(x=>x.cat===c))];
  const cur=na?(hw?en.c:en.nr):val==='P'?en.pr:en.c,gid=s.id+k,edit=S.ui?.gre?.[gid];
- const btn=x=>`<button class="chip${cur===x.t?' on':''}${x.cat==='c'?' cc':''}" data-a="grc" data-s="${s.id}" data-k="${k}" data-v="${h(x.id)}"${dis}>${x.cat==='c'?'<small class="ctag">이 회차</small> ':''}${h(x.t)}</button>`;
+ const btn=x=>`<button class="chip${cur===x.t?' on':''}${x.cat==='c'?' cc':tone(x,k)}" data-a="grc" data-s="${s.id}" data-k="${k}" data-v="${h(x.id)}"${dis}>${x.cat==='c'?'<small class="ctag">이 회차</small> ':''}${h(x.t)}</button>`;
  const open=GRO===gid;
  const tools=dis?'':`<div class="gtools"><button class="btn s xs" data-a="gre" data-v="${gid}">${edit?'편집 끝내기':'문구 편집'}</button></div>`;
  const glBox=x=>gt&&x.cat!=='c'?`<span class="glk">${GLV.map(g=>`<button class="gk${glOf(x).includes(g)?' on':''}" data-a="grg" data-v="${h(x.id)}" data-g="${g}"${dis}>${g}</button>`).join('')}</span>`:'';
@@ -1659,6 +1660,8 @@ function grChips(s,e,dis,k='gr'){
 // 등급별 문구: 문법·과제(독해·어휘정리)는 A~F·PASS·N/A로 묶음. 문구마다 여러 등급 선택 가능 (원장 12/22)
 const GLV=['A','B','C','D','F','PASS','N/A'];
 const GTR=k=>k==='gr'||k==='rd'||k==='vc';
+// 문구 테두리: 잘했을 때(칭찬) 초록·파랑, 못했을 때(보완·부진) 붉은색 (원장 12/22)
+const tone=(x,k)=>{if(GTR(k)){const g=glOf(x),gd=g.some(y=>y==='A'||y==='PASS'),bd=g.some(y=>y==='C'||y==='D'||y==='F');if(gd&&!bd)return' gd';if(bd&&!gd)return' bd';if(g.includes('B')&&!bd)return' gd'}return x.cat==='p'?' gd':x.cat==='h'||x.cat==='w'?' bd':''};
 const GLDEF={p:['A','PASS'],h:['B','C','D'],w:['D','F'],n:['N/A']};
 const glOf=x=>GRGL[x.id]||x.gl||GLDEF[x.cat]||[];
 function grcSet(){
