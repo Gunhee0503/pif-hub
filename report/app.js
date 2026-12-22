@@ -119,7 +119,8 @@ const cyB=n=>n>0?` <span class="bx w">${n}번째 이월</span>`:'';
 const RDs=s=>s.rdT||RD,VCs=s=>s.vcT||VC;
 // 과제 추가(S.en[id].hx): 오늘 과제 검사에서 빠진 과제를 손으로 넣어 오늘 바로 검사 (다음 시간 과제와 무관, 하루 마감 때 비워짐)
 const HXc=s=>S.en[s.id]?.hx||[];
-const HW=s=>[['rd',RDs(s),'자기주도독해'],['vc',VCs(s),'어휘정리'],...(s.vt?.on?[['vh',`[보카트리] ${VTL[s.vt.lv].name} ${s.vt.i}강 복습`,'보카트리 과제']]:[]),...HXc(s).map(x=>{const k='x_'+x.id,en=S.en[s.id];if(en)en[k]??={g:'',c:''};return[k,x.t,x.t]})];
+// 보카트리 과제(vh)는 과제 검사·과제상태에서 뺌, 테스트란에만 (원장 12/22). 지난 기록 e.vh는 지우지 않음
+const HW=s=>[['rd',RDs(s),'자기주도독해'],['vc',VCs(s),'어휘정리'],...HXc(s).map(x=>{const k='x_'+x.id,en=S.en[s.id];if(en)en[k]??={g:'',c:''};return[k,x.t,x.t]})];
 const fmtN=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
 
 function res(c,v,q){
@@ -180,7 +181,7 @@ function calc(s){
  if(ab)ex.unshift(['결석','어휘 테스트 이월 · 문법은 다음 회차']);
  else for(const[k,,nm]of HW(s)){const g=e[k].g,tr=tier(g);if(!g){pend.push(nm);miss[k]=1}else if(tr==='D'||tr==='F')ex.push(['과제 부진',`${nm} ${g}`]);else if(g==='N/A')ex.push(['N/A',`${nm} 사유 확인`]);const hs=(s.hwf?.[k]||0)+(g&&hwMiss(e[k])?1:0);if(hs>=HWSTREAK)ex.push(['연속 과제 미완료',`${nm} ${hs}회 연속 — 상담 필요`])}
  const assign=[{key:'a-rd',t:e.rdN||RDs(s),carry:false},{key:'a-vc',t:VCs(s),carry:false}];
- if(s.vt?.on)assign.push({key:'a-vt',t:`[보카트리] ${VTL[s.vt.lv].name} ${out.vt.i}강 복습${out.vt.same?` (${out.vt.cy}번째 이월)`:''}`,carry:out.vt.same});
+ // 보카트리는 과제에서 빼고 테스트에만 (원장 12/22)
  assign.push({key:'a-gr',t:`[문법] 출제자의 시선 [${s.gr.lv==='gb'?'기본':'실력'} ${out.gr.i}회]${out.gr.same&&out.gr.fail?' 오답 다시 풀기':''}`,carry:out.gr.same});
  const tag=o=>o.same?` (${o.cy}번째 이월${ab||o.na?'':o.fail?' · 재시험':' · 반복'})`:'';
  const tests=[];
