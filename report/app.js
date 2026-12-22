@@ -69,6 +69,7 @@ function seed(){
 function mig(S){
  if(!S)return S;S.lib??=LIB();S.mat??='';S.kw??='';S.cfg.bd??={};S.ui??={};
  S.gen??={inc:{},rt:{},ans:false,order:'student'};S.gen.inc??={};S.gen.rt??={};
+ for(const s of S.students||[])if(s.hx?.length){const en=S.en?.[s.id];if(en){en.hx??=[];for(const x of s.hx)if(!en.hx.some(y=>y.id===x.id))en.hx.push({id:x.id,t:x.t})}delete s.hx}
  S.tmsg??='';S.cfg.tas??=TAS0();S.ta??={name:''};if(!S.ta.name&&S.date){const w=W[pd(S.date).getDay()],t=S.cfg.tas.find(x=>(x.role||'').includes(w));S.ta={name:t?.name||''}}S.cfg.vtPass??=75;if(typeof S.cfg.vtQ!=='object'||!S.cfg.vtQ)S.cfg.vtQ={f:30,e:20,s:20};S.cfg.vtPol??='stop';
  if((S.fmt||0)<2){
   const k2=x=>`${2*x+1}-2`;
@@ -116,8 +117,8 @@ const TK=()=>{const c=S.cfg,qn=n=>n===1?(+c.q1||30):(+c.q2||40);return{
 const tracks=s=>['wm','gr',...(s.vt?.on?['vt']:[])];
 const cyB=n=>n>0?` <span class="bx w">${n}번째 이월</span>`:'';
 const RDs=s=>s.rdT||RD,VCs=s=>s.vcT||VC;
-// 추가 과제(s.hx): 낸 날(from) 다음 수업부터 과제 검사에 나옴. once면 한 번 검사하고 하루 마감 때 빠짐
-const HXc=s=>(s.hx||[]).filter(x=>x.from<S.date);
+// 과제 추가(S.en[id].hx): 오늘 과제 검사에서 빠진 과제를 손으로 넣어 오늘 바로 검사 (다음 시간 과제와 무관, 하루 마감 때 비워짐)
+const HXc=s=>S.en[s.id]?.hx||[];
 const HW=s=>[['rd',RDs(s),'자기주도독해'],['vc',VCs(s),'어휘정리'],...(s.vt?.on?[['vh',`[보카트리] ${VTL[s.vt.lv].name} ${s.vt.i}강 복습`,'보카트리 과제']]:[]),...HXc(s).map(x=>{const k='x_'+x.id,en=S.en[s.id];if(en)en[k]??={g:'',c:''};return[k,x.t,x.t]})];
 const fmtN=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
 
@@ -169,7 +170,6 @@ function calc(s){
  if(ab)ex.unshift(['결석','어휘 테스트 이월 · 문법은 다음 회차']);
  else for(const[k,,nm]of HW(s)){const g=e[k].g,tr=tier(g);if(!g){pend.push(nm);miss[k]=1}else if(tr==='D'||tr==='F')ex.push(['과제 부진',`${nm} ${g}`]);else if(g==='N/A')ex.push(['N/A',`${nm} 사유 확인`]);const hs=(s.hwf?.[k]||0)+(g&&hwMiss(e[k])?1:0);if(hs>=HWSTREAK)ex.push(['연속 과제 미완료',`${nm} ${hs}회 연속 — 상담 필요`])}
  const assign=[{key:'a-rd',t:RDs(s),carry:false},{key:'a-vc',t:VCs(s),carry:false}];
- for(const x of(s.hx||[]))if(!x.once||x.from>=S.date)assign.push({key:'a-x'+x.id,t:x.t,carry:false});
  if(s.vt?.on)assign.push({key:'a-vt',t:`[보카트리] ${VTL[s.vt.lv].name} ${out.vt.i}강 복습${out.vt.same?` (${out.vt.cy}번째 이월)`:''}`,carry:out.vt.same});
  assign.push({key:'a-gr',t:`[문법] 출제자의 시선 [${s.gr.lv==='gb'?'기본':'실력'} ${out.gr.i}회]${out.gr.same&&out.gr.fail?' 오답 다시 풀기':''}`,carry:out.gr.same});
  const tag=o=>o.same?` (${o.cy}번째 이월${ab||o.na?'':o.fail?' · 재시험':' · 반복'})`:'';
@@ -304,10 +304,10 @@ function sameBtn(s,k,r,dis){
 const mcls=(r,k)=>S.ui?.miss&&r.miss[k]?' miss':'';
 // 점수형 테스트(워드마스터·보카트리) 점수 줄
 function hxBlock(s,dis){
- const L=s.hx||[],u=S.ui?.hx?.[s.id]||{};
- return`<div class="blk hxb"><span class="lb"><b>+ 과제 추가</b> · 다음 시간 과제에 들어가고, 그다음 수업부터 여기서 검사해요</span>${L.length?`<ul class="gel">${L.map(x=>`<li><span>${h(x.t)} <small class="note">${x.once?'한 번만':'매번'} · ${h(md(x.from).replace(/ \(.\)/,''))}부터</small></span><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn s xs" data-a="hxonce" data-s="${s.id}" data-v="${h(x.id)}"${dis}>${x.once?'매번으로':'한 번만으로'}</button><button class="btn s xs" data-a="hxdel" data-s="${s.id}" data-v="${h(x.id)}"${dis}>빼기</button></span></li>`).join('')}</ul>`:''}
- <div class="row" style="margin-top:6px"><input type="text" id="hx-${s.id}" placeholder="예: 문법 프린트 3~4쪽 풀어오기" value="${h(u.t||'')}"${dis}></div>
- <div class="row" style="margin-top:6px"><label class="ck"><input type="checkbox" id="hxe-${s.id}"${u.every?' checked':''}${dis}> 매번 내기 (안 고르면 한 번만)</label><button class="btn s" data-a="hxadd" data-s="${s.id}"${dis}>이 학생만 추가</button><button class="btn s" data-a="hxadd" data-s="${s.id}" data-v="all"${dis}>반 전체에 추가</button></div></div>`;
+ const L=HXc(s);
+ return`<div class="blk hxb"><span class="lb"><b>+ 과제 추가</b> · 오늘 검사할 과제가 위 목록에 없으면 여기서 넣고 바로 검사해요</span>${L.length?`<ul class="gel">${L.map(x=>`<li><span>${h(x.t)}</span><button class="btn s xs" data-a="hxdel" data-s="${s.id}" data-v="${h(x.id)}"${dis}>빼기</button></li>`).join('')}</ul>`:''}
+ <div class="row" style="margin-top:6px"><input type="text" id="hx-${s.id}" placeholder="예: [구문의 지도] Ch 05 Unit 03 (p208~209)"${dis}></div>
+ <div class="row" style="margin-top:6px"><button class="btn s" data-a="hxadd" data-s="${s.id}"${dis}>이 학생만 추가</button><button class="btn s" data-a="hxadd" data-s="${s.id}" data-v="all"${dis}>반 전체에 추가</button></div></div>`;
 }
 function scoreRow(s,k,r,dis){
  const c=r.T[k],st=s[k],en=r.e[k],q=c.q(st,en);
@@ -1433,9 +1433,8 @@ $('main').addEventListener('click',async ev=>{
  else if(a==='delbook'){if(S.students.some(x=>x.wm.b===k)){toast('이 교재를 쓰는 학생이 있어 지울 수 없어요');return}S.cfg.cb=(S.cfg.cb||[]).filter(x=>x.id!==k)}
  else if(a==='gl'){const f=k==='gr'?'v':'g',cur=e[k][f]||'';e[k][f]=tier(cur)===v?'':v;if(k==='gr'){e.gr.c='';if(e.gr.v==='N/A'&&!e.gr.nr)e.gr.nr='미응시'}else if(!(CH[tier(e[k].g)]||[]).includes(e[k].c))e[k].c=''}
  else if(a==='gm'){const f=k==='gr'?'v':'g',cur=e[k][f]||'';if(cur)e[k][f]=cur[0]+v}
- else if(a==='hxadd'){const t=$('hx-'+sid)?.value.trim();if(!t){toast('과제 내용을 써 주세요');return}const once=!$('hxe-'+sid)?.checked,id=Date.now().toString(36);for(const x of(v==='all'?S.students:[stu(sid)])){x.hx=[...(x.hx||[]),{id,t,from:S.date,once}]}if(S.ui.hx)delete S.ui.hx[sid];toast(v==='all'?'반 전체에 과제를 추가했어요':'과제를 추가했어요')}
- else if(a==='hxdel'){const x=stu(sid);x.hx=(x.hx||[]).filter(y=>y.id!==v)}
- else if(a==='hxonce'){const x=stu(sid);x.hx=(x.hx||[]).map(y=>y.id===v?{...y,once:!y.once}:y)}
+ else if(a==='hxadd'){const t=$('hx-'+sid)?.value.trim();if(!t){toast('과제 내용을 써 주세요');return}const id=Date.now().toString(36);for(const x of(v==='all'?S.students:[stu(sid)])){const en=S.en[x.id];if(!en||(v==='all'&&en.att==='결석'))continue;en.hx=[...(en.hx||[]),{id,t}];en['x_'+id]={g:'',c:''}}toast(v==='all'?'출석한 학생 모두에게 오늘 검사 과제를 넣었어요':'오늘 검사 과제를 넣었어요')}
+ else if(a==='hxdel'){e.hx=(e.hx||[]).filter(y=>y.id!==v);delete e['x_'+v]}
  else if(a==='s2how'){e[k].s2??={};e[k].s2.how=e[k].s2.how===v?'':v}
  else if(a==='s2go'){e[k].s2??={};e[k].s2.go=!e[k].s2.go}
  else if(a==='tp'){e[k].v=e[k].v===v?'':v;if(v==='N/A'&&e[k].v&&!e[k].nr)e[k].nr='미응시'}
@@ -1565,7 +1564,6 @@ async function saveDay(final){
 async function closeDay(){
  await saveDay(true);
  for(const s of S.students){const e0=S.en[s.id];if(e0&&e0.att!=='결석'){s.hwf??={};for(const[k]of HW(s)){const x=e0[k];if(!x?.g)continue;s.hwf[k]=hwMiss(x)?(s.hwf[k]||0)+1:0}}}
- for(const s of S.students)if(s.hx?.length)s.hx=s.hx.filter(x=>!(x.once&&x.from<S.date));
  for(const s of S.students){const r=calc(s);for(const k of tracks(s)){const o=r.out[k];Object.assign(s[k],{i:o.i,rts:o.rts,f:o.f,cy:o.cy,rc:o.rc,why:o.same?o.why:''});if(k==='wm'){s.wm.n=o.n;s.wm.b=o.b}}}
  if(S.lesson.trim())S.lib=[{date:S.date,cls:S.cls.name,mat:S.mat,text:S.lesson},...(S.lib||[]).filter(x=>!(x.date===S.date&&x.cls===S.cls.name))].slice(0,80);
  {const cut=fd(new Date(Date.now()-30*864e5));S.mk=mkItems().map(({live,...x})=>x).filter(x=>!x.done||(x.when||x.from)>=cut).slice(0,200)}
