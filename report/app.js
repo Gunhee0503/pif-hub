@@ -562,6 +562,7 @@ function vReview(){
  ${nm&&nm!==S.mat?`<div class="chips"><button class="chip" data-a="nextmat" data-v="${h(nm)}"${sd}>지난 교재 다음 회차: ${h(nm)}</button></div>`:''}
  <div class="row" style="margin-top:8px"><input type="text" id="kw" data-m="kw" value="${h(S.kw)}" placeholder="오늘 포인트 키워드 (예: 관계사 심화, 요약문, 유형별 교재 배부)"${sd}></div>
  <div class="bar" style="margin:10px 0"><button class="btn r" data-a="ai"${sd}>AI 2줄 초안</button><button class="btn s" data-a="pat"${sd}>지난 수업 → 오늘 회차 2줄</button><button class="btn s" data-a="short"${sd}>지금 글 2줄로 줄이기</button></div>
+ ${abBlock(sd)}
  <textarea id="lesson" data-l="1" placeholder="AI 초안이나 지난 수업 패턴으로 시작하면 빨라요"${sd}>${h(S.lesson)}</textarea>
  <div class="bar" style="margin:8px 0 0"><button class="btn s" data-a="tmpl"${sd}>2줄 틀 넣기</button><span class="note" id="cnt">${S.lesson.length}자 · 교재 줄 + 2줄 권장</span></div>
  <div class="blk"><details class="nbd" data-gro="lib"${S.ui?.gro?.lib||S.ui?.lq?' open':''}><summary><span><b>지난 수업내용 검색·추천</b></span><span class="cap"></span></summary><input type="search" id="lq" data-lq="1" value="${h(S.ui?.lq||'')}" placeholder="교재명, 문법 단원, 유형으로 검색" style="width:100%"><div id="libres">${libList()}</div></details></div>
@@ -579,6 +580,7 @@ function vReview(){
   if(ed){
    o+=`<div class="blk"><span class="lb"><b>다음 테스트 직접 정하기</b></span><div class="row">워드마스터 <select id="ov-${s.id}-wmb" data-o="wmb" data-s="${s.id}">${bookOpts(r.out.wm.b,false)}</select><select id="ov-${s.id}-wm" data-o="wm" data-s="${s.id}">${Array.from({length:bookDays(r.out.wm.b)},(_,j)=>j+1).map(j=>`<option value="${j}"${r.out.wm.i===j?' selected':''}>${h(T.wm.lab(s.wm,j))}</option>`).join('')}</select></div><div class="row" style="margin-top:8px">문법 <select id="ov-${s.id}-gr" data-o="gr" data-s="${s.id}">${Array.from({length:GMAX},(_,j)=>j+1).map(j=>`<option value="${j}"${r.out.gr.i===j?' selected':''}>${h(T.gr.lab(s.gr,j))}</option>`).join('')}</select>${s.vt?.on?` 보카트리 <select id="ov-${s.id}-vt" data-o="vt" data-s="${s.id}">${Array.from({length:T.vt.max(s.vt)},(_,j)=>j+1).map(j=>`<option value="${j}"${r.out.vt.i===j?' selected':''}>${h(T.vt.lab(s.vt,j))}</option>`).join('')}</select>`:''}</div><div class="why"><span class="lb"><b>변경 사유</b></span><input type="text" id="ovw-${s.id}" data-ow="1" data-s="${s.id}" value="${h(e.ovr?.why||'')}" placeholder="예: 학부모 요청으로 한 회차 더 복습"></div><div class="bar" style="margin-top:8px"><button class="btn s" data-a="unovr" data-s="${s.id}">자동 계산으로 되돌리기</button><button class="btn s" data-a="edit" data-s="">닫기</button></div></div>`;
   }
+  o+=waBlock(s,e,sd);
   // 조교 피드백: 선생님도 여기서 채우거나 고칠 수 있음 (원장 12/22)
   o+=`<div class="blk"><span class="lb"><b>조교 피드백</b>${e.note?'':' · 비어 있어요. 선생님이 바로 채울 수 있어요'}</span><div class="row"><input type="text" id="rnote-${s.id}" data-n="1" data-s="${s.id}" value="${h(e.note||'')}" placeholder="${e.noteSkip?'Skip 처리됨 · 쓰면 리포트에 들어가요':'피드백 한 줄 (리포트에서 테스트 결과 바로 아래에 들어가요)'}"${dis}></div></div>`+tmBlock(s,e,sd);
   o+=`<div class="bar" style="margin:12px 0 0">${hasEx?`<button class="btn${e.ok?' s':''}" data-a="ok" data-s="${s.id}"${dis}>${e.ok?'승인 취소':'승인'}</button>`:''}<button class="btn s" data-a="edit" data-s="${s.id}"${dis}>다음 범위 수정</button></div></div></section>`;
@@ -979,8 +981,155 @@ function vTests(){
   }
   o+=`</div></section>`;
  }
- o+=vBank();
+ o+=vBookLib()+vBank();
  return o;
+}
+// ───────── 교재 목록 + 교재 기반 AI 리포트 (원장 12/22) ─────────
+// 교재 PDF는 비공개 저장소(report-files), 글자는 쪽별 JSON으로 따로 저장해 AI가 그 회차 쪽만 읽음. API 키는 서버(rp-ai)에만 있음.
+const BCAT={gr:'문법',sy:'구문',rd:'독해',ts:'추가 프린트물(TEST)'};
+let TXB={},bookTxt={},ABB=null;
+async function loadBooks(){if(!db)return;try{const q=await db.collection('book').get();const B={};for(const d of q.docs)B[d.id]={...d.data(),id:d.id};TXB=B;if(tab==='tests'||tab==='review')later()}catch(e){}}
+const p2=n=>String(+n).padStart(2,'0');
+// 쪽마다 머리글에서 회차를 찾음: 'Ch 05 · Unit 03'(구문의 지도), 'ROUND 01'(FINAL READING), 없으면 Day·Lesson·Unit·회
+function bookUnits(pages){
+ const flat=pages.map(t=>t.replace(/\s+/g,'')),sch=[
+  f=>{const m=f.match(/(?:Ch|CHAPTER)0?(\d{1,2})(?!\d)[^]{0,90}?Unit0?(\d{1,2})(?!\d)/i);return m&&`Ch${p2(m[1])} Unit${p2(m[2])}`},
+  f=>{const m=f.match(/ROUND0?(\d{1,2})(?!\d)/i);return m&&`Round ${p2(m[1])}`},
+  f=>{const m=f.match(/(?:DAY|LESSON|UNIT)0?(\d{1,3})(?!\d)/i)||f.match(/(\d{1,3})회(?:차)?/);return m&&`${/회/.test(m[0])?'':m[0].replace(/[\d]/g,'').replace(/^./,c=>c.toUpperCase()).replace(/(?<=.).+/,s=>s.toLowerCase())+' '}${p2(m[1])}${/회/.test(m[0])?'회':''}`}];
+ for(const fn of sch){
+  const M=new Map();
+  flat.forEach((f,i)=>{const k=fn(f);if(!k)return;const u=M.get(k)||{k,t:'',pg:[]};
+   if(!u.t){const mm=pages[i].match(/Unit\s*0?\d{1,2}\s*[.|:]\s*([^·|]{2,60}?)(?=\s{2,}|\s*[·|(]|$)/);if(mm)u.t=mm[1].trim().slice(0,40)}
+   u.pg.push(i+1);M.set(k,u)});
+  if([...M.values()].reduce((a,u)=>a+u.pg.length,0)<3)continue;
+  const U=[...M.values()].sort((a,b)=>a.k.localeCompare(b.k,'en',{numeric:true}));
+  // 차례(목차)의 'Unit 03 | 제목 100' 줄로 제목을 붙임 (쪽 번호가 그 회차 쪽에 들어 있으면)
+  for(const t of pages.slice(0,12))for(const m of t.matchAll(/Unit\s*0?\d{1,2}\s*\|\s*(.+?)\s+(\d{1,3})(?=\s|$)/g)){const u=U.find(x=>x.pg.includes(+m[2]));if(u)u.t=m[1].trim().slice(0,40)}
+  for(const u of U){const w=u.t.split(' ');if(w.filter(x=>x.length===1).length>w.length*0.6)u.t=u.t.replace(/(?<=[가-힣]) (?=[가-힣])/g,'')}
+  return U;
+ }
+ return[];
+}
+async function registerBook(f,name,cat,um){
+ const as=await window.claude?.use?.('assets').catch(()=>null);if(!as||!db)throw new Error('이 화면에서는 교재를 올릴 수 없어요 (편집 권한 필요)');
+ const buf=await f.arrayBuffer(),lib=await needPdfJs(),doc=await lib.getDocument({data:buf.slice(0)}).promise,pages=[];
+ for(let i=1;i<=doc.numPages;i++){if(i%5===1)um(`글자 읽는 중… ${i}/${doc.numPages}쪽`);const tc=await (await doc.getPage(i)).getTextContent();pages.push(tc.items.map(x=>x.str).join(' ').replace(/\s+/g,' ').trim())}
+ if(pages.join('').length<100)throw new Error('글자를 읽을 수 없는 PDF예요 (사진으로 스캔한 파일)');
+ um('글자 저장 중…');const tx=await as.upload(new Blob([JSON.stringify({pages})],{type:'application/json'}),{type:'application/json'});
+ let pdf=null;um('PDF 원본 올리는 중… (큰 파일은 1분쯤 걸려요)');try{pdf=(await as.upload(new Blob([buf],{type:'application/pdf'}),{type:'application/pdf'})).id}catch(e){}
+ const id='b'+Date.now().toString(36),d={name:(name||f.name.replace(/\.pdf$/i,'')).trim().slice(0,80),cat,txt:tx.id,pdf,p:pages.length,units:bookUnits(pages),file:f.name.slice(0,120),at:Date.now()};
+ await db.doc('book/'+id).set(d);TXB[id]={...d,id};bookTxt[id]=pages;return TXB[id];
+}
+async function bookPages(bk){if(bookTxt[bk.id])return bookTxt[bk.id];const r=await fetch('/_blob/'+bk.txt);if(!r.ok)throw new Error('교재 글자를 불러오지 못했어요');return bookTxt[bk.id]=(await r.json()).pages||[]}
+const parsePg=s=>{const o=[];for(const m of String(s||'').matchAll(/(\d+)\s*(?:[-~]\s*(\d+))?/g)){const a=+m[1],b=m[2]?+m[2]:a;for(let i=Math.min(a,b);i<=Math.max(a,b)&&o.length<80;i++)o.push(i)}return o};
+function rowPages(bk,u1,u2,pg){
+ const U=bk.units||[];
+ if(u1==='pg'||!U.length){const P=parsePg(pg);return P.length?P:(U.length?[]:Array.from({length:Math.min(bk.p,40)},(_,i)=>i+1))}
+ let a=+u1||0,b=u2===''||u2==null?a:+u2;if(b<a)[a,b]=[b,a];
+ return U.slice(a,b+1).flatMap(u=>u.pg);
+}
+function rowLabel(bk,u1,u2,pg){
+ const U=bk.units||[];
+ if(u1==='pg'||!U.length){const P=parsePg(pg);return P.length?`${bk.name} p.${P[0]}${P.length>1?'-'+P.at(-1):''}`:bk.name}
+ let a=+u1||0,b=u2===''||u2==null?a:+u2;if(b<a)[a,b]=[b,a];
+ return `${bk.name} ${U[a]?.k||''}${b>a&&U[b]?' ~ '+U[b].k:''}`;
+}
+async function bookText(bk,pg,cap,nums){const P=await bookPages(bk);let o='';
+ // 오답 분석: 틀린 번호가 나오는 쪽(문제·해설)을 먼저 담고 남는 자리에 나머지 쪽
+ if(nums?.length){const re=new RegExp(`(^|[^\\d])0?(${nums.join('|')})(\\s*[.)번]|\\s+[가-힣])`),hit=pg.filter(n=>re.test(P[n-1]||''));pg=[...hit,...pg.filter(n=>!hit.includes(n))]}
+ for(const n of pg){const t=P[n-1];if(!t)continue;o+=`\n[p.${n}] ${t}`;if(o.length>cap)break}return o.slice(0,cap)}
+function bkSel(sel,attr){let o=`<option value="">교재 고르기</option>`;for(const[c,t]of Object.entries(BCAT)){const L=Object.values(TXB).filter(b=>b.cat===c).sort((a,b)=>a.name.localeCompare(b.name));if(L.length)o+=`<optgroup label="${h(t)}">${L.map(b=>`<option value="${h(b.id)}"${b.id===sel?' selected':''}>${h(b.name)}</option>`).join('')}</optgroup>`}return `<select ${attr}>${o}</select>`}
+function unSel(bk,sel,attr,blank){const U=bk?.units||[];if(!U.length)return'';return `<select ${attr}>${blank?`<option value=""${sel===''||sel==null?' selected':''}>${h(blank)}</option>`:''}${U.map((u,i)=>`<option value="${i}"${sel!==''&&sel!=null&&+sel===i?' selected':''}>${h(u.k)}${u.t?' · '+h(u.t.length>16?u.t.slice(0,16)+'…':u.t):''}</option>`).join('')}${blank?'':`<option value="pg"${sel==='pg'?' selected':''}>쪽 직접 입력</option>`}</select>`}
+const STYLE=`- 학부모와 학생이 함께 읽는 카카오톡 리포트다. 다정하면서도 전문적인 존댓말(~했습니다, ~해 볼게요)을 쓰고, ^^ ! ~ :) 를 자연스럽게 1~3번 섞는다. 이모지와 마크다운(**, #, -, 번호 목록)은 쓰지 않는다.
+- [교재 원문]에 없는 점수, 일정, 사실은 지어내지 않는다. 교재에 실제로 나온 문법 용어·구문·문제 유형을 구체적으로 짚는다.
+- 결과 글만 출력한다. 인사말이나 설명을 앞뒤에 붙이지 않는다.`;
+async function aiBookLesson(){
+ const rows=(S.ab||[]).filter(r=>TXB[r.b]);
+ if(!rows.length){toast('오늘 쓴 교재를 먼저 골라 주세요');return}
+ const sm=await getSample();if(!sm){toast('이 화면에서는 AI를 쓸 수 없어요');return}
+ ABB='lesson';render();
+ try{
+  const per=Math.floor(48000/rows.length),parts=[];
+  for(const r of rows){const bk=TXB[r.b],pg=rowPages(bk,r.u1,r.u2,r.pg);if(!pg.length)throw new Error(`${bk.name}: 회차나 쪽을 골라 주세요`);parts.push({lab:rowLabel(bk,r.u1,r.u2,r.pg),cat:BCAT[bk.cat],tx:await bookText(bk,pg,per)})}
+  const prompt=`너는 중·고등 영어학원 PIF영어의 담당 선생님이다. 일일 리포트의 '수업 내용'을 쓴다. 이 글은 반 학생 모두의 리포트에 똑같이 들어간다.
+아래 [교재 원문]은 오늘 반 전체가 실제로 수업한 교재 쪽에서 뽑은 글이다. 원문을 분석해 오늘 무엇을 배웠는지 정리하라.
+- 교재마다 한 줄씩 쓴다. 줄은 [과목]으로 시작한다(예: [구문], [독해], [문법], [테스트]).
+- 각 줄은 1~3문장: 어느 단원·회차에서 무엇을 배웠는지 교재 용어로 구체적으로 쓰고, 왜 중요한지나 수업에서 어떻게 점검했는지를 덧붙인다.
+- 전체 400자 안팎.
+[원장님이 쓴 예시 · 이 말투와 형식을 따른다]
+[구문] Ch. 5 분사구문 Unit 04 'with 분사구문'을 학습했습니다. 분사구문은 고등 내신 문법과 서술형 영작, 독해 전반에 걸쳐 매우 중요한 핵심 구문입니다. 이에 단순한 개념 이해에 그치지 않고, 지속적인 테스트를 통해 문법적 이해도와 서술형 적용 능력을 꼼꼼하게 점검하며 부족한 부분을 보완해 나가고 있습니다.
+[독해] 6회 짝수 문제풀이를 진행했습니다 :)
+${STYLE}
+${S.kw?`\n[선생님이 꼭 넣고 싶은 말] ${S.kw}\n`:''}${(S.abm||'').trim()?`[선생님 메모] ${S.abm.trim()}\n`:''}
+${parts.map((p,i)=>`[교재 원문 ${i+1}: ${p.cat} · ${p.lab}]${p.tx}`).join('\n\n')}`;
+  const res=await sm(prompt,{big:true}),t=(res?.text||'').trim();
+  if(!t)throw new Error('AI가 빈 답을 줬어요');
+  if(S.lesson.trim())S.ui.lessonPrev=S.lesson;
+  S.lesson=t;if(!S.mat.trim())S.mat=parts.map(p=>p.lab).join(' / ');save();toast('수업 내용을 썼어요. 읽어 보고 고쳐 주세요');
+ }catch(e){toast(e?.message?.length<80?e.message:'AI 작성에 실패했어요. 잠시 뒤 다시 눌러 주세요')}
+ ABB=null;render();
+}
+async function aiWrong(sid){
+ const s=stu(sid),e=S.en[sid],w=e.wa||{},bk=TXB[w.b];
+ if(!bk){toast('교재나 테스트지를 골라 주세요');return}
+ const nums=String(w.n||'').match(/\d+/g);if(!nums){toast('틀린 문항 번호를 써 주세요 (예: 3, 7, 12)');return}
+ const pg=rowPages(bk,w.u,'',w.pg);if(!pg.length){toast('회차나 쪽을 골라 주세요');return}
+ const sm=await getSample();if(!sm){toast('이 화면에서는 AI를 쓸 수 없어요');return}
+ ABB='wa:'+sid;render();
+ try{
+  const lab=rowLabel(bk,w.u,'',w.pg),tx=await bookText(bk,pg,48000,nums);
+  const prompt=`너는 중·고등 영어학원 PIF영어의 담당 선생님이다. 한 학생의 오답 문항을 분석해 일일 리포트의 '개별 메시지'를 쓴다.
+[학생] ${given(s.name)} (부를 때는 '${given(s.name)}'이처럼 이름만, 또는 '${s.name} 학생')
+[교재] ${BCAT[bk.cat]} · ${lab}
+[틀린 문항 번호] ${nums.join(', ')}
+- [교재 원문]에서 번호로 각 문항을 찾는다(문제와 정답·해설이 함께 있을 수 있다). 문항마다 무엇을 묻는 문제였는지(유형·문법 포인트)와 어디서 헷갈렸을지를 짧게 짚는다.
+- 틀린 문항들에 공통된 약점을 1~2가지로 묶어 보완점을 말한다.
+- 바로 해 볼 수 있는 구체적인 학습 방법을 2~3가지 제안한다(예: 해당 개념 쪽 다시 보기, 오답 문장 끊어 읽기, 비슷한 유형 다시 풀기).
+- 원문에서 찾지 못한 번호는 지어내지 말고 '교재에서 다시 확인해 볼게요'라고만 쓴다.
+- 한 문단, 250자 안팎. 학생을 탓하지 말고 나아진 점을 먼저 인정한 뒤 보완점을 말한다.
+[원장님이 쓴 개별 메시지 예시 · 이 말투를 따른다]
+분사구문 시제와 형태가 현재 다소 헷갈리는 부분이 있지만, 많이 향상되었습니다. 조금만 정리해놓으면 완성될 것 같습니다 :)
+${STYLE}
+
+[교재 원문: ${lab}]${tx}`;
+  const res=await sm(prompt,{big:true}),t=(res?.text||'').trim();
+  if(!t)throw new Error('AI가 빈 답을 줬어요');
+  e.tm=(e.tm||'').trim()?`${e.tm.trim()}\n\n${t}`:t;if(e.tmM==='n')e.tmM='';S.ui.tmP??={};S.ui.tmP[sid]=true;
+  save();toast(`${s.name} 개별 메시지에 오답 분석을 넣었어요`);
+ }catch(x){toast(x?.message?.length<80?x.message:'AI 분석에 실패했어요. 잠시 뒤 다시 눌러 주세요')}
+ ABB=null;render();
+}
+// 선생님 확인 · 수업 내용 카드 안: 오늘 쓴 교재와 회차
+function abBlock(sd){
+ const rows=S.ab?.length?S.ab:[{b:'',u1:'',u2:'',pg:''}],L=Object.values(TXB);
+ let o=`<div class="blk abk"><span class="lb"><b>📘 교재로 AI 작성</b> · 오늘 쓴 교재와 회차를 고르면 AI가 그 쪽의 실제 내용을 읽고 수업 내용을 써요 (모든 학생 리포트에 공통)</span>`;
+ if(!L.length)return o+`<p class="note" style="margin:4px 0 0">교재 목록이 비어 있어요. '시험지 출제' 탭 아래 <b>교재 목록</b>에서 PDF를 먼저 올려 주세요.</p></div>`;
+ rows.forEach((r,i)=>{const bk=TXB[r.b];
+  o+=`<div class="row" style="margin-top:6px">${bkSel(r.b,`data-ab="b" data-i="${i}"${sd}`)}${bk?(bk.units?.length?`${unSel(bk,r.u1??'0',`data-ab="u1" data-i="${i}"${sd}`)}${r.u1==='pg'?'':`<span class="note">~</span>${unSel(bk,r.u2??'',`data-ab="u2" data-i="${i}"${sd}`,'(한 회차만)')}`}`:''):''}${bk&&(r.u1==='pg'||!bk.units?.length)?`<input type="text" data-ab="pg" data-i="${i}" value="${h(r.pg||'')}" placeholder="쪽 (예: 12-18)" style="width:130px"${sd}>`:''}${rows.length>1||r.b?`<button class="btn s xs" data-a="abdel" data-v="${i}"${sd}>빼기</button>`:''}</div>`});
+ o+=`<div class="row" style="margin-top:6px"><button class="btn s xs" data-a="abadd"${sd}>+ 교재 추가</button><input type="text" data-abm="1" value="${h(S.abm||'')}" placeholder="수업 메모 (선택, 예: 요약문 유형 집중, 2번 지문은 숙제)" style="flex:1;min-width:200px"${sd}></div>`;
+ o+=`<div class="bar" style="margin:8px 0 0"><button class="btn r" data-a="abai"${ABB||sd?' disabled':''}>${ABB==='lesson'?'AI가 교재 읽는 중… (30초쯤)':'AI로 수업 내용 쓰기'}</button>${S.ui?.lessonPrev?`<button class="btn s" data-a="abundo"${sd}>이전 글로 되돌리기</button>`:''}<span class="note">AI 글은 아래 칸에 들어가요. 읽어 보고 고친 뒤 컨펌하세요.</span></div>`;
+ return o+'</div>';
+}
+// 선생님 확인 · 학생 카드: 오답 분석
+function waBlock(s,e,sd){
+ const w=e.wa||{},bk=TXB[w.b],L=Object.values(TXB),run=ABB==='wa:'+s.id;
+ let o=`<div class="blk wab"><details class="nbd"${w.b||S.ui?.waO?.[s.id]?' open':''} data-wao="${h(s.id)}"><summary><span><b>🔎 오답 분석 (AI)</b> · 틀린 번호를 넣으면 보완점과 학습 방법을 개별 메시지에 써요</span><span class="cap"></span></summary>`;
+ if(!L.length)o+=`<p class="note">교재 목록이 비어 있어요. 아래에서 테스트지를 바로 올리거나 '시험지 출제' 탭의 교재 목록에서 올려 주세요.</p>`;
+ else o+=`<div class="row" style="margin-top:6px">${bkSel(w.b,`data-wa="b" data-s="${s.id}"${sd}`)}${bk?unSel(bk,w.u??'0',`data-wa="u" data-s="${s.id}"${sd}`):''}${bk&&(w.u==='pg'||!bk.units?.length)?`<input type="text" data-wa="pg" data-s="${s.id}" value="${h(w.pg||'')}" placeholder="쪽 (예: 3-4, 비우면 처음 40쪽)" style="width:170px"${sd}>`:''}</div>
+ <div class="row" style="margin-top:6px"><input type="text" data-wa="n" data-s="${s.id}" value="${h(w.n||'')}" placeholder="틀린 문항 번호 (예: 3, 7, 12)" style="flex:1;min-width:180px"${sd}><button class="btn r" data-a="waai" data-s="${s.id}"${ABB||sd?' disabled':''}>${run?'분석 중…':'AI 분석 → 개별 메시지'}</button></div>`;
+ o+=`<div class="row" style="margin-top:8px"><span class="note">목록에 없는 테스트지:</span><input type="file" id="waf-${s.id}" accept="application/pdf"><button class="btn s xs" data-a="waup" data-s="${s.id}"${busy||sd?' disabled':''}>올리고 고르기</button><span class="note" id="wamsg-${s.id}"></span></div>`;
+ return o+'</details></div>';
+}
+// 시험지 출제 탭: 교재 목록
+function vBookLib(){
+ const L=Object.values(TXB),ru=S.ui?.bk||{};
+ let o=`<section class="card" id="booklib"><h2 style="font-size:18px;margin:0 0 6px">교재 목록 · AI 리포트용</h2><p class="note" style="margin:0 0 12px">교재 PDF를 한 번 올려 두면, 선생님 확인 탭에서 당일 교재와 회차를 골라 AI가 실제 내용을 읽고 수업 내용과 학생별 오답 분석을 써요. 파일은 로그인한 직원만 볼 수 있어요. 올릴 때 글자를 읽느라 큰 교재는 1~2분 걸려요.</p>
+ <div class="row"><select id="bk-cat" data-bk="cat">${Object.entries(BCAT).map(([k,t])=>`<option value="${k}"${(ru.cat||'sy')===k?' selected':''}>${h(t)}</option>`).join('')}</select><input type="text" id="bk-name" placeholder="교재 이름 (비우면 파일 이름)" style="flex:1;min-width:200px"></div>
+ <div class="row" style="margin-top:8px"><input type="file" id="bk-file" accept="application/pdf"><button class="btn r" data-a="bkup"${busy?' disabled':''}>교재 등록</button></div><p class="note" id="bkmsg" style="margin:8px 0 0"></p>`;
+ for(const[c,t]of Object.entries(BCAT)){const B=L.filter(b=>b.cat===c).sort((a,b)=>a.name.localeCompare(b.name));if(!B.length)continue;
+  o+=`<div class="blk"><b>${h(t)}</b>${B.map(b=>`<div class="row" style="margin-top:6px;justify-content:space-between"><span>${h(b.name)} <span class="note">${b.p}쪽 · ${b.units?.length?`회차 ${b.units.length}개 자동 인식 (${h(b.units[0].k)} ~ ${h(b.units.at(-1).k)})`:'회차 인식 안 됨 · 쪽으로 골라요'}</span></span><span class="row">${S.ui?.bkDel===b.id?`<button class="btn r xs" data-a="bkdel2" data-v="${h(b.id)}">정말 삭제</button><button class="btn s xs" data-a="bkdel0">취소</button>`:`<button class="btn s xs" data-a="bkdel" data-v="${h(b.id)}">삭제</button>`}</span></div>`).join('')}</div>`}
+ if(!L.length)o+=`<p class="note">아직 등록한 교재가 없어요.</p>`;
+ return o+'</section>';
 }
 // 시험지 등록(워드마스터 등) + 등록 현황
 function vBank(){
@@ -997,7 +1146,7 @@ function vBank(){
 }
 async function loadBank(){
  if(!db)return;
- loadWords();
+ loadWords();loadBooks();
  try{const q=await db.collection('bank').get();const B={};for(const d of q.docs){const x=d.data();B[d.id]={...x,key:d.id}}BANK=B;bankLoaded=true;if(tab==='tests')render()}catch(e){bankLoaded=true}
 }
 // 라이브러리는 필요할 때만 불러옴
@@ -1414,6 +1563,15 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if
 $('main').addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;
  const a=b.dataset.a,sid=b.dataset.s,k=b.dataset.k,v=b.dataset.v,e=sid?S?.en[sid]:null;
+ if(a==='abadd'){S.ab=[...(S.ab?.length?S.ab:[{b:'',u1:'',u2:'',pg:''}]),{b:'',u1:'',u2:'',pg:''}];save();render();return}
+ if(a==='abdel'){S.ab=(S.ab||[]).filter((_,i)=>i!==+v);save();render();return}
+ if(a==='abai'){aiBookLesson();return}
+ if(a==='abundo'){if(S.ui?.lessonPrev!=null){S.lesson=S.ui.lessonPrev;delete S.ui.lessonPrev;save();render()}return}
+ if(a==='waai'){aiWrong(sid);return}
+ if(a==='waup'||a==='bkup'){const f=$(a==='bkup'?'bk-file':'waf-'+sid)?.files?.[0];if(!f){toast('PDF 파일을 골라 주세요');return}const mm=$(a==='bkup'?'bkmsg':'wamsg-'+sid),um=t=>{if(mm)mm.textContent=t};busy=true;b.disabled=true;try{const bk=await registerBook(f,a==='bkup'?($('bk-name')?.value||''):'',a==='bkup'?($('bk-cat')?.value||'sy'):'ts',um);if(a==='waup'){e.wa={...(e.wa||{}),b:bk.id,u:bk.units?.length?'0':'pg',pg:''};save()}busy=false;render();toast(`'${bk.name}' 등록했어요${bk.units?.length?` · 회차 ${bk.units.length}개 인식`:''}`)}catch(x){busy=false;b.disabled=false;um('');toast(x?.message||'올리지 못했어요')}return}
+ if(a==='bkdel'){S.ui.bkDel=v;render();return}
+ if(a==='bkdel0'){S.ui.bkDel=null;render();return}
+ if(a==='bkdel2'){const bk=TXB[v];S.ui.bkDel=null;if(!bk)return;try{await db.doc('book/'+v).delete();const as=await window.claude?.use?.('assets').catch(()=>null);for(const id of[bk.txt,bk.pdf])if(id&&as)as.delete(id).catch(()=>{});delete TXB[v];toast(`'${bk.name}' 삭제했어요`)}catch(x){toast('삭제하지 못했어요')}render();return}
  if(a==='hand'){S.handed??={};S.handed[sid]=b.checked;save();return}
  if(a==='seed'){S=seed();save(true);render();return}
  if(a==='addstu'){
@@ -1545,6 +1703,9 @@ $('main').addEventListener('input',ev=>{
  else if(el.dataset.fin){const st=stu(sid);S.en[sid].fin=el.value===msg(st)?'':el.value;save()}
  else if(el.dataset.tm){S.en[sid].tm=el.value;save()}
  else if(el.dataset.tmsg){S.tmsg=el.value;save()}
+ else if(el.dataset.ab==='pg'){S.ab[+el.dataset.i]={...S.ab[+el.dataset.i],pg:el.value};save()}
+ else if(el.dataset.abm){S.abm=el.value;save()}
+ else if(el.dataset.wa&&el.tagName==='INPUT'){S.en[sid].wa={...(S.en[sid].wa||{}),[el.dataset.wa]:el.value};save()}
  else if(el.dataset.m){S[el.dataset.m]=el.value;save()}
  else if(el.dataset.lq){S.ui??={};S.ui.lq=el.value;const r=$('libres');if(r)r.innerHTML=libList()}
  else if(el.dataset.ow){S.en[sid].ovr.why=el.value;save()}
@@ -1566,6 +1727,8 @@ $('main').addEventListener('change',ev=>{
  if(el.dataset.mkf){const e=S.en[sid];e.mk={...(e.mk||{}),[el.dataset.mkf]:el.value};save();render();return}
  if(el.dataset.mkrep){const e=S.en[sid];e.mk={...(e.mk||{}),rep:el.checked};save();render();return}
  if(el.dataset.hwt){const s=stu(sid),f=el.dataset.hwt==='rd'?'rdT':'vcT',v=el.value.trim();if(v&&v!==(f==='rdT'?RD:VC))s[f]=v;else delete s[f];save();render();return}
+ if(el.dataset.ab){S.ab=S.ab?.length?S.ab:[{b:'',u1:'',u2:'',pg:''}];const i=+el.dataset.i,f=el.dataset.ab,r={...S.ab[i]};r[f]=el.value;if(f==='b'){const bk=TXB[el.value];r.u1=bk?.units?.length?'0':'pg';r.u2='';r.pg=''}S.ab[i]=r;save();render();return}
+ if(el.dataset.wa&&el.tagName==='SELECT'){const e=S.en[sid],w={...(e.wa||{})};w[el.dataset.wa]=el.value;if(el.dataset.wa==='b'){const bk=TXB[el.value];w.u=bk?.units?.length?'0':'pg';w.pg=''}e.wa=w;save();render();return}
  if(el.dataset.up){S.ui.up??={};S.ui.up[el.dataset.up]=el.value;return}
  if(el.dataset.ns){S.ui??={};S.ui.ns??={};const f=el.dataset.ns;S.ui.ns[f]=el.value;if(f==='b'||f==='vl'){for(const id of['ns-name','ns-sch','ns-wi','ns-gi','ns-vi'])if($(id))S.ui.ns[$(id).dataset.ns]=$(id).value;render()}return}
  if(el.dataset.sb==='b'&&el.value==='__new'){S.ui??={};S.ui.nb=sid;render();setTimeout(()=>$('nb-name-'+sid)?.focus(),50);return}

@@ -95,7 +95,8 @@
     }
   };
   var SM = async function (prompt, opt) {
-    var r = await sb.functions.invoke('rp-ai', { body: { prompt: String(prompt).slice(0, 12000) } });
+    var big = !!(opt && opt.big);
+    var r = await sb.functions.invoke('rp-ai', { body: { prompt: String(prompt).slice(0, big ? 60000 : 12000), big: big } });
     if (r.error) { var e = new Error('AI 응답 실패'); e.code = 'ai_error'; throw e; }
     var text = (r.data && r.data.text) || '';
     if (opt && opt.onText) try { opt.onText({ text: text }); } catch (x) {}
