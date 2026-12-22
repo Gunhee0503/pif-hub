@@ -200,7 +200,10 @@ const mkItems=()=>{
  for(const x of(S.mk||[]))if(!L.some(y=>y.id===x.id))L.push(x);
  return L;
 };
-const tmOf=e=>e.tmM==='n'?'':e.tmM==='p'?(e.tm||'').trim():(S.tmsg||'').trim();
+// 선생님 메시지 = 반 공통(버튼으로 켜고 끔) + 개별 작성(추가 버튼). 둘 다 켜면 둘 다 나감 (원장 12/22)
+const tmCom=e=>e.tmC??(e.tmM?e.tmM==='c':true);
+const tmParts=e=>[tmCom(e)?(S.tmsg||'').trim():'',e.tmM==='n'?'':(e.tm||'').trim()].filter(Boolean);
+const tmOf=e=>tmParts(e).join('\n');
 function msg(s){
  const r=calc(s),e=r.e,T=r.T,L=[];
  L.push('안녕하세요, PIF영어학원 일일 리포트입니다. ',`◆ ${md(S.date)} ${s.name} 학생 `,'＊(등하원 문자 자동발송) ');
@@ -215,7 +218,7 @@ function msg(s){
  }
  if(e.note)L.push('',`*피드백 : ${e.note}`);
  L.push('','◆ 수업 내용',S.lesson||'(선생님 작성 전)');
- const tm=tmOf(e);if(tm)L.push('','* '+tm);
+ const tp=tmParts(e);if(tp.length)L.push('',...tp.map(x=>'* '+x));
  if(r.ab)L.push('','※ 오늘 결석하여 어휘 테스트는 다음 시간으로 이월되고, 문법(출제자의 시선)은 반 진도에 맞춰 다음 회차로 진행합니다. 과제는 아래대로 해 와 주세요.');
  L.push('','◆ 다음시간 과제 ',...r.assign.map((a,j)=>`(${j+1}) ${a.t}`),...(e.rdBuy?['',`※ 자기주도독해 교재를 다 끝내서 새 교재가 필요해요.${e.rdN?` (${e.rdN.replace(/^\[[^\]]*\]\s*/,'')})`:''} 구매 후 다음 시간부터 수행해 주세요.${typeof e.rdBuy==='string'?' '+e.rdBuy:''}`]:[]),'','◆ 다음 수업시간 테스트',...r.tests.map((a,j)=>`(${j+1}) ${a.t}`),'','*[PIF영어 학습통합웹] ','https://pif-hub.vercel.app');
  return L.join('\n');
@@ -498,10 +501,10 @@ ${facts}`;
 }
 
 function tmBlock(s,e,dis){
- const m=e.tmM||'c',com=(S.tmsg||'').trim();
- let o=`<div class="blk tmb"><span class="lb"><b>선생님 메시지</b> · ${h(s.name)}에게</span><span class="seg">${[['c','공통'],['p','개별 작성'],['n','안 보냄']].map(([v,t])=>`<button class="${m===v?'on':''}" data-a="tmm" data-s="${s.id}" data-v="${v}"${dis}>${t}</button>`).join('')}</span>`;
- if(m==='c')o+=`<div class="note" style="margin-top:6px">${com?`공통 메시지가 나가요: ${h(com)}`:'공통 메시지가 비어 있어 이 학생에게는 선생님 메시지가 나가지 않아요.'}</div>`;
- if(m==='p')o+=`<textarea id="tm-${s.id}" data-tm="1" data-s="${s.id}" placeholder="${h(s.name)} 학생·학부모님께 보낼 말 (예: 이번 주 상담 일정 안내, 칭찬, 부탁 등)" style="min-height:84px;margin-top:8px"${dis}>${h(e.tm||'')}</textarea>${com?`<div class="chips"><button class="chip" data-a="tmcopy" data-s="${s.id}"${dis}>공통 메시지 불러와서 고치기</button></div>`:''}`;
+ const com=(S.tmsg||'').trim(),on=tmCom(e),pv=!!(e.tm||'').trim()||!!S.ui?.tmP?.[s.id];
+ let o=`<div class="blk tmb"><span class="lb"><b>선생님 메시지</b> · ${h(s.name)}에게 · 공통과 개별을 함께 보낼 수 있어요</span><div class="row"><button class="btn s${on?' on':''}" data-a="tmc" data-s="${s.id}"${dis}>${on?'✓ 공통 메시지':'공통 메시지'}</button>${pv?'':`<button class="btn s" data-a="tmadd" data-s="${s.id}"${dis}>+ 개별 메시지 추가</button>`}</div>`;
+ if(on)o+=`<div class="note" style="margin-top:6px">${com?`공통: ${h(com)}`:'반 공통 메시지가 아직 비어 있어요 (위 "선생님 메시지 · 반 공통" 칸).'}</div>`;
+ if(pv)o+=`<textarea id="tm-${s.id}" data-tm="1" data-s="${s.id}" placeholder="${h(s.name)} 학생·학부모님께 따로 보낼 말 (예: 이번 주 상담 일정 안내, 칭찬, 부탁 등)" style="min-height:84px;margin-top:8px"${dis}>${h(e.tm||'')}</textarea><div class="row" style="margin-top:4px"><button class="btn s xs" data-a="tmdel" data-s="${s.id}"${dis}>개별 메시지 빼기</button></div>`;
  return o+`</div>`;
 }
 // ───────── 오늘 확인 필요: 개입이 필요한 학생부터 (미입력 · 발송 전 오류 · 예외) ─────────
@@ -1493,6 +1496,9 @@ $('main').addEventListener('click',async ev=>{
  else if(a==='tadel'){S.cfg.tas=(S.cfg.tas||[]).filter(t=>t.id!==k)}
  else if(a==='okall'){const on=v!=='undo';for(const x of all())if(x.r.ex.length)x.r.e.ok=on;toast(on?'예외 학생을 모두 승인했어요':'승인을 모두 취소했어요')}
  else if(a==='tmm'){e.tmM=v==='c'?'':v}
+ else if(a==='tmc'){e.tmC=!tmCom(e);if(e.tmM==='n'||e.tmM==='p')e.tmM=''}
+ else if(a==='tmadd'){S.ui.tmP??={};S.ui.tmP[sid]=true;if(e.tmM==='n')e.tmM=''}
+ else if(a==='tmdel'){e.tm='';if(S.ui.tmP)delete S.ui.tmP[sid]}
  else if(a==='tmcopy'){e.tm=S.tmsg||''}
  else if(a==='edit'){S.ui??={};S.ui.edit=sid||null;if(sid&&!e.ovr){const r=calc(stu(sid));e.ovr={why:''};for(const kk of tracks(stu(sid)))e.ovr[kk]={i:r.out[kk].i,rts:r.out[kk].rts,...(kk==='wm'?{b:r.out.wm.b}:{})}}}
  else if(a==='unovr'){e.ovr=null;S.ui.edit=null}
