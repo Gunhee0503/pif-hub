@@ -202,7 +202,7 @@ const mkItems=()=>{
 };
 // 선생님 메시지 = 반 공통(버튼으로 켜고 끔) + 개별 작성(추가 버튼). 둘 다 켜면 둘 다 나감 (원장 12/22)
 const tmCom=e=>e.tmC??(e.tmM?e.tmM==='c':true);
-const tmParts=e=>[tmCom(e)?(S.tmsg||'').trim():'',e.tmM==='n'?'':(e.tm||'').trim()].filter(Boolean);
+const tmParts=e=>[e.tmM==='n'?'':(e.tm||'').trim(),tmCom(e)?(S.tmsg||'').trim():''].filter(Boolean);
 const tmOf=e=>tmParts(e).join('\n');
 function msg(s){
  const r=calc(s),e=r.e,T=r.T,L=[];
@@ -218,7 +218,7 @@ function msg(s){
  }
  if(e.note)L.push('',`*피드백 : ${e.note}`);
  L.push('','◆ 수업 내용',S.lesson||'(선생님 작성 전)');
- const tp=tmParts(e);if(tp.length)L.push('',...tp.map(x=>'* '+x));
+ const tp=tmParts(e);for(const x of tp)L.push('','* '+x);
  if(r.ab)L.push('','※ 오늘 결석하여 어휘 테스트는 다음 시간으로 이월되고, 문법(출제자의 시선)은 반 진도에 맞춰 다음 회차로 진행합니다. 과제는 아래대로 해 와 주세요.');
  L.push('','◆ 다음시간 과제 ',...r.assign.map((a,j)=>`(${j+1}) ${a.t}`),...(e.rdBuy?['',`※ 자기주도독해 교재를 다 끝내서 새 교재가 필요해요.${e.rdN?` (${e.rdN.replace(/^\[[^\]]*\]\s*/,'')})`:''} 구매 후 다음 시간부터 수행해 주세요.${typeof e.rdBuy==='string'?' '+e.rdBuy:''}`]:[]),'','◆ 다음 수업시간 테스트',...r.tests.map((a,j)=>`(${j+1}) ${a.t}`),'','*[PIF영어 학습통합웹] ','https://pif-hub.vercel.app');
  return L.join('\n');
