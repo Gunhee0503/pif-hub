@@ -976,7 +976,7 @@ function vTests(){
 function vBank(){
  const cnt={};for(const d of Object.values(BANK))cnt[d.kind]=(cnt[d.kind]||0)+1;
  const wm=Object.values(BANK).filter(d=>d.kind==='wm').sort((a,b)=>(a.book>b.book?1:a.book<b.book?-1:a.from-b.from));
- const kindOpts=[...allBooks().map(k=>[`wm:${k.id}`,`어휘 · ${bookLabel(k)}`]),['gs','문법 · 출제자의 시선 실력'],['gb','문법 · 출제자의 시선 기본'],['vf','보카트리 Fundamental'],['ve','보카트리 Essential'],['vs','보카트리 Spectrum']];
+ const kindOpts=[...allBooks().map(k=>[`wm:${k.id}`,`어휘 · ${bookLabel(k)}`]),['gs','문법 · 출제자의 시선 실력'],['gb','문법 · 출제자의 시선 기본'],['hs','문법 · 출제자의 시선 실력 과제용'],['hb','문법 · 출제자의 시선 기본 과제용'],['vf','보카트리 Fundamental'],['ve','보카트리 Essential'],['vs','보카트리 Spectrum']];
  const ru=S.ui?.up||{};
  return `<section class="card"><h2 style="font-size:18px;margin:0 0 6px">시험지 등록</h2><p class="note" style="margin:0 0 12px">워드마스터 리뷰테스트처럼 아직 없는 시험지를 PDF로 올려요. 여러 개를 한 번에 고르면 파일 이름의 숫자(Day·회·강)로 범위를 자동으로 잡습니다. 이름 칸은 PDF의 '이름' 글자 옆을 찾아 쓰고, 못 찾으면 오른쪽 위에 씁니다.</p>
  <div class="row"><select id="up-kind" data-up="kind">${kindOpts.map(([v,t])=>`<option value="${h(v)}"${ru.kind===v?' selected':''}>${h(t)}</option>`).join('')}</select><span class="note">한 파일 범위</span><input type="number" id="up-span" data-up="span" value="${h(ru.span||1)}" style="width:72px" min="1"><span class="note">Day·회·강</span></div>
