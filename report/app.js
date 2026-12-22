@@ -152,6 +152,8 @@ function calc(s){
    else{fail=true;f++;if(c.pol==='stop'){auto='미통과 — 같은 범위 재시험'}else{i=st.i+step;const kk=c.key(st);if(!rts.includes(kk))rts.push(kk)}}
    for(const ri of(st.rts||[])){const rr=res(c,en.rt?.[ri],c.type==='score'?c.qR(st,ri):0);if(rr==null){pend.push(c.short+' 재시험');miss[k]=1}else if(rr.pass)rts=rts.filter(x=>x!==ri);else ex.push(['재시험 미통과',`${c.short} ${c.labR(st,ri)}`])}
    if(en.same&&!fail)i=st.i;
+   // 문법(출제자의 시선)은 미통과·N/A·미입력이어도 반 진도대로 다음 회차 ('같은 범위 유지'를 누를 때만 예외, 원장 12/22)
+   if(k==='gr'){i=en.same?st.i:st.i+step;auto='';rts=rts.filter(x=>x!==c.key(st))}
   }
   const o=e.ovr?.[k];
   if(o){i=o.i;rts=o.rts||[]}
