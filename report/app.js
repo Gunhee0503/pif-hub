@@ -948,9 +948,11 @@ function vSpare(){
 }
 // 시험지 출제 첫 화면: 신규 학생 추가 (진도는 직접 기입)
 function addStuCard(){
+ // 평소엔 버튼만, 누르면 펼침 (원장 12/22)
+ if(!S.ui?.nsOpen)return `<div class="bar" id="nscard" style="margin:0 0 12px"><button class="btn s" data-a="nsopen">+ 신규 학생 추가</button></div>`;
  const u=S.ui?.ns||{},f0=S.students[0],bk=u.b||f0?.wm.b||'hc',wn=+(u.wn||f0?.wm.n||2),gl=u.gl||f0?.gr.lv||'gs',vl=u.vl??'';
  const num=(id,k,v,max,ph)=>`<input type="number" inputmode="numeric" min="1" max="${max}" id="${id}" data-ns="${k}" value="${h(v??'')}" placeholder="${ph}" style="width:76px">`;
- return `<section class="card" id="nscard"><span class="lb"><b>신규 학생 추가</b> · 시작 진도를 직접 적어 주세요. 추가한 뒤에도 아래 카드에서 바로 고칠 수 있어요</span>
+ return `<section class="card" id="nscard"><span class="lb" style="display:flex;justify-content:space-between;gap:8px"><span><b>신규 학생 추가</b> · 시작 진도를 직접 적어 주세요. 추가한 뒤에도 아래 카드에서 바로 고칠 수 있어요</span><button class="btn s xs" data-a="nsclose">닫기</button></span>
  <div class="row"><input type="text" id="ns-name" data-ns="name" value="${h(u.name||'')}" placeholder="이름" style="flex:1;min-width:90px"><input type="text" id="ns-sch" data-ns="sch" value="${h(u.sch||'')}" placeholder="학교·학년 (선택) 예: 배명중1" style="flex:1.4;min-width:130px"></div>
  <div class="row" style="margin-top:8px"><span class="note" style="min-width:48px">단어</span><select id="ns-b" data-ns="b" aria-label="어휘 교재">${bookOpts(bk,false)}</select><span style="white-space:nowrap">Day ${num('ns-wi','wi',u.wi,bookDays(bk),'1')}</span><select id="ns-wn" data-ns="wn" aria-label="배부 Day 수">${[1,2,3,4,5].map(d=>`<option value="${d}"${wn===d?' selected':''}>${d}일 배부</option>`).join('')}</select></div>
  <div class="row" style="margin-top:8px"><span class="note" style="min-width:48px">문법</span><select id="ns-gl" data-ns="gl" aria-label="출제자의 시선 단계"><option value="gs"${gl==='gs'?' selected':''}>출제자의 시선 실력</option><option value="gb"${gl==='gb'?' selected':''}>출제자의 시선 기본</option></select><span style="white-space:nowrap">${num('ns-gi','gi',u.gi,GMAX,'1')} 회</span></div>
@@ -1574,6 +1576,7 @@ $('main').addEventListener('click',async ev=>{
  if(a==='bkdel2'){const bk=TXB[v];S.ui.bkDel=null;if(!bk)return;try{await db.doc('book/'+v).delete();const as=await window.claude?.use?.('assets').catch(()=>null);for(const id of[bk.txt,bk.pdf])if(id&&as)as.delete(id).catch(()=>{});delete TXB[v];toast(`'${bk.name}' 삭제했어요`)}catch(x){toast('삭제하지 못했어요')}render();return}
  if(a==='hand'){S.handed??={};S.handed[sid]=b.checked;save();return}
  if(a==='seed'){S=seed();save(true);render();return}
+ if(a==='nsopen'||a==='nsclose'){S.ui.nsOpen=a==='nsopen';render();if(a==='nsopen')setTimeout(()=>$('ns-name')?.focus(),50);return}
  if(a==='addstu'){
   const v=id=>($(id)?.value||'').trim(),clamp=(x,m)=>Math.max(1,Math.min(m,Math.round(+x)||1));
   const nm=v('ns-name'),sch=v('ns-sch');
@@ -1584,7 +1587,7 @@ $('main').addEventListener('click',async ev=>{
    wm:{b:bk,i:clamp(v('ns-wi'),bookDays(bk)),n:+v('ns-wn')||2,rts:[],f:0},
    gr:{lv:gl,i:clamp(v('ns-gi'),GMAX),rts:[],f:0},
    vt:vl?{on:true,lv:vl,i:clamp(v('ns-vi'),TK().vt.max({lv:vl})),rts:[],f:0}:{on:false,lv:'e',i:1,rts:[],f:0}};
-  S.students.push(ns);S.en[id]=fresh();S.ui.ns={b:bk,wn:ns.wm.n,gl};S.ui.nsDup=null;save(true);render();
+  S.students.push(ns);S.en[id]=fresh();S.ui.ns={b:bk,wn:ns.wm.n,gl};S.ui.nsDup=null;S.ui.nsOpen=false;save(true);render();
   setTimeout(()=>{const el=document.querySelectorAll('#main section.card.st');el[el.length-1]?.scrollIntoView({behavior:'smooth',block:'center'})},80);
   toast(`${nm} 학생을 추가했어요`);return}
  if(a==='delask'){S.ui.delAsk=sid;render();return}
