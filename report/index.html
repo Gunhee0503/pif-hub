@@ -21,6 +21,10 @@ button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .gi .ged{margin-top:6px;gap:6px}.gi .ged select{min-width:0;max-width:100%}
 .abk select,.wab select{width:auto;max-width:280px;flex:0 1 auto}
+.blk.fold{padding-top:6px;padding-bottom:6px}.blk.fold>:not(.fsum){display:none!important}
+.fsum{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:4px 2px;font:inherit;cursor:pointer;color:inherit}
+.fsum .fk{color:#1f8a4c;font-weight:700}.fsum.bad .fk{color:#c0392b}.fsum .ft{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fsum.bad .fv{color:#c0392b;font-weight:600}
+.fsum .fc{color:#777}.fsum .fe{font-size:12px;color:#2a62c9;white-space:nowrap}.blk[data-fk]{position:relative}.fcl{position:absolute;right:8px;top:8px}
 </style>
 <style>
 .rpbar{display:flex;gap:12px;align-items:center;justify-content:flex-end;max-width:980px;margin:0 auto;padding:8px 16px 0;font-size:13px;color:var(--mute)}
@@ -293,6 +297,7 @@ button.tc{cursor:pointer}
 
 <style>
 .fbx{display:grid;gap:8px;margin-top:10px}
+.nxd{margin-top:10px}.nxd .next{margin-top:6px}
 .fbb{border-radius:12px;padding:10px 12px;border:1px solid}
 .fbb.b2,.fbb.b3{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .fbb.b1{background:light-dark(#eef5ff,#13203a);border-color:light-dark(#bcd5f7,#2c4670)}
@@ -313,7 +318,7 @@ button.tc{cursor:pointer}
 <dialog id="roster" aria-labelledby="rttl"><div class="rtop"><h2 id="rttl">수업 학생 명단 · 시간표</h2><button type="button" class="btn s" id="rclose">닫기</button></div><div id="rbody"></div></dialog>
 
 <script src="/shared/supabase.js"></script>
-<script>window.RP_VER="20261222p"</script>
-<script src="hub.js?v=20261222p"></script>
+<script>window.RP_VER="20261222q"</script>
+<script src="hub.js?v=20261222q"></script>
 </body>
 </html>
