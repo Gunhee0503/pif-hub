@@ -962,11 +962,17 @@ function addStuCard(){
  <div class="row" style="margin-top:8px"><span class="note" style="min-width:48px">보카트리</span><select id="ns-vl" data-ns="vl" aria-label="보카트리 단계"><option value=""${vl===''?' selected':''}>안 함</option>${VTK.map(l=>`<option value="${l}"${vl===l?' selected':''}>${h(VTL[l].name)}</option>`).join('')}</select>${vl?`<span style="white-space:nowrap">${num('ns-vi','vi',u.vi,TK().vt.max({lv:vl}),'1')} 강</span>`:''}</div>
  <div class="bar" style="margin:10px 0 0"><button class="btn r s" data-a="addstu">+ 학생 추가</button></div></section>`;
 }
+// 휴강: 수업 날짜만 다음 수업일로 옮김 (마감 안 함 → 테스트·과제·진도 그대로). 되돌리기 가능 (원장 12/25)
+function holRow(){
+ const H=S.hol||[];
+ return `<div class="row hol" style="margin:0 0 10px"><label class="ck"><input type="checkbox" data-a="holon"${busy?' disabled':''}> <b>${h(md(S.date))} 휴강</b> · 진도 그대로 다음 수업(${h(md(nextDay(S.date)))})으로 넘기기</label>${H.length?`<span class="note">휴강 처리: ${H.map(d=>h(md(d))).join(', ')}</span><button class="btn s xs" data-a="holundo">되돌리기</button>`:''}</div>`;
+}
 function vTests(){
  const T=TK(),nb=Object.keys(BANK).length;
  let o=`<h2>${h(md(genDate()))} 시험지 출제${AH()?` <span class="bx p">${AHL[AH()]} 미리 출제</span>`:''}</h2><p class="lead">학생마다 ${AH()?AHL[AH()]:'오늘'} 범위의 시험지를 찾아 이름과 날짜를 넣고, 한 파일로 묶어 저장해요. 정답 페이지는 빼고 학생용만 묶습니다.</p>`;
  if(!bankLoaded)o+=`<div class="lock">시험지 목록을 불러오는 중이에요…</div>`;
  o+=`<section class="card"><div class="row" style="margin-bottom:10px"><b style="font-size:15px">출제 대상</b><span class="seg">${AHL.map((t,n)=>`<button class="${AH()===n?'on':''}" data-a="ahead" data-v="${n}">${t}${n?` <small>${h(md((()=>{let d=S.date;for(let x=0;x<n;x++)d=nextDay(d);return d})()).replace(/ \(.\)/,''))}</small>`:''}</button>`).join('')}</span></div>
+ ${holRow()}
  ${AH()?`<p class="note hlnote">${AHL[AH()]} 시험지는 그 사이 테스트를 모두 <b>통과</b>한다고 보고 범위를 미리 당겨서 만들어요. 미통과·결석이 생기면 그 학생 것은 다시 뽑아야 해요. 재시험지는 오늘 기준으로만 만들 수 있어요.</p>`:''}<div class="row"><span class="lb" style="margin:0"><b>정답지</b></span><label class="ck"><input type="checkbox" id="ans-s" data-gen="ansS"${ANS_S()?' checked':''}> 학생별 배부용</label><label class="ck"><input type="checkbox" id="gen-cover" data-gen="cover"${S.gen?.cover!==false?' checked':''}> 테스트표지</label><span class="seg">${[['student','학생별로 묶기'],['kind','종류별로 묶기']].map(([v,t])=>`<button class="${(S.gen?.order||'student')===v?'on':''}" data-a="genorder" data-v="${v}">${t}</button>`).join('')}</span></div>
  ${vSpare()}<p class="note" style="margin:8px 0 0">양면 인쇄 기준으로 시험지마다 짝수 쪽에서 끝나도록 빈 쪽을 넣어요. 시험지가 바뀌면 항상 새 종이에서 시작합니다.</p>
  <div class="bar" style="margin:12px 0 0"><button class="btn r" data-a="gen" data-v="today"${busy?' disabled':''}>${AHL[AH()]} 시험지 PDF 만들기</button><button class="btn" data-a="gen" data-v="retest"${busy||AH()?' disabled':''}>재시험지 PDF 만들기</button><button class="btn" data-a="gen" data-v="spare"${busy?' disabled':''}>여분만 만들기</button><button class="btn hwb" data-a="gen" data-v="hw"${busy?' disabled':''}>[문법] 과제배부 (출제자의 시선)</button><span class="note" id="genmsg">${busy?'만드는 중…':`등록된 시험지 ${nb}개`}</span></div></section>`;
@@ -1611,6 +1617,8 @@ $('main').addEventListener('click',async ev=>{
  if(a==='bkdel'){S.ui.bkDel=v;render();return}
  if(a==='bkdel0'){S.ui.bkDel=null;render();return}
  if(a==='bkdel2'){const bk=TXB[v];S.ui.bkDel=null;if(!bk)return;try{await db.doc('book/'+v).delete();const as=await window.claude?.use?.('assets').catch(()=>null);for(const id of[bk.txt,bk.pdf])if(id&&as)as.delete(id).catch(()=>{});delete TXB[v];toast(`'${bk.name}' 삭제했어요`)}catch(x){toast('삭제하지 못했어요')}render();return}
+ if(a==='holon'){const d=S.date;S.hol=[...(S.hol||[]),d];S.date=nextDay(d);S.ta={name:''};autoTA();save(true);render();toast(`${md(d)} 휴강 처리 · ${md(S.date)} 수업으로 넘겼어요 (진도 그대로)`);return}
+ if(a==='holundo'){const H=S.hol||[];if(!H.length)return;S.date=H.at(-1);S.hol=H.slice(0,-1);S.ta={name:''};autoTA();save(true);render();toast(`${md(S.date)} 수업으로 되돌렸어요`);return}
  if(a==='hand'){S.handed??={};S.handed[sid]=b.checked;save();return}
  if(a==='seed'){S=seed();save(true);render();return}
  if(a==='nsopen'||a==='nsclose'){S.ui.nsOpen=a==='nsopen';render();if(a==='nsopen')setTimeout(()=>$('ns-name')?.focus(),50);return}
@@ -1821,7 +1829,7 @@ async function closeDay(){
  for(const s of S.students){const r=calc(s);for(const k of tracks(s)){const o=r.out[k];Object.assign(s[k],{i:o.i,rts:o.rts,f:o.f,cy:o.cy,rc:o.rc,why:o.same?o.why:''});if(k==='wm'){s.wm.n=o.n;s.wm.b=o.b}}}
  if(S.lesson.trim())S.lib=[{date:S.date,cls:S.cls.name,mat:S.mat,text:S.lesson},...(S.lib||[]).filter(x=>!(x.date===S.date&&x.cls===S.cls.name))].slice(0,80);
  {const cut=fd(new Date(Date.now()-30*864e5));S.mk=mkItems().map(({live,...x})=>x).filter(x=>!x.done||(x.when||x.from)>=cut).slice(0,200)}
- S.lesson='';S.mat='';S.kw='';S.tmsg='';S.ta={name:''};S.date=nextDay(S.date);S.stage='input';S.taDone=false;S.handed={};S.ui={};S.gen={inc:{},rt:{},ans:S.gen?.ans||false,ansMode:S.gen?.ansMode,cover:S.gen?.cover,order:S.gen?.order||'student'};
+ S.lesson='';S.mat='';S.kw='';S.tmsg='';S.hol=[];S.ta={name:''};S.date=nextDay(S.date);S.stage='input';S.taDone=false;S.handed={};S.ui={};S.gen={inc:{},rt:{},ans:S.gen?.ans||false,ansMode:S.gen?.ansMode,cover:S.gen?.cover,order:S.gen?.order||'student'};
  for(const s of S.students)S.en[s.id]=fresh();
  autoTA();
  toast('마감했어요. 다음 수업이 열렸어요');
