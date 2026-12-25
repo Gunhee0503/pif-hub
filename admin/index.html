@@ -83,6 +83,8 @@ tr.top:hover td{background:#e6f5ea}tr.low:hover td{background:#fbe5e5}
 .seg{display:inline-flex;background:var(--bg);border-radius:99px;padding:3px}
 .seg button{border:0;background:transparent;border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--ink2)}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.stl{border-top:1px solid var(--bg);margin-top:12px;padding-top:10px;font-size:13.5px}.stl summary{cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0}
+.stl label{display:flex;align-items:center;gap:9px;padding:8px 2px;border-bottom:1px solid var(--bg);cursor:pointer}.stl input{width:17px;height:17px;flex:none}.stl .foot{align-items:center}
 .cc .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 .new{border:2px dashed #d2d2d7;background:transparent}
 .drawer{position:fixed;inset:0 0 0 auto;width:min(780px,100%);background:#fff;z-index:40;box-shadow:-20px 0 60px -30px rgba(0,0,0,.4);overflow-y:auto;padding:22px 24px 60px}
@@ -252,7 +254,7 @@ const gUid = r => (GLV[r.level] || 'x') + pad(r.round);
 const gSetPts = (set, t) => { const r = t && t.res; if (!r || r.rows.some(x => x.w == null)) return null; return (r.s1 ? 5 : 0) + r.rows.reduce((a, x) => a + (x.ox ? 2 : 0) + (x.w ? 2 : 0), 0); };
 const SYN_READY = 8;   // 구문의 지도 현재 공개 유닛 수 (편별)
 let STAFF = null, STAFFS = [], IS_OWNER = false, IS_DESK = false, TAB = 'report';
-const D = { classes:[], students:[], devices:[], prog:[], syn:[], ct:[], wmp:null, gram:null };
+const D = { classes:[], students:[], removed:[], devices:[], prog:[], syn:[], ct:[], wmp:null, gram:null };
 const F = { cls: localStorage.getItem('pifhub_admin_cls') || 'all', q: '', sort: localStorage.getItem('pifhub_admin_sort') || 'dil' };
 
 function say(id,t,ok){ const el=$(id); el.textContent=t||''; el.className='msg'+(t?(ok?' ok':' err'):''); }
@@ -266,7 +268,7 @@ const edOf = st => st.edition || clsOf(st.class_code).edition || 'beacon';
 const clsOf = code => D.classes.find(c => c.code === code) || { name: code, courses: [], edition: 'beacon' };
 const errMsg = e => { const m = (e && e.message) || String(e);
   if (/duplicate key|already exists/.test(m)) return '이미 있는 반 코드예요.';
-  if (/foreign key|violates/.test(m)) return '학생이나 기기가 연결된 반은 삭제할 수 없어요.';
+  if (/foreign key|violates/.test(m)) return '학생이 있거나 삭제한 학생이 보관된 반은 지울 수 없어요.';
   if (/check constraint/.test(m)) return '반 코드는 영문 대문자·숫자 2~12자로 정해 주세요.';
   return VT.errText(e); };
 
@@ -327,6 +329,8 @@ async function load(){
     SB.from('class_teachers').select('*')
   ]);
   D.ct = ct.data || [];
+  D.removed = [];
+  if (!IS_DESK) { const rm = await SB.rpc('vt_removed_students'); D.removed = rm.data || []; }
   D.classes = c.data || []; D.students = st.data || []; D.devices = dv.data || []; STAFFS = sf.data || [STAFF];
   if (F.cls !== 'all' && !D.classes.some(x => x.code === F.cls)) F.cls = 'all';
   const ids = D.students.map(s => s.id);
@@ -453,7 +457,7 @@ function renderReport(){
       <td class="num">${has('naesin') ? (x.nxN ? `<b>${x.nxN}</b>회분${x.nxBest.length ? ` <span class="muted">· 실전 평균 ${Math.round(x.nxBest.reduce((a, v) => a + v, 0) / x.nxBest.length)}점</span>` : ''}` : '<span class="muted">—</span>') : locked}</td>
       <td class="muted">${ago(x.last)}</td></tr>`;
   });
-  $('body').innerHTML = h + `</table></div><div class="note">구문의 지도 B = BEACON(심화), C = COMPASS(기본). 숫자는 완료 유닛 / 현재 공개 유닛(${SYN_READY}). 학생을 누르면 코스별 상세 기록을 볼 수 있어요.<br>성실도 = 수강 코스 진도율 70% + 최근 학습 30%(오늘 100% → 14일 뒤 0%). 점수 = Word Matching·문법 STEP 완료 회차의 평균 정답률(${ACC_MIN}회차 이상부터 순위). 순위는 반을 하나 고르면 보이며, 관리자 화면에만 표시돼요.</div>`;
+  $('body').innerHTML = h + `</table></div><div class="note">구문의 지도 B = BEACON(심화), C = COMPASS(기본). 숫자는 완료 유닛 / 현재 공개 유닛(${SYN_READY}). 학생을 누르면 코스별 상세 기록을 보고, 맨 아래에서 학생을 삭제할 수 있어요.<br>성실도 = 수강 코스 진도율 70% + 최근 학습 30%(오늘 100% → 14일 뒤 0%). 점수 = Word Matching·문법 STEP 완료 회차의 평균 정답률(${ACC_MIN}회차 이상부터 순위). 순위는 반을 하나 고르면 보이며, 관리자 화면에만 표시돼요.</div>`;
   bindFilter(renderReport); bindReportBtns(S);
   document.querySelectorAll('#fSort button').forEach(b => b.onclick = () => { F.sort = b.dataset.k; localStorage.setItem('pifhub_admin_sort', F.sort); renderReport(); });
   document.querySelectorAll('tr.cl').forEach(r => r.onclick = () => openStudent(r.dataset.id));
@@ -470,15 +474,51 @@ function bindReportBtns(S){
   };
 }
 
+/* ---------- 학생 삭제·복구 ----------
+   삭제 = 목록에서 숨기고 로그인을 막음(기록은 보관). 복구하면 기록과 로그인이 그대로 돌아옴. 완전히 지우는 것은 원장만 */
+async function removeStudents(ids){
+  const L = ids.map(id => D.students.find(s => s.id === id)).filter(Boolean); if (!L.length) return false;
+  const who = L.length === 1 ? `${L[0].name} 학생을` : `학생 ${L.length}명을 (${L.slice(0, 6).map(s => s.name).join(', ')}${L.length > 6 ? ' 외' : ''})`;
+  if (!confirm(`${who} 삭제할까요?\n\n목록에서 사라지고 로그인이 막혀요.\n학습 기록은 보관되고, 반·수강 관리 아래쪽 '삭제한 학생'에서 복구할 수 있어요.`)) return false;
+  const { data, error } = await SB.rpc('vt_remove_students', { p_students: L.map(s => s.id) });
+  if (error) { toast(errMsg(error)); return false; }
+  closeDrawer(); await load(); toast(`${data}명을 삭제했어요`); return true;
+}
+function removedH(){
+  if (!D.removed.length) return '';
+  return `<div class="sec" id="rmSec"><h3>삭제한 학생 <small>${D.removed.length}명 · 학습 기록 보관 중</small></h3><div class="tw"><table><tr><th>이름</th><th>반</th><th>삭제</th><th></th></tr>${D.removed.map(s => `<tr><td><b>${esc(s.name)}</b> <span class="muted">${esc(s.last4)}</span></td><td class="muted">${esc(clsOf(s.class_code).name)}</td><td class="muted">${ago(s.removed_at)} · ${esc(staffName(s.removed_by))}</td>
+    <td style="text-align:right"><button class="btn sm sec" data-restore="${s.id}">복구</button>${IS_OWNER ? ` <button class="btn sm red" data-purge="${s.id}">영구 삭제</button>` : ''}</td></tr>`).join('')}</table></div></div>`;
+}
+function bindRemoval(){
+  document.querySelectorAll('.stl').forEach(el => {
+    const picks = () => [...el.querySelectorAll('[data-pick]:checked')].map(i => i.dataset.pick), b = el.querySelector('[data-rmgo]');
+    const upd = () => { const n = picks().length; b.disabled = !n; b.textContent = n ? `${n}명 삭제` : '선택한 학생 삭제'; };
+    el.querySelectorAll('[data-pick]').forEach(i => i.onchange = upd); if (b) { upd(); b.onclick = () => removeStudents(picks()); }
+  });
+  document.querySelectorAll('[data-restore]').forEach(b => b.onclick = async () => {
+    b.disabled = true; const s = D.removed.find(x => x.id === b.dataset.restore);
+    const { error } = await SB.rpc('vt_restore_student', { p_student: s.id }); if (error) { b.disabled = false; return toast(errMsg(error)); }
+    await load(); toast(`${s.name} 학생을 복구했어요`);
+  });
+  document.querySelectorAll('[data-purge]').forEach(b => b.onclick = async () => {
+    const s = D.removed.find(x => x.id === b.dataset.purge);
+    const t = prompt(`${s.name} 학생의 학습 기록과 리포트를 모두 지워요. 되돌릴 수 없어요.\n\n계속하려면 학생 이름을 그대로 입력하세요.`);
+    if (t === null) return; if (t.trim() !== s.name) return toast('이름이 달라서 지우지 않았어요');
+    const { error } = await SB.rpc('vt_purge_student', { p_student: s.id }); if (error) return toast(errMsg(error));
+    await load(); toast(`${s.name} 학생을 영구 삭제했어요`);
+  });
+}
+
 /* ---------- 반·수강 관리 ---------- */
 function renderClasses(){
   const teachers = STAFFS.filter(t => t.role !== 'ta' && t.role !== 'desk');
   const card = c => {
-    const n = D.students.filter(s => s.class_code === c.code).length, dis = IS_OWNER ? '' : 'disabled';
+    const L = D.students.filter(s => s.class_code === c.code), n = L.length, dis = IS_OWNER ? '' : 'disabled';
     return `<div class="cc" data-code="${esc(c.code)}"><div class="t"><b>${esc(c.name)}</b><code>${esc(c.code)}</code><span class="n">학생 ${n}명</span></div>
       <div class="row"><span>담당</span>${IS_OWNER ? `<div class="chips">${teachers.map(t => `<button class="chip ${teachersOf(c.code).includes(t.email)?'on':''}" style="--c:#1d1d1f" data-teacher="${esc(t.email)}">${esc(t.name || t.email)}${t.role==='owner'?' (원장)':''}</button>`).join('')}</div>` : `<div>${teachersOf(c.code).map(e => esc(staffName(e))).join(', ') || '미지정'}</div>`}</div>
       <div class="row"><span>수강 코스</span><div class="chips">${COURSES.map(k => `<button class="chip ${c.courses.includes(k.id)?'on':''}" style="--c:${cCol(k,c.edition)}" data-course="${k.id}" ${dis}>${cName(k,c.edition)}</button>`).join('')}</div></div>
       <div class="row"><span>구문 편</span><div class="seg ed" data-k="edition">${['compass','beacon'].map(e => `<button data-e="${e}" class="${c.edition===e?'on':''}" style="--c:${EDC[e].c}" ${dis}>${e==='compass'?'COMPASS 기본':'BEACON 심화'}</button>`).join('')}</div></div>
+      ${n ? `<details class="stl"><summary>학생 목록 보기 · 삭제</summary>${L.map(s => `<label><input type="checkbox" data-pick="${s.id}"><b>${esc(s.name)}</b><span class="muted">${esc(s.last4)}</span></label>`).join('')}<div class="foot"><button class="btn sm red" data-rmgo disabled>선택한 학생 삭제</button></div></details>` : ''}
       ${IS_OWNER ? `<div class="foot"><button class="btn sm red" data-del>반 삭제</button></div>` : ''}</div>`;
   };
   let h = `<div class="bar"><div class="note" style="margin:0">반마다 학생이 들을 수 있는 코스를 켜고 끕니다. 꺼진 코스는 학생 화면에서 잠기고 기록도 저장되지 않아요.${IS_OWNER ? '' : ' (반 설정은 원장님만 바꿀 수 있어요)'}</div></div><div class="cgrid">`;
@@ -490,7 +530,7 @@ function renderClasses(){
     <div class="row" style="display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:center;margin:4px 0 10px;font-size:13px"><span style="color:var(--ink2);font-weight:600;font-size:12px">수강 코스</span><div class="chips" id="ncCourses">${COURSES.map(k => `<button class="chip ${k.id === 'naesin' || k.id === 'mockvid' ? '' : 'on'}" style="--c:${cCol(k,'beacon')}" data-course="${k.id}" type="button">${cName(k,'beacon')}</button>`).join('')}</div></div>
     <div class="row" style="display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:center;font-size:13px"><span style="color:var(--ink2);font-weight:600;font-size:12px">구문 편</span><div class="seg ed" id="ncEd"><button data-e="compass" type="button" style="--c:${EDC.compass.c}">COMPASS 기본</button><button data-e="beacon" class="on" type="button" style="--c:${EDC.beacon.c}">BEACON 심화</button></div></div>
     <div class="foot"><button class="btn sm" id="ncGo">반 만들기</button></div><div class="msg" id="ncMsg"></div></div>`;
-  $('body').innerHTML = h + '</div>';
+  $('body').innerHTML = h + '</div>' + removedH(); bindRemoval();
   if (!IS_OWNER) return;
   const upd = async (code, patch, msg) => {
     const { error } = await SB.from('classes').update(patch).eq('code', code);
@@ -513,7 +553,7 @@ function renderClasses(){
       toast(`${c.name}: 담당 ${next.length ? next.map(staffName).join(', ') : '없음'}`); renderClasses();
     });
     const del = el.querySelector('[data-del]'); if (del) del.onclick = async () => {
-      if (!confirm(`'${c.name}' 반을 삭제할까요? 학생이 있는 반은 삭제되지 않아요.`)) return;
+      if (!confirm(`'${c.name}' 반을 삭제할까요? 학생이 있는 반은 삭제되지 않아요. (삭제한 학생으로 보관 중인 경우도 포함)`)) return;
       const { error } = await SB.from('classes').delete().eq('code', code);
       if (error) return toast(errMsg(error)); toast('삭제했어요'); load();
     };
@@ -548,7 +588,7 @@ function renderPending(){
   h += pend.length ? `<div class="tw"><table><tr><th>이름</th><th>뒷번호</th><th>반</th><th>요청</th><th></th></tr>${pend.map(d => `<tr><td><b>${esc(d.name)}</b></td><td>${esc(d.last4)}</td><td>${esc(clsOf(d.class_code).name)}</td><td class="muted">${ago(d.requested_at)}</td>
     <td style="text-align:right"><button class="btn sm" data-ok="${d.user_id}">승인</button> <button class="btn sm red" data-no="${d.user_id}">거절</button></td></tr>`).join('')}</table></div>`
     : '<div class="empty">승인 대기 중인 학생이 없어요.</div>';
-  if (rest.length) h += `<div class="sec"><h3>최근 처리한 기기</h3><div class="tw"><table><tr><th>이름</th><th>반</th><th>상태</th><th>처리</th><th></th></tr>${rest.map(d => `<tr><td>${esc(d.name)} <span class="muted">${esc(d.last4)}</span></td><td class="muted">${esc(clsOf(d.class_code).name)}</td><td>${d.status==='approved'?'<span class="ok">승인</span>':'<span class="bad">거절</span>'}${d.decided_by==='auto'?' <span class="muted">(자동)</span>':''}</td><td class="muted">${ago(d.decided_at)}</td>
+  if (rest.length) h += `<div class="sec"><h3>최근 처리한 기기</h3><div class="tw"><table><tr><th>이름</th><th>반</th><th>상태</th><th>처리</th><th></th></tr>${rest.map(d => `<tr><td>${esc(d.name)} <span class="muted">${esc(d.last4)}</span></td><td class="muted">${esc(clsOf(d.class_code).name)}</td><td>${d.status==='approved'?'<span class="ok">승인</span>':d.decided_by==='removed'?'<span class="muted">학생 삭제</span>':'<span class="bad">거절</span>'}${d.decided_by==='auto'?' <span class="muted">(자동)</span>':''}</td><td class="muted">${ago(d.decided_at)}</td>
     <td style="text-align:right"><button class="btn sm sec" data-rm="${d.user_id}" title="이 기기의 로그인을 해제">기기 해제</button></td></tr>`).join('')}</table></div></div>`;
   $('body').innerHTML = h; bindFilter(renderPending);
   document.querySelectorAll('[data-ok],[data-no]').forEach(b => b.onclick = async () => {
@@ -704,7 +744,8 @@ async function openStudent(sid){
       return `<tr><td>Lesson ${n}</td><td>${sp['vts_cls_done_lesson'+n] ? '<span class="ok">완료</span>' : '<span class="muted">—</span>'}</td><td>${v('vts_p01_score_lesson'+n)}</td><td>${v('vts_p02_score_lesson'+n)}</td><td>${v('vts_p03_score_lesson'+n)}</td></tr>`; }).join('')}</table>` : (has('spectrum') ? '<div class="muted">기록 없음</div>' : lockH)) + '</div>';
   // 부가 기능 · ECHO 수업 구문 다시듣기 (선택 기능 — 미완료 표시는 하지 않음)
   h += `<details class="echo" id="echoSec"><summary>부가 기능 · ECHO 수업 구문 다시듣기</summary><div id="echoBox" class="muted" style="margin-top:8px">불러오는 중…</div></details>`;
-  $('drawer').innerHTML = h;
+  h += `<div class="sec"><h3>학생 삭제</h3><div class="note" style="margin:0 0 10px">목록에서 사라지고 로그인이 막혀요. 학습 기록은 보관되고, 반·수강 관리의 '삭제한 학생'에서 복구할 수 있어요.</div><button class="btn sm red" id="stDel">이 학생 삭제</button></div>`;
+  $('drawer').innerHTML = h; $('stDel').onclick = () => removeStudents([sid]);
   $('echoSec').addEventListener('toggle', () => { if ($('echoSec').open && !$('echoSec').dataset.loaded) { $('echoSec').dataset.loaded = 1; echoStudent(s); } });
   studentReport(s, rows);
   if (dgD) DG.bindCard(s, dgD);
