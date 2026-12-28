@@ -261,6 +261,8 @@ function say(id,t,ok){ const el=$(id); el.textContent=t||''; el.className='msg'+
 function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('on'),2200); }
 function ago(t){ if (!t) return '—'; const d = (Date.now() - new Date(t))/1000; if (d < 3600) return Math.max(1,Math.round(d/60))+'분 전'; if (d < 86400) return Math.round(d/3600)+'시간 전'; if (d < 86400*30) return Math.round(d/86400)+'일 전'; return new Date(t).toLocaleDateString('ko-KR'); }
 const teachersOf = code => { const l = D.ct.filter(t => t.class_code === code).map(t => t.email); const c = D.classes.find(x => x.code === code); if (c && c.teacher_email && !l.includes(c.teacher_email)) l.unshift(c.teacher_email); return l; };
+/* 반 교재 설정(수강 코스·구문 편): 원장 또는 그 반 담당 선생님 */
+const canBook = code => IS_OWNER || (!IS_DESK && STAFF && teachersOf(code).some(e => (e || '').toLowerCase() === (STAFF.email || '').toLowerCase()));
 const staffName = e => { const t = STAFFS.find(x => x.email === e); return t ? (t.name || t.email) : e; };
 const coursesOf = s => s.courses || clsOf(s.class_code).courses;
 /* 학생별 구문 편: 따로 정했으면 그것, 아니면 반 설정 */
@@ -513,7 +515,7 @@ function bindRemoval(){
 function renderClasses(){
   const teachers = STAFFS.filter(t => t.role !== 'ta' && t.role !== 'desk');
   const card = c => {
-    const L = D.students.filter(s => s.class_code === c.code), n = L.length, dis = IS_OWNER ? '' : 'disabled';
+    const L = D.students.filter(s => s.class_code === c.code), n = L.length, dis = canBook(c.code) ? '' : 'disabled';
     return `<div class="cc" data-code="${esc(c.code)}"><div class="t"><b>${esc(c.name)}</b><code>${esc(c.code)}</code><span class="n">학생 ${n}명</span></div>
       <div class="row"><span>담당</span>${IS_OWNER ? `<div class="chips">${teachers.map(t => `<button class="chip ${teachersOf(c.code).includes(t.email)?'on':''}" style="--c:#1d1d1f" data-teacher="${esc(t.email)}">${esc(t.name || t.email)}${t.role==='owner'?' (원장)':''}</button>`).join('')}</div>` : `<div>${teachersOf(c.code).map(e => esc(staffName(e))).join(', ') || '미지정'}</div>`}</div>
       <div class="row"><span>수강 코스</span><div class="chips">${COURSES.map(k => `<button class="chip ${c.courses.includes(k.id)?'on':''}" style="--c:${cCol(k,c.edition)}" data-course="${k.id}" ${dis}>${cName(k,c.edition)}</button>`).join('')}</div></div>
@@ -521,7 +523,7 @@ function renderClasses(){
       ${n ? `<details class="stl"><summary>학생 목록 보기 · 삭제</summary>${L.map(s => `<label><input type="checkbox" data-pick="${s.id}"><b>${esc(s.name)}</b><span class="muted">${esc(s.last4)}</span></label>`).join('')}<div class="foot"><button class="btn sm red" data-rmgo disabled>선택한 학생 삭제</button></div></details>` : ''}
       ${IS_OWNER ? `<div class="foot"><button class="btn sm red" data-del>반 삭제</button></div>` : ''}</div>`;
   };
-  let h = `<div class="bar"><div class="note" style="margin:0">반마다 학생이 들을 수 있는 코스를 켜고 끕니다. 꺼진 코스는 학생 화면에서 잠기고 기록도 저장되지 않아요.${IS_OWNER ? '' : ' (반 설정은 원장님만 바꿀 수 있어요)'}</div></div><div class="cgrid">`;
+  let h = `<div class="bar"><div class="note" style="margin:0">반마다 학생이 들을 수 있는 코스를 켜고 끕니다. 꺼진 코스는 학생 화면에서 잠기고 기록도 저장되지 않아요.${IS_OWNER ? '' : IS_DESK ? ' (반 설정은 원장님·담당 선생님만 바꿀 수 있어요)' : ' (담당 반의 수강 코스·구문 편은 바로 바꿀 수 있어요. 반 이름·담당·삭제는 원장님만)'}</div></div><div class="cgrid">`;
   h += D.classes.map(card).join('');
   if (IS_OWNER) h += `<div class="cc new"><div class="t"><b>새 반 만들기</b></div>
     <div class="fld"><label>반 이름</label><input id="ncName" placeholder="예: 고1 영동일 A반(월금)"></div>
@@ -531,20 +533,21 @@ function renderClasses(){
     <div class="row" style="display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:center;font-size:13px"><span style="color:var(--ink2);font-weight:600;font-size:12px">구문 편</span><div class="seg ed" id="ncEd"><button data-e="compass" type="button" style="--c:${EDC.compass.c}">COMPASS 기본</button><button data-e="beacon" class="on" type="button" style="--c:${EDC.beacon.c}">BEACON 심화</button></div></div>
     <div class="foot"><button class="btn sm" id="ncGo">반 만들기</button></div><div class="msg" id="ncMsg"></div></div>`;
   $('body').innerHTML = h + '</div>' + removedH(); bindRemoval();
-  if (!IS_OWNER) return;
   const upd = async (code, patch, msg) => {
-    const { error } = await SB.from('classes').update(patch).eq('code', code);
+    const { error } = await SB.rpc('vt_set_class_books', { p_class: code, p_courses: patch.courses || null, p_edition: patch.edition || null });
     if (error) { toast(errMsg(error)); return load(); }
     Object.assign(D.classes.find(c => c.code === code), patch); toast(msg || '저장했어요'); renderClasses();
   };
   document.querySelectorAll('.cc[data-code]').forEach(el => {
     const code = el.dataset.code, c = D.classes.find(x => x.code === code);
+    if (!canBook(code)) return;
     el.querySelectorAll('[data-course]').forEach(b => b.onclick = () => {
       const k = b.dataset.course, on = c.courses.includes(k);
       const next = on ? c.courses.filter(x => x !== k) : c.courses.concat(k);
       upd(code, { courses: COURSES.map(x => x.id).filter(x => next.includes(x)) }, `${c.name}: ${COURSES.find(x=>x.id===k).name} ${on ? '잠금' : '열림'}`);
     });
     el.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { if (b.dataset.e !== c.edition) upd(code, { edition: b.dataset.e }, `${c.name}: 구문의 지도 ${b.dataset.e.toUpperCase()}`); });
+    if (!IS_OWNER) return;
     el.querySelectorAll('[data-teacher]').forEach(b => b.onclick = async () => {
       const cur = teachersOf(code), e = b.dataset.teacher, next = cur.includes(e) ? cur.filter(x => x !== e) : cur.concat(e);
       const { error } = await SB.rpc('vt_set_class_teachers', { p_class: code, p_emails: next });
@@ -558,6 +561,7 @@ function renderClasses(){
       if (error) return toast(errMsg(error)); toast('삭제했어요'); load();
     };
   });
+  if (!IS_OWNER) return;
   document.querySelectorAll('#ncCourses .chip, #ncT .chip').forEach(b => b.onclick = () => b.classList.toggle('on'));
   document.querySelectorAll('#ncEd button').forEach(b => b.onclick = () => {
     document.querySelectorAll('#ncEd button').forEach(x => x.classList.toggle('on', x === b));
