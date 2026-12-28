@@ -377,7 +377,8 @@ function mkBlock(s,r,dis){
 let SYV=null,SYVE='';
 // 통합앱 학생 연결: 이름으로 찾고(같은 이름이 여럿이면 월금/화목으로 좁힘), 그래도 여럿이면 직접 고름(s.hub)
 let HUBSTU=null;
-(async()=>{try{const r=await window.RP?.sb?.rpc('rp_hub_students');if(r&&!r.error){HUBSTU=r.data||[];if(S)render()}}catch(er){}})();
+let HUBCLS=null;
+(async()=>{try{const[r,c]=await Promise.all([window.RP?.sb?.rpc('rp_hub_students'),window.RP?.sb?.rpc('rp_hub_classes')]);if(c&&!c.error)HUBCLS=c.data||[];if(r&&!r.error){HUBSTU=r.data||[];if(S)render()}}catch(er){}})();
 const nmK=t=>String(t||'').replace(/\s+/g,'');
 const hubCands=s=>(HUBSTU||[]).filter(y=>nmK(y.name)===nmK(s.name));
 function hubOf(s){
@@ -389,7 +390,10 @@ function hubOf(s){
 }
 // 반 기본 편: 연결된 학생들의 편 중 많은 쪽
 function clsEd(){const n={beacon:0,compass:0};for(const x of S.students){const h=hubOf(x);if(h)n[h.edition==='compass'?'compass':'beacon']++}return n.compass>n.beacon?'compass':n.beacon?'beacon':''}
-const edDef=s=>S.ui?.ved?.[s.id]||hubOf(s)?.edition||clsEd()||'beacon';
+// 리포트 반 이름 → 통합앱 반 (파운데이션/인터/예비고1 + 월금/화목) 편이 하나로 정해지면 그 편
+const CKW=[[/파운데이션/,/foundation|파운데이션/i],[/인터/,/inter|인터/i],[/프라임|예비고1/,/예비고1|prime|프라임/i]];
+function clsEdMap(){const c=(CLASSES||[]).find(x=>x.id===CID);if(!c||!HUBCLS)return'';const nm=c.name||'',g=((c.grp||'')+nm).match(/월금|화목/)?.[0],kw=CKW.find(k=>k[0].test(nm));if(!kw)return'';const eds=[...new Set(HUBCLS.filter(x=>kw[1].test(x.name)&&(!g||x.name.includes(g))).map(x=>x.edition))];return eds.length===1?eds[0]:''}
+const edDef=s=>S.ui?.ved?.[s.id]||hubOf(s)?.edition||clsEdMap()||clsEd()||'beacon';
 async function syncMk(sid){
  const s=stu(sid),e=S.en[sid],hs=hubOf(s);if(!s||!e||!hs||!window.RP?.sb)return;
  const vids=(e.vids||[]).map(x=>({id:x.id,t:x.t,ed:x.ed||null,unit:x.unit||null}));
