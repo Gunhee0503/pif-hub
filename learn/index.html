@@ -406,7 +406,7 @@ function render(rows){
       <p>준동사부터 도치까지, 수능·내신 1등급을 위한 결정적 구문분석. 반에 맞는 편이 자동으로 열립니다.</p><div class="slec" id="synLec"></div></div>
       <div class="foot"><span class="go">구문의 지도 열기 ↗</span></div></a>`;
   /* 개념 강의 영상 소식 (유튜브 재생목록 자동 반영) */
-  if (window.SYNV) SYNV.load().then(V => { const n = V.filter(v => v.ed === (comp ? 'compass' : 'beacon')).length, el = $('synLec'); if (n && el) el.innerHTML = `<i></i>NEW 개념 강의 영상 ${n}편 · 표지에서 맛보기`; }).catch(() => {});
+  if (window.SYNV) SYNV.load().then(V => { const n = V.filter(v => v.ed === (comp ? 'compass' : 'beacon')).length, el = $('synLec'); if (n && el) el.innerHTML = '<i></i>NEW 개념 강의 · 1강 맛보기는 표지에서'; }).catch(() => {});
   /* 구문의 지도는 다른 사이트라 로그인이 따로 남음 → 1회용 토큰으로 지금 학생과 같은 학생으로 열리게 */
   const sa = $('syntax').querySelector('a');
   sa.onclick = async e => {
