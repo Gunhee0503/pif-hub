@@ -211,6 +211,7 @@ tr.top:hover td{background:#e6f5ea}tr.low:hover td{background:#fbe5e5}
 <script src="/shared/supabase.js"></script>
 <script src="/shared/vt.js"></script>
 <script src="/shared/echo.js"></script>
+<script src="/shared/synvid.js?v=20261228a"></script>
 <script src="/matching/data.js"></script>
 <script src="/grammar/data.js"></script>
 <script src="/firstbutton/data.js"></script>
@@ -855,8 +856,11 @@ async function renderMedia(){
   const [v, dl] = await Promise.all([ SB.from('hub_videos').select('*').in('course', ['gfirst', 'essential']),
     SB.from('hub_downloads').select('student_id,staff_email,file,created_at').order('created_at', { ascending:false }).limit(150) ]);
   const V = {}, EV = {}; (v.data || []).forEach(x => { if (x.course === 'essential') EV[x.unit] = x; else V[x.unit] = x; });
-  const yl = await SB.from('hub_yt_lists').select('list_id,title,label,sort,active,items,fetched_at,error').order('sort').order('created_at', { ascending: false });
+  const yl = await SB.from('hub_yt_lists').select('list_id,title,label,sort,active,items,fetched_at,error').eq('kind', 'mock').order('sort').order('created_at', { ascending: false });
   const YL = yl.data || [];
+  const syl = await SB.from('hub_yt_lists').select('list_id,title,label,sort,active,items,fetched_at,error').eq('kind', 'syntax').order('sort').order('created_at', { ascending: false });
+  const SYL = syl.data || [];
+  let SV = null; try { SV = await SYNV.load(true); } catch (e) { SV = null; }
   const nc = await SB.from('hub_notice_comments').select('id,notice_id,author,class_name,body,hidden,hidden_by,created_at,staff_email,is_private,reply_to').order('created_at', { ascending:false }).limit(200);
   const NC = nc.error ? null : (nc.data || []);
   const lk = NC ? await SB.from('hub_notice_comment_likes').select('comment_id,liker') : { data: [] };
@@ -870,6 +874,23 @@ async function renderMedia(){
       <td>${x.is_private ? '<span style="font-size:11px;font-weight:700;color:#fff;background:#8e44ad;border-radius:99px;padding:1px 7px;margin-right:6px">비공개</span>' : ''}${x.reply_to ? `<span class="muted" style="font-size:11.5px">↳ ${esc((NC.find(y => y.id === x.reply_to) || {}).author || '')}에게 답장 · </span>` : ''}${esc(x.body)}${x.hidden ? `<div class="muted" style="font-size:11px">숨김 · ${x.hidden_by === 'self' ? '학생이 지움' : esc(x.hidden_by || '')}</div>` : ''}</td>
       <td style="white-space:nowrap">${!x.hidden ? `<button class="btn sm" data-nclk="${x.id}" title="좋아요" style="${MYLK[x.id] ? 'color:#ff375f;border-color:#ff375f' : ''}">${MYLK[x.id] ? '♥' : '♡'} ${LK[x.id] || ''}</button> ` : ''}${!x.staff_email && !x.hidden ? `<button class="btn sm" data-ncr="${x.id}">${x.is_private ? '비공개 답장' : '답장'}</button> ` : ''}<button class="btn sm" data-nch="${x.id}" data-v="${x.hidden ? 0 : 1}">${x.hidden ? '되살리기' : '숨기기'}</button></td></tr>
       ${!x.staff_email && !x.hidden ? `<tr id="ncr${x.id}" hidden><td></td><td colspan="3"><div style="display:flex;gap:8px"><input maxlength="300" placeholder="${x.is_private ? esc(x.author) + ' 학생에게만 보이는 답장' : '모두에게 보이는 답장'}" style="flex:1"><button class="btn sm" data-ncs="${x.id}">보내기</button></div></td></tr>` : ''}`).join('') || '<tr><td colspan="4" class="muted">아직 댓글이 없어요.</td></tr>'}</table></div>` : '';
+  h += `<style>.svp{display:grid;grid-template-columns:minmax(280px,560px) 1fr;gap:18px;align-items:start;margin-bottom:12px}.svbox{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111}
+    .svg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:8px 0 12px}.svc{border:1.5px solid #e5e5ea;background:#fff;border-radius:12px;padding:0;overflow:hidden;text-align:left;cursor:pointer;font:inherit;color:inherit}
+    .svc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#ddd}.svc div{padding:7px 9px 9px;font-size:12.5px;line-height:1.35}.svc b{display:block;font-size:12px;color:var(--c,#1d1d1f)}.svc.on{border-color:var(--c,#1d1d1f);box-shadow:0 0 0 2px var(--c,#1d1d1f) inset}
+    .svc .bad{color:#c62828;font-size:11px}@media(max-width:800px){.svp{grid-template-columns:1fr}}</style>
+    <h3 style="margin:4px 0 6px;font-size:18px">구문의 지도 강의 영상 · 유튜브 재생목록</h3>
+    <div class="note" style="margin:0 0 12px">BEACON·COMPASS 개념 영상이에요. 유튜브 재생목록에 영상을 올리면 <b>3시간 안에 자동 반영</b>되고, 아래 <b>지금 읽기</b>를 누르면 바로 반영돼요.
+    영상 제목을 <b>[구문의지도] Beacon Ch 01 준동사 Unit 01 명사 역할을 하는 to V vs Ving</b> 형식으로 올리면 편·챕터·유닛을 알아서 읽어요.<br>
+    여기 영상은 <b>일일리포트 → 결석·보충 영상</b>에서 골라 학부모 리포트에 링크로 보낼 수 있고, 각 편 가장 앞 영상(Ch01 Unit 01)은 구문의 지도 시작 화면에 <b>강의 맛보기</b>로 나와요.</div>
+    <div id="svArea">${SV ? '' : '<div class="empty">영상 목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</div>'}</div>
+    <div class="tw" style="margin-bottom:10px"><table><tr><th>순서</th><th>표시 이름</th><th>재생목록</th><th>영상</th><th>보이기</th><th></th></tr>
+    ${SYL.map(x => `<tr data-syl="${esc(x.list_id)}"><td><input class="ylsort" type="number" value="${x.sort}" style="width:56px"></td>
+      <td><input class="yllabel" value="${esc(x.label || '')}" placeholder="${esc(x.title || '')}" style="width:160px"></td>
+      <td><a href="https://www.youtube.com/playlist?list=${esc(x.list_id)}" target="_blank" rel="noopener">${esc(x.title || x.list_id)}</a>${x.error ? `<div style="color:#c62828;font-size:11.5px">읽기 실패: ${esc(x.error)}</div>` : ''}</td>
+      <td class="num">${(x.items || []).length}개${x.fetched_at ? `<div class="muted" style="font-size:11px">${ago(x.fetched_at)} 읽음</div>` : ''}</td>
+      <td><input type="checkbox" class="ylact" ${x.active ? 'checked' : ''}></td>
+      <td style="white-space:nowrap"><button class="btn sm" data-ylsave>저장</button> <button class="btn sm" data-ylsync>지금 읽기</button> <button class="btn sm" data-yldel title="목록에서 빼기 (유튜브 재생목록은 그대로)">빼기</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">아직 등록한 재생목록이 없어요.</td></tr>'}</table></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px"><input id="sylUrl" placeholder="https://www.youtube.com/playlist?list=…" style="flex:1;min-width:260px"><input id="sylLabel" placeholder="표시 이름 (예: 구문의 지도 BEACON 심화)" style="width:220px"><button class="btn" id="sylAdd">재생목록 추가</button></div>`;
   h += `<h3 style="margin:4px 0 6px;font-size:18px">모의고사 영상요약 · 유튜브 재생목록</h3>
     <div class="note" style="margin:0 0 12px">'모의고사 영상요약' 코스가 열린 반(반·수강 관리)의 학습 홈에 나와요. 학생은 시험(재생목록)을 고르고 문항 번호를 눌러 봐요.<br>
     유튜브 재생목록 주소를 붙여 넣고 추가하면 돼요. 재생목록에 영상을 더 올리면 3시간 안에 자동으로 반영되고, <b>지금 읽기</b>를 누르면 바로 반영돼요. 번호는 영상 제목의 "OO번"에서 읽어요. 순서 숫자가 작을수록 위에 보여요.</div>
@@ -911,6 +932,42 @@ async function renderMedia(){
     document.querySelectorAll('[data-nch]').forEach(b => b.onclick = async () => { const hide = b.dataset.v === '1'; const { error } = await SB.from('hub_notice_comments').update(hide ? { hidden: true, hidden_by: (STAFF && STAFF.email) || 'staff' } : { hidden: false, hidden_by: null }).eq('id', Number(b.dataset.nch)); if (error) return toast('바꾸지 못했어요: ' + errMsg(error)); toast(hide ? '숨겼어요.' : '되살렸어요.'); renderMedia(); });
   }
   const ylSync = async (id) => { const r = await SB.functions.invoke('hub-yt', { body: { op: 'refresh', list_id: id } }); if (r.error) throw r.error; return r.data; };
+  /* 구문의 지도 강의 영상: 편 고르기 → 썸네일 → 위 플레이어에서 재생, 링크 복사 */
+  const drawSV = (pick) => {
+    const box = $('svArea'); if (!box || !SV) return;
+    let ed = localStorage.getItem('pifhub_admin_sved') || 'beacon'; if (!SV.some(v => v.ed === ed) && SV.length) ed = SV[0].ed;
+    const L = SV.filter(v => v.ed === ed), cur = SV.find(v => v.id === pick) || L[0], E = SYNV.ED;
+    box.innerHTML = `<div class="seg" style="margin-bottom:10px">${['beacon', 'compass'].map(k => `<button data-sved="${k}" class="${ed === k ? 'on' : ''}" style="--c:${E[k].c}">${E[k].name} <small>${SV.filter(v => v.ed === k).length}편</small></button>`).join('')}</div>`
+      + (cur ? `<div class="svp"><div class="svbox" id="svPlay"></div><div><div style="font-size:12px;font-weight:700;letter-spacing:.08em;color:${E[cur.ed].c}">${E[cur.ed].name} · ${esc(SYNV.code(cur) || '')}${cur.chName ? ' ' + esc(cur.chName) : ''}</div>
+        <h3 style="margin:6px 0 8px;font-size:19px;line-height:1.35">${esc(cur.name)}</h3><div class="muted" style="font-size:12.5px;margin-bottom:12px">${esc(cur.title)}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="svCopy">보충용 링크 복사</button><a class="btn sm sec" href="${SYNV.url(cur.id)}" target="_blank" rel="noopener">유튜브에서 보기</a></div></div></div>` : '<div class="empty">아직 올라온 영상이 없어요.</div>')
+      + `<div class="svg">${L.map(v => `<button class="svc${cur && v.id === cur.id ? ' on' : ''}" data-svid="${esc(v.id)}" style="--c:${E[v.ed].c}"><img loading="lazy" alt="" src="${SYNV.thumb(v.id)}"><div><b>${esc(SYNV.code(v) || '번호 없음')}</b>${esc(v.name)}${v.unit ? '' : '<div class="bad">제목에서 Ch·Unit을 못 읽었어요</div>'}</div></button>`).join('')}</div>`;
+    if (cur) SYNV.mount($('svPlay'), cur);
+    box.querySelectorAll('[data-sved]').forEach(b => b.onclick = () => { localStorage.setItem('pifhub_admin_sved', b.dataset.sved); drawSV(); });
+    box.querySelectorAll('[data-svid]').forEach(b => b.onclick = () => { drawSV(b.dataset.svid); $('svPlay').querySelector('button')?.click(); });
+    const cp = $('svCopy'); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(`▶ ${SYNV.label(cur)}\n${SYNV.url(cur.id)}`); toast('링크를 복사했어요. 카톡에 붙여 넣으세요.'); } catch (e) { prompt('아래 링크를 복사하세요', SYNV.url(cur.id)); } };
+  };
+  drawSV();
+  $('sylAdd').onclick = async () => {
+    const raw = $('sylUrl').value.trim(), m = raw.match(/[?&]list=([A-Za-z0-9_-]+)/) || raw.match(/^([A-Za-z0-9_-]{10,64})$/);
+    if (!m) return toast('유튜브 재생목록 주소(…playlist?list=…)를 붙여 넣어 주세요.');
+    const sort = SYL.length ? Math.max(...SYL.map(x => x.sort)) + 1 : 1;
+    const { error } = await SB.from('hub_yt_lists').upsert({ list_id: m[1], label: $('sylLabel').value.trim() || null, kind: 'syntax', sort, active: true });
+    if (error) return toast(errMsg(error));
+    toast('추가했어요. 영상 목록을 읽는 중…');
+    try { await ylSync(m[1]); } catch (e) { toast('추가는 됐는데 영상 목록을 아직 못 읽었어요. 잠시 뒤 "지금 읽기"를 눌러 주세요.'); }
+    try { localStorage.removeItem('pif_synvid_v1'); } catch (e) {}
+    renderMedia();
+  };
+  document.querySelectorAll('tr[data-syl]').forEach(tr => {
+    const id = tr.dataset.syl;
+    tr.querySelector('[data-ylsave]').onclick = async () => {
+      const { error } = await SB.from('hub_yt_lists').update({ label: tr.querySelector('.yllabel').value.trim() || null, sort: Number(tr.querySelector('.ylsort').value) || 0, active: tr.querySelector('.ylact').checked }).eq('list_id', id);
+      if (error) return toast(errMsg(error)); toast('저장했어요.'); renderMedia();
+    };
+    tr.querySelector('[data-ylsync]').onclick = async (e) => { e.target.disabled = true; try { await ylSync(id); toast('다시 읽었어요.'); } catch (er) { toast('읽지 못했어요: ' + errMsg(er)); } try { localStorage.removeItem('pif_synvid_v1'); } catch (x) {} renderMedia(); };
+    tr.querySelector('[data-yldel]').onclick = async () => { if (!confirm('이 재생목록을 뺄까요? (유튜브 재생목록은 그대로예요)')) return; const { error } = await SB.from('hub_yt_lists').delete().eq('list_id', id); if (error) return toast(errMsg(error)); renderMedia(); };
+  });
   $('ylAdd').onclick = async () => {
     const raw = $('ylUrl').value.trim(), m = raw.match(/[?&]list=([A-Za-z0-9_-]+)/) || raw.match(/^([A-Za-z0-9_-]{10,64})$/);
     if (!m) return toast('유튜브 재생목록 주소(…playlist?list=…)를 붙여 넣어 주세요.');

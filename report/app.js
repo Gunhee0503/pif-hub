@@ -197,7 +197,7 @@ const clsEnd=()=>{const c=(CLASSES||[]).find(x=>x.id===(CID||'main'));return(c&&
 const nextWed=from=>{const d=pd(from);for(let j=1;j<=7;j++){d.setDate(d.getDate()+1);if(d.getDay()===3)return fd(d)}return from};
 const mkItems=()=>{
  const L=[];
- for(const s of S.students){const e=S.en[s.id];if(e.att!=='출석'&&e.mk?.how&&e.mk.how!=='보충 없음')L.push({id:`${S.date}_${s.id}`,live:true,sid:s.id,name:s.name,from:S.date,att:attTxt(e),how:e.mk.how,when:e.mk.when||'',time:e.mk.time||'',memo:e.mk.memo||'',done:!!e.mk.done})}
+ for(const s of S.students){const e=S.en[s.id];if(e.att!=='출석'&&e.mk?.how&&e.mk.how!=='보충 없음')L.push({id:`${S.date}_${s.id}`,live:true,sid:s.id,name:s.name,from:S.date,att:attTxt(e),how:e.mk.how,when:e.mk.when||'',time:e.mk.time||'',memo:e.mk.memo||'',vids:e.vids||[],done:!!e.mk.done})}
  for(const x of(S.mk||[]))if(!L.some(y=>y.id===x.id))L.push(x);
  return L;
 };
@@ -212,6 +212,7 @@ function msg(s){
  const r=calc(s),e=r.e,T=r.T,L=[];
  L.push('안녕하세요, PIF영어학원 일일 리포트입니다. ',`◆ ${md(S.date)} ${s.name} 학생 `,'＊(등하원 문자 자동발송) ');
  if(e.att!=='출석'){L.push('',`◆ 출결 : ${attTxt(e)}`);const ml=mkLine(e);if(ml&&e.mk?.rep!==false)L.push(`   보충 : ${ml}`)}
+ const vd=e.vids||[];if(vd.length)L.push('',`◆ 보충 영상${e.att==='결석'?' (결석한 수업)':''}`,...vd.flatMap(x=>[`▶ ${x.t}`,`https://youtu.be/${x.id}`]));
  L.push('','◆ 과제상태  : ');
  HW(s).forEach(([k,n],j)=>L.push(`(${j+1}) ${n} : ${r.ab?'결석':e[k].g==='P'?'PASS'+(e[k].pr?` (${e[k].pr})`:''):e[k].g+(e[k].c?` (${e[k].c})`:'')}`));
  L.push('','◆ 단어 및 리뷰 테스트 : ');let n=1;
@@ -372,6 +373,22 @@ function mkBlock(s,r,dis){
  <div class="row" style="margin-top:8px"><input type="text" id="mkm-${s.id}" data-mkf="memo" data-s="${s.id}" value="${h(m.memo||'')}" placeholder="메모 (예: 영상 링크 카톡 발송, 테스트 함께 응시)"${dis}></div>
  <label class="note" style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" data-mkrep="1" data-s="${s.id}"${m.rep!==false?' checked':''}${dis}> 학부모 리포트에 보충 안내 넣기</label>`:''}</div>`;
 }
+// 보충 영상 — 구문의 지도 강의 (유튜브 재생목록에서 자동으로 읽음, /shared/synvid.js)
+let SYV=null,SYVE='';
+function loadSyv(){if(SYV||SYVE||!window.SYNV)return;SYV='loading';SYNV.load().then(v=>{SYV=v;render()}).catch(er=>{SYV=null;SYVE=er?.message||'네트워크 오류';render()})}
+function vidBlock(s,dis){
+ const e=S.en[s.id],V=e.vids||[],ab=e.att!=='출석',open=ab||V.length||S.ui?.vo?.[s.id];
+ if(!open)return`<div class="blk"><button class="btn s" data-a="vopen" data-s="${s.id}"${dis}>+ 보충 영상 보내기 (구문의 지도 강의)</button></div>`;
+ loadSyv();
+ const ed=S.ui?.ved?.[s.id]||S.ui?.vedAll||'beacon',want=e.mk?.how==='수업 영상 시청'&&!V.length;
+ let o=`<div class="blk vdb"><span class="lb"><b>🎬 보충 영상</b> 고른 영상 링크가 학부모 리포트에 들어가요${want?' · <b class="vwant">수업 영상 시청으로 정했어요. 보낼 영상을 골라 주세요</b>':''}</span>`;
+ if(V.length)o+=`<ul class="vsel">${V.map(x=>`<li><a href="https://youtu.be/${h(x.id)}" target="_blank" rel="noopener">▶ ${h(x.t)}</a><button class="btn s" data-a="vdel" data-s="${s.id}" data-v="${h(x.id)}"${dis} aria-label="이 영상 빼기">✕</button></li>`).join('')}</ul>`;
+ o+=`<div class="chips" style="margin-top:6px">${['beacon','compass'].map(k=>`<button class="chip${ed===k?' on':''}" data-a="ved" data-s="${s.id}" data-v="${k}">${k==='beacon'?'BEACON 심화':'COMPASS 기본'}</button>`).join('')}</div>`;
+ if(!Array.isArray(SYV)){o+=SYVE?`<p class="note">영상 목록을 불러오지 못했어요 (${h(SYVE)}). <button class="btn s" data-a="vretry">다시 불러오기</button></p>`:`<p class="note">영상 목록 불러오는 중…</p>`}
+ else{const L=SYV.filter(x=>x.ed===ed);o+=L.length?`<div class="vgrid">${L.map(x=>{const on=V.some(y=>y.id===x.id);return`<button class="vit${on?' on':''}" data-a="vtog" data-s="${s.id}" data-v="${h(x.id)}"${dis}><b>${on?'✓ ':''}${h(SYNV.code(x)||'영상')}</b><span>${h(x.name)}</span></button>`}).join('')}</div>`:`<p class="note">아직 올라온 ${ed==='beacon'?'BEACON':'COMPASS'} 강의 영상이 없어요.</p>`}
+ if(!ab&&!V.length)o+=`<div style="margin-top:8px"><button class="btn s" data-a="vclose" data-s="${s.id}">닫기</button></div>`;
+ return o+'</div>';
+}
 function attBar(){
  const A=S.students.map(x=>({s:x,e:S.en[x.id]})),c=k=>A.filter(x=>x.e.att===k);
  const odd=A.filter(x=>x.e.att!=='출석');
@@ -398,7 +415,7 @@ function vInput(){
  const T=TK();
  for(const{s,r,ix}of A){
   const e=r.e,same=r.tests.some(x=>x.same);
-  o+=`<section class="card st${same?' hl':''}" style="--sc:${col(ix)}">${cardHead(s,ix,`<span class="seg inv">${['출석','지각','조퇴','결석'].map(a=>`<button class="${e.att===a?'on':''}" data-a="att" data-s="${s.id}" data-v="${a}"${dis}>${a}</button>`).join('')}</span>`)}<div class="sbody"><div>${badges(r)}</div>`+mkBlock(s,r,dis);
+  o+=`<section class="card st${same?' hl':''}" style="--sc:${col(ix)}">${cardHead(s,ix,`<span class="seg inv">${['출석','지각','조퇴','결석'].map(a=>`<button class="${e.att===a?'on':''}" data-a="att" data-s="${s.id}" data-v="${a}"${dis}>${a}</button>`).join('')}</span>`)}<div class="sbody"><div>${badges(r)}</div>`+mkBlock(s,r,dis)+vidBlock(s,dis);
   if(!r.ab){
    const c=T.wm,n=s.wm.n||2;
    o+=`<div class="sec tst"><div class="sech">📝 리뷰 테스트</div>`;
@@ -1608,6 +1625,11 @@ $('main').addEventListener('click',async ev=>{
  if(b.dataset.a==='refold'){FACT=null;render();return}
  if(b.dataset.a==='hxopen'){HXO.add(b.dataset.s);render();setTimeout(()=>$('hx-'+b.dataset.s)?.focus(),50);return}
  const a=b.dataset.a,sid=b.dataset.s,k=b.dataset.k,v=b.dataset.v,e=sid?S?.en[sid]:null;
+ if(a==='vopen'){S.ui.vo={...(S.ui.vo||{}),[sid]:1};render();return}
+ if(a==='vclose'){if(S.ui.vo)delete S.ui.vo[sid];render();return}
+ if(a==='ved'){S.ui.ved={...(S.ui.ved||{}),[sid]:v};S.ui.vedAll=v;render();return}
+ if(a==='vretry'){SYVE='';SYV=null;loadSyv();render();return}
+ if(a==='vtog'||a==='vdel'){if(!e)return;const x=(Array.isArray(SYV)?SYV:[]).find(y=>y.id===v),L=e.vids||[];e.vids=L.some(y=>y.id===v)?L.filter(y=>y.id!==v):[...L,{id:v,t:x?SYNV.label(x):v}];save();render();return}
  if(a==='abadd'){S.ab=[...(S.ab?.length?S.ab:[{b:'',u1:'',u2:'',pg:''}]),{b:'',u1:'',u2:'',pg:''}];save();render();return}
  if(a==='abdel'){S.ab=(S.ab||[]).filter((_,i)=>i!==+v);save();render();return}
  if(a==='abai'){aiBookLesson();return}
@@ -1668,7 +1690,7 @@ $('main').addEventListener('click',async ev=>{
  else if(a==='gre'){S.ui.gre??={};S.ui.gre[v]=!S.ui.gre[v];GRO=v;S.ui.grdc='';render();return}
  else if(a==='mkhow'){e.mk={...(e.mk||{}),how:v};if(!e.mk.when&&v==='수요일 보강 수업')e.mk.when=nextWed(S.date);if(!e.mk.when&&v==='수업 후 남아서 보충'){e.mk.when=S.date;e.mk.time=e.mk.time||clsEnd()}if(!e.mk.when&&v==='다음 수업 전 일찍 등원')e.mk.when=nextDay(S.date)}
  else if(a==='mkdone'||a==='mkcopy'){const x=mkItems().find(y=>y.id===v);if(!x)return;
-  if(a==='mkcopy'){copy(`안녕하세요, PIF영어학원입니다.\n${x.name} 학생 ${md(x.from)} ${x.att} 보충 안내드립니다.\n▶ ${[mkWhen(x),x.how].filter(Boolean).join(' · ')}${x.memo?`\n(${x.memo})`:''}\n감사합니다.`);return}
+  if(a==='mkcopy'){copy(`안녕하세요, PIF영어학원입니다.\n${x.name} 학생 ${md(x.from)} ${x.att} 보충 안내드립니다.\n▶ ${[mkWhen(x),x.how].filter(Boolean).join(' · ')}${x.memo?`\n(${x.memo})`:''}${(x.vids||[]).map(v=>`\n▶ ${v.t}\nhttps://youtu.be/${v.id}`).join('')}\n감사합니다.`);return}
   if(x.live){const en=S.en[x.sid];en.mk={...en.mk,done:!x.done}}else S.mk=(S.mk||[]).map(y=>y.id===v?{...y,done:!y.done}:y)}
  else if(a==='addbook'){const kk=sid||'set',nm=$('nb-name-'+kk)?.value.trim(),dd=+($('nb-days-'+kk)?.value)||30,ed=$('nb-ed-'+kk)?.value.trim()||'';if(!nm){toast('교재 이름을 써 주세요');return}const id='c'+Date.now().toString(36);S.cfg.cb=[...(S.cfg.cb||[]),{id,name:nm,ed,days:dd}];if(sid){const st=stu(sid);st.wm.b=id;st.wm.i=1;st.wm.rts=[];e.wm.rt={}}S.ui.nb=null;toast(`'${nm}'을 추가했어요`)}
  else if(a==='nbclose'){S.ui.nb=null}

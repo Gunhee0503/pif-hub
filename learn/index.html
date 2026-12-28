@@ -172,6 +172,7 @@ h1{font-size:clamp(30px,4.4vw,44px);font-weight:750;letter-spacing:-.045em;line-
 .course.syn .sart{position:absolute;right:0;top:0;bottom:0;width:52%;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
 .course.syn.bcn p,.course.syn.bcn .ko{color:#c3d0d4}
 .course.syn .foot{position:relative;z-index:1}
+.course.syn .slec{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:650}.course.syn .slec:empty{display:none}.course.syn .slec i{width:7px;height:7px;border-radius:50%;background:#ff453a;box-shadow:0 0 0 3px rgba(255,69,58,.25)}
 .course.syn .scov{position:absolute;right:26px;top:50%;transform:translateY(-50%) rotate(2deg);height:calc(100% - 48px);max-height:250px;width:auto;border-radius:4px 8px 8px 4px;box-shadow:0 18px 40px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);transition:transform .25s}
 .course.syn:hover .scov{transform:translateY(-50%) rotate(0deg) scale(1.03)}
 @media(min-width:700px){.course.syn{display:flex;align-items:flex-start;justify-content:center}.course.syn .foot{grid-column:auto;grid-row:auto;margin-top:16px}}
@@ -303,6 +304,7 @@ h1{font-size:clamp(30px,4.4vw,44px);font-weight:750;letter-spacing:-.045em;line-
 <script src="/shared/echo.js"></script>
 <script src="/shared/notice.js"></script>
 <script src="/shared/selfstudy.js"></script>
+<script src="/shared/synvid.js?v=20261228a"></script>
 <script>
 const $ = id => document.getElementById(id);
 document.querySelectorAll('#ssGuide [data-t]').forEach(b => b.onclick = () => PIFSS.modal(b.dataset.t));
@@ -401,8 +403,10 @@ function render(rows){
   $('syntax').innerHTML = `<a class="course dark wide syn ${comp?'cmp':'bcn'}" href="${BEACON_URL}?ed=${comp ? 'compass' : 'beacon'}" style="--g1:${comp?'#9cc6f5':'#ffe2a8'};--g2:${comp?'#4f8fd6':'#e8a33a'}">
       <img class="scov" src="/img/brand/${comp?'compass':'beacon'}-cover.jpg" alt="구문의 지도 ${comp?'COMPASS':'BEACON'} 표지" width="640" height="905"><div class="stx"><div class="lv" style="color:#a1a1a6">${comp ? '기본편 · 기본 어휘부터' : '심화편 · 고난도 어휘'}</div>
       <h3>${comp ? 'COMPASS' : 'BEACON'}</h3><div class="ko">구문의 지도 ${comp ? '기본편' : '심화편'} · 14 Chapters · 42 Units</div>
-      <p>준동사부터 도치까지, 수능·내신 1등급을 위한 결정적 구문분석. 반에 맞는 편이 자동으로 열립니다.</p></div>
+      <p>준동사부터 도치까지, 수능·내신 1등급을 위한 결정적 구문분석. 반에 맞는 편이 자동으로 열립니다.</p><div class="slec" id="synLec"></div></div>
       <div class="foot"><span class="go">구문의 지도 열기 ↗</span></div></a>`;
+  /* 개념 강의 영상 소식 (유튜브 재생목록 자동 반영) */
+  if (window.SYNV) SYNV.load().then(V => { const n = V.filter(v => v.ed === (comp ? 'compass' : 'beacon')).length, el = $('synLec'); if (n && el) el.innerHTML = `<i></i>NEW 개념 강의 영상 ${n}편 · 표지에서 맛보기`; }).catch(() => {});
   /* 구문의 지도는 다른 사이트라 로그인이 따로 남음 → 1회용 토큰으로 지금 학생과 같은 학생으로 열리게 */
   const sa = $('syntax').querySelector('a');
   sa.onclick = async e => {
@@ -444,7 +448,7 @@ async function mockVid(){
   }
   if (!MV) {
     try { const r = await VT.sb.functions.invoke('hub-yt', { body: { op: 'lists' } }); if (r.error) throw r.error; MV = (r.data && r.data.lists) || []; }
-    catch (e) { try { const r = await VT.sb.from('hub_yt_lists').select('list_id,title,label,items').eq('active', true).order('sort'); MV = (r.data || []).map(x => ({ id: x.list_id, title: x.title, label: x.label, items: x.items || [] })); } catch (e2) { MV = []; } }
+    catch (e) { try { const r = await VT.sb.from('hub_yt_lists').select('list_id,title,label,items').eq('active', true).eq('kind', 'mock').order('sort'); MV = (r.data || []).map(x => ({ id: x.list_id, title: x.title, label: x.label, items: x.items || [] })); } catch (e2) { MV = []; } }
     MV = MV.filter(l => l.items && l.items.length);
   }
   if (!MV.length) { $('mvH').textContent = '아직 올라온 영상이 없어요'; return; }
