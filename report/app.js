@@ -212,7 +212,7 @@ function msg(s){
  const r=calc(s),e=r.e,T=r.T,L=[];
  L.push('안녕하세요, PIF영어학원 일일 리포트입니다. ',`◆ ${md(S.date)} ${s.name} 학생 `,'＊(등하원 문자 자동발송) ');
  if(e.att!=='출석'){L.push('',`◆ 출결 : ${attTxt(e)}`);const ml=mkLine(e);if(ml&&e.mk?.rep!==false)L.push(`   보충 : ${ml}`)}
- const vd=e.vids||[];if(vd.length)L.push('',`◆ 보충 영상${e.att==='결석'?' (결석한 수업)':''}`,...vd.flatMap(x=>[`▶ ${x.t}`,`https://youtu.be/${x.id}`]));
+ const vd=e.vids||[];if(vd.length)L.push('',`◆ 보충 강의${e.att==='결석'?' (결석한 수업)':''}`,...vidLines(s,vd));
  L.push('','◆ 과제상태  : ');
  HW(s).forEach(([k,n],j)=>L.push(`(${j+1}) ${n} : ${r.ab?'결석':e[k].g==='P'?'PASS'+(e[k].pr?` (${e[k].pr})`:''):e[k].g+(e[k].c?` (${e[k].c})`:'')}`));
  L.push('','◆ 단어 및 리뷰 테스트 : ');let n=1;
@@ -375,13 +375,38 @@ function mkBlock(s,r,dis){
 }
 // 보충 영상 — 구문의 지도 강의 (유튜브 재생목록에서 자동으로 읽음, /shared/synvid.js)
 let SYV=null,SYVE='';
+// 통합앱 학생 연결: 이름으로 찾고(같은 이름이 여럿이면 월금/화목으로 좁힘), 그래도 여럿이면 직접 고름(s.hub)
+let HUBSTU=null;
+(async()=>{try{const r=await window.RP?.sb?.rpc('rp_hub_students');if(r&&!r.error){HUBSTU=r.data||[];if(S)render()}}catch(er){}})();
+const nmK=t=>String(t||'').replace(/\s+/g,'');
+const hubCands=s=>(HUBSTU||[]).filter(y=>nmK(y.name)===nmK(s.name));
+function hubOf(s){
+ if(!HUBSTU||!s)return null;
+ if(s.hub){const x=HUBSTU.find(y=>y.id===s.hub);if(x)return x}
+ const L=hubCands(s);if(L.length<=1)return L[0]||null;
+ const c=(CLASSES||[]).find(x=>x.id===CID),g=((c?.grp||'')+(c?.name||'')).match(/월금|화목/)?.[0];
+ const L2=g?L.filter(y=>(y.class_name||'').includes(g)):L;return L2.length===1?L2[0]:null;
+}
+// 반 기본 편: 연결된 학생들의 편 중 많은 쪽
+function clsEd(){const n={beacon:0,compass:0};for(const x of S.students){const h=hubOf(x);if(h)n[h.edition==='compass'?'compass':'beacon']++}return n.compass>n.beacon?'compass':n.beacon?'beacon':''}
+const edDef=s=>S.ui?.ved?.[s.id]||hubOf(s)?.edition||clsEd()||'beacon';
+async function syncMk(sid){
+ const s=stu(sid),e=S.en[sid],hs=hubOf(s);if(!s||!e||!hs||!window.RP?.sb)return;
+ const vids=(e.vids||[]).map(x=>({id:x.id,t:x.t,ed:x.ed||null,unit:x.unit||null}));
+ const{error}=await RP.sb.rpc('rp_makeup_set',{p_student:hs.id,p_day:S.date,p_videos:vids,p_reason:e.att==='출석'?'보충':e.att});
+ if(error)toast('학습앱 보충 강의 저장 실패: '+(error.message||''));
+}
+// 리포트 문구: 학습앱과 연결된 학생은 앱에서 보라고 안내(유튜브 링크 없음), 연결 안 된 학생만 링크
+function vidLines(s,vd){const hs=hubOf(s);return hs?[...vd.map(x=>`▶ ${x.t}`),'→ PIF 학습통합웹 홈 화면 맨 위 [보충 강의]에서 바로 볼 수 있어요.']:vd.flatMap(x=>[`▶ ${x.t}`,`https://youtu.be/${x.id}`])}
 function loadSyv(){if(SYV||SYVE||!window.SYNV)return;SYV='loading';SYNV.load().then(v=>{SYV=v;render()}).catch(er=>{SYV=null;SYVE=er?.message||'네트워크 오류';render()})}
 function vidBlock(s,dis){
  const e=S.en[s.id],V=e.vids||[],ab=e.att!=='출석',open=ab||V.length||S.ui?.vo?.[s.id];
  if(!open)return`<div class="blk"><button class="btn s" data-a="vopen" data-s="${s.id}"${dis}>+ 보충 영상 보내기 (구문의 지도 강의)</button></div>`;
  loadSyv();
- const ed=S.ui?.ved?.[s.id]||S.ui?.vedAll||'beacon',want=e.mk?.how==='수업 영상 시청'&&!V.length;
- let o=`<div class="blk vdb"><span class="lb"><b>🎬 보충 영상</b> 고른 영상 링크가 학부모 리포트에 들어가요${want?' · <b class="vwant">수업 영상 시청으로 정했어요. 보낼 영상을 골라 주세요</b>':''}</span>`;
+ const ed=edDef(s),want=e.mk?.how==='수업 영상 시청'&&!V.length,hs=hubOf(s),cands=hubCands(s);
+ let o=`<div class="blk vdb"><span class="lb"><b>🎬 보충 강의</b> 고르면 학생 학습앱 홈에 바로 떠요${want?' · <b class="vwant">수업 영상 시청으로 정했어요. 보낼 강의를 골라 주세요</b>':''}</span>`;
+ if(HUBSTU)o+=hs?`<div class="vlink ok">📱 ${h(hs.name)} · ${h(hs.class_name)} 학습앱과 연결됨 (${hs.edition==='compass'?'COMPASS':'BEACON'})</div>`
+  :`<div class="vlink no">통합앱 학생과 연결되지 않아 학습앱에는 안 떠요. 리포트에는 유튜브 링크로 나가요.${cands.length>1?` <select data-hubpick="${s.id}"${dis}><option value="">같은 이름 학생 고르기</option>${cands.map(y=>`<option value="${h(y.id)}">${h(y.name)} · ${h(y.class_name)}</option>`).join('')}</select>`:''}</div>`;
  if(V.length)o+=`<ul class="vsel">${V.map(x=>`<li><a href="https://youtu.be/${h(x.id)}" target="_blank" rel="noopener">▶ ${h(x.t)}</a><button class="btn s" data-a="vdel" data-s="${s.id}" data-v="${h(x.id)}"${dis} aria-label="이 영상 빼기">✕</button></li>`).join('')}</ul>`;
  o+=`<div class="chips" style="margin-top:6px">${['beacon','compass'].map(k=>`<button class="chip${ed===k?' on':''}" data-a="ved" data-s="${s.id}" data-v="${k}">${k==='beacon'?'BEACON 심화':'COMPASS 기본'}</button>`).join('')}</div>`;
  if(!Array.isArray(SYV)){o+=SYVE?`<p class="note">영상 목록을 불러오지 못했어요 (${h(SYVE)}). <button class="btn s" data-a="vretry">다시 불러오기</button></p>`:`<p class="note">영상 목록 불러오는 중…</p>`}
@@ -1627,9 +1652,9 @@ $('main').addEventListener('click',async ev=>{
  const a=b.dataset.a,sid=b.dataset.s,k=b.dataset.k,v=b.dataset.v,e=sid?S?.en[sid]:null;
  if(a==='vopen'){S.ui.vo={...(S.ui.vo||{}),[sid]:1};render();return}
  if(a==='vclose'){if(S.ui.vo)delete S.ui.vo[sid];render();return}
- if(a==='ved'){S.ui.ved={...(S.ui.ved||{}),[sid]:v};S.ui.vedAll=v;render();return}
+ if(a==='ved'){S.ui.ved={...(S.ui.ved||{}),[sid]:v};render();return}
  if(a==='vretry'){SYVE='';SYV=null;loadSyv();render();return}
- if(a==='vtog'||a==='vdel'){if(!e)return;const x=(Array.isArray(SYV)?SYV:[]).find(y=>y.id===v),L=e.vids||[];e.vids=L.some(y=>y.id===v)?L.filter(y=>y.id!==v):[...L,{id:v,t:x?SYNV.label(x):v}];save();render();return}
+ if(a==='vtog'||a==='vdel'){if(!e)return;const x=(Array.isArray(SYV)?SYV:[]).find(y=>y.id===v),L=e.vids||[];e.vids=L.some(y=>y.id===v)?L.filter(y=>y.id!==v):[...L,{id:v,t:x?SYNV.label(x):v,ed:x?.ed,unit:x?.unit}];save();render();syncMk(sid);return}
  if(a==='abadd'){S.ab=[...(S.ab?.length?S.ab:[{b:'',u1:'',u2:'',pg:''}]),{b:'',u1:'',u2:'',pg:''}];save();render();return}
  if(a==='abdel'){S.ab=(S.ab||[]).filter((_,i)=>i!==+v);save();render();return}
  if(a==='abai'){aiBookLesson();return}
@@ -1690,7 +1715,7 @@ $('main').addEventListener('click',async ev=>{
  else if(a==='gre'){S.ui.gre??={};S.ui.gre[v]=!S.ui.gre[v];GRO=v;S.ui.grdc='';render();return}
  else if(a==='mkhow'){e.mk={...(e.mk||{}),how:v};if(!e.mk.when&&v==='수요일 보강 수업')e.mk.when=nextWed(S.date);if(!e.mk.when&&v==='수업 후 남아서 보충'){e.mk.when=S.date;e.mk.time=e.mk.time||clsEnd()}if(!e.mk.when&&v==='다음 수업 전 일찍 등원')e.mk.when=nextDay(S.date)}
  else if(a==='mkdone'||a==='mkcopy'){const x=mkItems().find(y=>y.id===v);if(!x)return;
-  if(a==='mkcopy'){copy(`안녕하세요, PIF영어학원입니다.\n${x.name} 학생 ${md(x.from)} ${x.att} 보충 안내드립니다.\n▶ ${[mkWhen(x),x.how].filter(Boolean).join(' · ')}${x.memo?`\n(${x.memo})`:''}${(x.vids||[]).map(v=>`\n▶ ${v.t}\nhttps://youtu.be/${v.id}`).join('')}\n감사합니다.`);return}
+  if(a==='mkcopy'){copy(`안녕하세요, PIF영어학원입니다.\n${x.name} 학생 ${md(x.from)} ${x.att} 보충 안내드립니다.\n▶ ${[mkWhen(x),x.how].filter(Boolean).join(' · ')}${x.memo?`\n(${x.memo})`:''}${(x.vids||[]).length?'\n'+vidLines(x.sid?stu(x.sid):null,x.vids).join('\n'):''}\n감사합니다.`);return}
   if(x.live){const en=S.en[x.sid];en.mk={...en.mk,done:!x.done}}else S.mk=(S.mk||[]).map(y=>y.id===v?{...y,done:!y.done}:y)}
  else if(a==='addbook'){const kk=sid||'set',nm=$('nb-name-'+kk)?.value.trim(),dd=+($('nb-days-'+kk)?.value)||30,ed=$('nb-ed-'+kk)?.value.trim()||'';if(!nm){toast('교재 이름을 써 주세요');return}const id='c'+Date.now().toString(36);S.cfg.cb=[...(S.cfg.cb||[]),{id,name:nm,ed,days:dd}];if(sid){const st=stu(sid);st.wm.b=id;st.wm.i=1;st.wm.rts=[];e.wm.rt={}}S.ui.nb=null;toast(`'${nm}'을 추가했어요`)}
  else if(a==='nbclose'){S.ui.nb=null}
@@ -1795,6 +1820,7 @@ $('main').addEventListener('change',ev=>{
  if(el.dataset.vq){S.cfg.vtQ={...(S.cfg.vtQ||{}),[el.dataset.vq]:+el.value};save();render();return}
  if(el.dataset.grc){const id=el.dataset.grc;GRSEL=el.checked?[...new Set([...GRSEL,id])]:GRSEL.filter(x=>x!==id);saveGrc();return}
  if(el.dataset.mkf){const e=S.en[sid];e.mk={...(e.mk||{}),[el.dataset.mkf]:el.value};save();render();return}
+ if(el.dataset.hubpick){const st=stu(el.dataset.hubpick);if(st){st.hub=el.value||undefined;save();render();syncMk(st.id)}return}
  if(el.dataset.mkrep){const e=S.en[sid];e.mk={...(e.mk||{}),rep:el.checked};save();render();return}
  if(el.dataset.hwt){const s=stu(sid),f=el.dataset.hwt==='rd'?'rdT':'vcT',v=el.value.trim();if(v&&v!==(f==='rdT'?RD:VC))s[f]=v;else delete s[f];save();render();return}
  if(el.dataset.ab){S.ab=S.ab?.length?S.ab:[{b:'',u1:'',u2:'',pg:''}];const i=+el.dataset.i,f=el.dataset.ab,r={...S.ab[i]};r[f]=el.value;if(f==='b'){const bk=TXB[el.value];r.u1=bk?.units?.length?'0':'pg';r.u2='';r.pg=''}S.ab[i]=r;save();render();return}

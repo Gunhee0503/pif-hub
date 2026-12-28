@@ -142,6 +142,20 @@ h1{font-size:clamp(30px,4.4vw,44px);font-weight:750;letter-spacing:-.045em;line-
 .gstat{font-size:12.5px;color:var(--ink2);margin-top:9px}
 .ytside .go{font-size:14px;color:#0066cc;font-weight:500;text-decoration:none}
 @media(max-width:700px){.ytcard{grid-template-columns:1fr}}
+/* 보충 강의 (일일리포트에서 선생님이 보낸 구문의 지도 강의 — 앱 안에서 재생) */
+.mkc{background:#fff;border-radius:20px;padding:16px;margin:0 0 22px;border:2px solid #1d1d1f;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.mkc .mkh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.mkc .mkh b{font-size:17px;font-weight:750;letter-spacing:-.02em}
+.mkc .mkh .nw{background:#ff3b30;color:#fff;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:700}.mkc .mkh span.s{font-size:12.5px;color:var(--ink2)}
+.mkg{display:grid;grid-template-columns:minmax(240px,1.25fr) 1fr;gap:16px;align-items:start}
+.mkbox{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111}.mkbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mkbox button{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:#000 center/cover no-repeat}
+.mkbox .pl{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:rgba(255,0,0,.92);display:flex;align-items:center;justify-content:center}.mkbox .pl::after{content:'';border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.mkl{display:grid;gap:6px;max-height:330px;overflow:auto}
+.mkl button{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;border:1.5px solid #e5e5ea;background:#fff;border-radius:12px;padding:9px 11px;font:inherit;color:#1d1d1f;cursor:pointer}
+.mkl button.on{border-color:#1d1d1f;background:#f5f5f7}.mkl .tg{font-size:11px;font-weight:700;color:#fff;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.mkl .tt{font-size:13.5px;font-weight:650;line-height:1.35}.mkl .tt small{display:block;font-size:11.5px;font-weight:500;color:var(--ink2);margin-top:2px}
+.mkl .st{font-size:11.5px;font-weight:700;white-space:nowrap}.mkl .st.n{color:#ff3b30}.mkl .st.y{color:#34c759}
+@media(max-width:700px){.mkg{grid-template-columns:1fr}}
 /* 모의고사 영상요약 (쇼츠 재생목록) */
 .mvcard{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:20px;background:#fff;border-radius:20px;padding:16px;align-items:start}
 .mvbox{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#111}
@@ -261,6 +275,7 @@ h1{font-size:clamp(30px,4.4vw,44px);font-weight:750;letter-spacing:-.045em;line-
     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86868b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
   </a>
 
+  <div id="mkBox"></div>
   <div id="ntBox"></div>
   <div id="ydBox"></div>
   <div id="nxBox"></div>
@@ -335,6 +350,7 @@ async function enter(st){
   $('hHello').textContent = `${st.name} 님, 오늘도 한 걸음.`;
   render([]); only('home'); echoStrip();
   try { PIFNOTICE.mount($('ntBox'), OPEN, VT.sb); } catch(e){}
+  makeupBox();
   try { await VT.pull(); } catch(e){}
   try { render(await VT.load()); } catch(e){}
 }
@@ -477,6 +493,26 @@ async function mockVid(){
     document.querySelectorAll('#mvNo button').forEach(x => x.classList.toggle('on', x === b));
   };
   draw(cur);
+}
+/* 보충 강의: 결석·보강 때 선생님이 일일리포트에서 고른 강의 → 유튜브로 나가지 않고 여기서 재생 */
+async function makeupBox(pick){
+  const box = $('mkBox'); if (!box) return;
+  let L = [];
+  try { const r = await VT.sb.rpc('vt_my_makeup'); if (r.error) throw r.error; L = r.data || []; } catch (e) { box.innerHTML = ''; return; }
+  if (!L.length) { box.innerHTML = ''; return; }
+  const parse = x => { const m = String(x.title).match(/^\[구문의 지도 (\w+)\]\s*(Ch\d+(?: U\d+)?)?\s*(.*)$/); return m ? { ed: m[1], code: m[2] || '', name: m[3] } : { ed: (x.ed || '').toUpperCase(), code: '', name: x.title }; };
+  const md = d => { const t = new Date(d + 'T00:00:00'); return `${t.getMonth() + 1}/${t.getDate()}`; };
+  const cur = L.find(x => x.id === pick) || L.find(x => !x.seen_at) || L[0], nNew = L.filter(x => !x.seen_at).length, P = parse(cur);
+  box.innerHTML = `<div class="mkc"><div class="mkh"><b>📌 보충 강의</b>${nNew ? `<span class="nw">새 강의 ${nNew}</span>` : ''}<span class="s">선생님이 보내 준 강의예요. 여기서 바로 보면 돼요.</span></div>
+    <div class="mkg"><div><div class="mkbox" id="mkPlay"></div><div style="margin-top:8px;font-size:13px;color:var(--ink2)">${esc(P.ed)}${P.code ? ' · ' + esc(P.code) : ''}${cur.reason ? ' · ' + esc(md(cur.day)) + ' ' + esc(cur.reason) : ''}</div><div style="font-size:16px;font-weight:700;letter-spacing:-.02em;margin-top:2px">${esc(P.name)}</div></div>
+    <div class="mkl">${L.map(x => { const q = parse(x); return `<button type="button" data-mk="${x.id}" class="${x.id === cur.id ? 'on' : ''}"><span class="tg" style="background:${q.ed === 'COMPASS' ? '#1d5c63' : '#1f447e'}">${esc(q.code || q.ed)}</span><span class="tt">${esc(q.name)}<small>${esc(md(x.day))}${x.reason ? ' ' + esc(x.reason) : ''} · ${esc(q.ed)}</small></span><span class="st ${x.seen_at ? 'y' : 'n'}">${x.seen_at ? '✓ 봤어요' : 'NEW'}</span></button>`; }).join('')}</div></div></div>`;
+  const pl = $('mkPlay');
+  pl.innerHTML = `<button type="button" aria-label="강의 재생" style="background-image:url(https://i.ytimg.com/vi/${cur.video_id}/hqdefault.jpg)"><span class="pl"></span></button>`;
+  pl.firstChild.onclick = () => {
+    pl.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${cur.video_id}?rel=0&modestbranding=1&playsinline=1&autoplay=1" title="${esc(cur.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    if (!cur.seen_at) VT.sb.rpc('vt_makeup_seen', { p_id: cur.id }).then(() => { cur.seen_at = new Date().toISOString(); const b = box.querySelector(`[data-mk="${cur.id}"] .st`); if (b) { b.className = 'st y'; b.textContent = '✓ 봤어요'; } });
+  };
+  box.querySelectorAll('[data-mk]').forEach(b => b.onclick = () => { makeupBox(Number(b.dataset.mk)).then(() => { const p = $('mkPlay'); if (p && p.firstChild) p.firstChild.click(); }); });
 }
 function showLockNote(c){ const n = { fundamental:'Fundamental', essential:'Essential', spectrum:'Spectrum', matching:'Word Matching', grammar:'문법 STEP', gfirst:'그래머 첫단추', ydvoca:'어휘요약문 로드맵', naesin:'내신 동형모의고사', mockvid:'모의고사 영상요약' }[c]; if (!n) return;
   $('lockNote').textContent = `🔒 ${n}은(는) 우리 반에서 아직 열리지 않은 코스예요. 담당 선생님께 문의해 주세요.`; $('lockNote').hidden = false; }
