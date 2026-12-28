@@ -311,6 +311,7 @@ async function boot(){
   $('v-login').hidden = true; $('v-app').hidden = false;
   $('meName').textContent = STAFF.name || STAFF.email; $('meRole').textContent = IS_OWNER ? '원장 · 전체 권한' : IS_DESK ? '실장 · 승인·반 배정' : '선생님 · 담당 반';
   $('tabStaff').hidden = !IS_OWNER;
+  $('tabDesk').hidden = !(IS_DESK || STAFF.role === 'teacher'); // 학생 반 배정: 실장 + 강사(담당 반 학생을 어느 반으로든, 원장 12/28)
   { const mr = { teacher:'t', ta:'a', desk:'d' }[STAFF.role] || 'all'; $('manLink').href = '/manual/?role=' + mr;
     let seen = null; try { seen = localStorage.getItem('pif_manual_seen'); } catch(e) {}
     if (!seen && !$('manTip')) document.querySelector('#v-app header').insertAdjacentHTML('afterend', `<div id="manTip" style="background:#f1eaf8;color:#5b2d8e;padding:10px 16px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap">처음 오셨나요? 역할별 업무 매뉴얼을 먼저 읽어 보세요. <a href="/manual/?role=${mr}" style="color:#fff;background:#5b2d8e;padding:5px 12px;border-radius:99px;text-decoration:none">업무 매뉴얼 열기</a><button type="button" onclick="try{localStorage.setItem('pif_manual_seen','1')}catch(e){};this.parentNode.remove()" style="font:inherit;background:none;border:0;color:#5b2d8e;cursor:pointer;text-decoration:underline">다음에</button></div>`); }
@@ -334,7 +335,10 @@ async function load(){
   D.ct = ct.data || [];
   D.removed = [];
   if (!IS_DESK) { const rm = await SB.rpc('vt_removed_students'); D.removed = rm.data || []; }
-  D.classes = c.data || []; D.students = st.data || []; D.devices = dv.data || []; STAFFS = sf.data || [STAFF];
+  D.allCls = c.data || [];
+  // 강사는 반 목록 전체가 보이지만(반 이동용), 화면에는 담당 반만 (원장 12/28)
+  D.classes = (!IS_OWNER && !IS_DESK) ? D.allCls.filter(x => { const me = (STAFF.email || '').toLowerCase(); return (x.teacher_email || '').toLowerCase() === me || D.ct.some(t => t.class_code === x.code && (t.email || '').toLowerCase() === me); }) : D.allCls;
+  D.students = st.data || []; D.devices = dv.data || []; STAFFS = sf.data || [STAFF];
   if (F.cls !== 'all' && !D.classes.some(x => x.code === F.cls)) F.cls = 'all';
   const ids = D.students.map(s => s.id);
   D.prog = []; D.syn = []; D.wmp = null; D.gram = null;
@@ -612,7 +616,7 @@ function renderDesk(){
   const S = filtered();
   let h = `<div class="bar">${classFilter()}<input id="fQ" placeholder="이름·뒷번호 검색" value="${esc(F.q)}"></div>`;
   h += S.length ? `<div class="tw"><table><tr><th>이름</th><th>뒷번호</th><th>지금 반</th><th>옮길 반</th><th></th></tr>${S.map(s => `<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.last4)}</td><td class="muted">${esc(clsOf(s.class_code).name)}</td>
-    <td><select data-to="${s.id}">${D.classes.map(c => `<option value="${esc(c.code)}" ${c.code===s.class_code?'selected':''}>${esc(c.name)} · ${esc(c.code)}</option>`).join('')}</select></td>
+    <td><select data-to="${s.id}">${(D.allCls || D.classes).map(c => `<option value="${esc(c.code)}" ${c.code===s.class_code?'selected':''}>${esc(c.name)} · ${esc(c.code)}</option>`).join('')}</select></td>
     <td style="text-align:right"><button class="btn sm" data-mv="${s.id}">옮기기</button></td></tr>`).join('')}</table></div>`
     : '<div class="empty">학생이 없어요.</div>';
   $('body').innerHTML = h; bindFilter(renderDesk);
@@ -667,7 +671,7 @@ async function openStudent(sid){
   const lockH = '<div class="muted">이 학생은 수강하지 않는 코스예요.</div>';
   let h = headH + ` · AI 피드백 ${f.count || 0}회</div>`;
   h += `<div class="sec rpsec"><h3>✦ AI 리포트 <small>학습 기록으로 초안을 쓰고, 고쳐서 보내세요</small></h3><div id="rpBox"><div class="muted">불러오는 중…</div></div></div>`;
-  const movable = D.classes.filter(c => c.code !== s.class_code);
+  const movable = (D.allCls || D.classes).filter(c => c.code !== s.class_code);
   h += `<div class="sec"><h3>반 이동</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <select id="mvCls" style="border:1px solid #d2d2d7;border-radius:10px;padding:8px 10px;background:#fff;min-width:240px"><option value="">옮길 반 선택</option>${movable.map(c => `<option value="${esc(c.code)}">${esc(c.name)} · ${esc(c.code)}</option>`).join('')}</select>
       <button class="btn sm" id="mvGo">이동</button></div>
