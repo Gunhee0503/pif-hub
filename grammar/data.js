@@ -10882,6 +10882,5433 @@ window.GRAM = {
    "pdf": true
   },
   {
+   "level": "기본",
+   "round": 31,
+   "sets": [
+    {
+     "set": 121,
+     "title": "관중석을 도는 파도",
+     "passage": [
+      {
+       "t": "Those who "
+      },
+      {
+       "t": "sits",
+       "n": 1
+      },
+      {
+       "t": " in the highest seats are usually the ones who start it. Scientists have measured how fast "
+      },
+      {
+       "t": "it travels",
+       "n": 2
+      },
+      {
+       "t": ": about twelve seats a second. A wave "
+      },
+      {
+       "t": "started",
+       "n": 3
+      },
+      {
+       "t": " by twenty people can go around a whole stadium in a minute. TV crews like to have the crowd "
+      },
+      {
+       "t": "moving",
+       "n": 4
+      },
+      {
+       "t": " when the camera looks at the seats. "
+      },
+      {
+       "t": "Such is",
+       "n": 5
+      },
+      {
+       "t": " the power of the crowd that even quiet fans stand up at the right time."
+      }
+     ],
+     "tr": [
+      "파도타기는 보통 가장 높은 자리에 앉은 사람들이 시작한다.",
+      "과학자들은 그것이 얼마나 빨리 번지는지 측정했는데, 1초에 열두 좌석 정도였다.",
+      "스무 명이 시작한 파도는 1분이면 경기장을 한 바퀴 돈다.",
+      "방송 팀은 카메라가 관중석을 비출 때 관중이 움직이고 있기를 바란다.",
+      "군중의 힘이 워낙 커서 조용한 관중도 제때 자리에서 일어선다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "지시대명사 those + 수일치",
+       "ox": "X",
+       "expl": "Those who ~는 복수이므로 sit으로 고친다.",
+       "fix": "sit"
+      },
+      {
+       "n": 2,
+       "point": "간접의문문 어순",
+       "ox": "O",
+       "expl": "measured의 목적어가 되는 의문사절이므로 「의문사 + 주어 + 동사」 어순.",
+       "wrong_ex": "does it travel"
+      },
+      {
+       "n": 3,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "wave가 시작되는 대상이므로 과거분사 started.",
+       "wrong_ex": "starting"
+      },
+      {
+       "n": 4,
+       "point": "have + 목적어 + 현재분사",
+       "ox": "O",
+       "expl": "목적어 the crowd가 움직이는 주체이고 동작이 진행 중이므로 moving.",
+       "wrong_ex": "moved"
+      },
+      {
+       "n": 5,
+       "point": "Such + be동사 도치",
+       "ox": "O",
+       "expl": "Such가 문두에 오면 「Such + be동사 + 주어」로 도치한다. 주어는 the pull(단수).",
+       "wrong_ex": "Such are"
+      }
+     ]
+    },
+    {
+     "set": 122,
+     "title": "활주로의 매",
+     "passage": [
+      {
+       "t": "Many airports now hire bird experts "
+      },
+      {
+       "t": "to keep",
+       "n": 1
+      },
+      {
+       "t": " gulls away from the runways where planes take off every ninety seconds. A hawk flying above the grass makes the gulls "
+      },
+      {
+       "t": "leave",
+       "n": 2
+      },
+      {
+       "t": " on their own. Some airports object to "
+      },
+      {
+       "t": "use",
+       "n": 3
+      },
+      {
+       "t": " poison, which kills more birds than it saves and reaches the foxes that eat them. No gull "
+      },
+      {
+       "t": "has been seen",
+       "n": 4
+      },
+      {
+       "t": " near that runway since the hawks came. "
+      },
+      {
+       "t": "However careful",
+       "n": 5
+      },
+      {
+       "t": " the pilots are, one bird can still stop a flight."
+      }
+     ],
+     "tr": [
+      "많은 공항이 이제 90초마다 비행기가 이륙하는 활주로에서 갈매기를 쫓기 위해 새 전문가를 고용한다.",
+      "매 한 마리가 잔디 위를 날면 갈매기들은 알아서 떠난다.",
+      "어떤 공항은 독극물을 쓰는 데 반대하는데, 그것은 구하는 새보다 많은 새를 죽이고 그 새를 먹는 여우에게까지 퍼진다.",
+      "매가 온 뒤로 그 활주로 근처에서 갈매기는 한 마리도 목격되지 않았다.",
+      "조종사들이 아무리 조심해도 새 한 마리가 비행을 멈출 수 있다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "부정사 (목적)",
+       "ox": "O",
+       "expl": "'~하기 위해'를 나타내는 부사적 용법.",
+       "wrong_ex": "keeping"
+      },
+      {
+       "n": 2,
+       "point": "사역동사 make + 원형부정사",
+       "ox": "O",
+       "expl": "make의 목적격보어 자리이므로 동사원형.",
+       "wrong_ex": "to leave"
+      },
+      {
+       "n": 3,
+       "point": "전치사 to + 동명사",
+       "ox": "X",
+       "expl": "object to의 to는 전치사이므로 using으로 고친다.",
+       "fix": "using"
+      },
+      {
+       "n": 4,
+       "point": "현재완료 수동태",
+       "ox": "O",
+       "expl": "gull이 목격되는 대상이므로 has been seen.",
+       "wrong_ex": "has seen"
+      },
+      {
+       "n": 5,
+       "point": "However + 형용사어순",
+       "ox": "O",
+       "expl": "「However + 형용사 + 주어 + 동사」. are의 보어 자리이므로 형용사 careful.",
+       "wrong_ex": "However carefully"
+      }
+     ]
+    },
+    {
+     "set": 123,
+     "title": "주인을 잃은 가방",
+     "passage": [
+      {
+       "t": "A suitcase "
+      },
+      {
+       "t": "left",
+       "n": 1
+      },
+      {
+       "t": " alone for ninety days is sold, still closed, at an auction in a small Alabama town. Airlines say sorry for "
+      },
+      {
+       "t": "not have told",
+       "n": 2
+      },
+      {
+       "t": " the owners sooner. The building "
+      },
+      {
+       "t": "where",
+       "n": 3
+      },
+      {
+       "t": " the lost bags are opened and sorted fills most of that town's main street. Few travellers ever come for them in person, though insurance companies sometimes "
+      },
+      {
+       "t": "do",
+       "n": 4
+      },
+      {
+       "t": ". "
+      },
+      {
+       "t": "Had the tag held",
+       "n": 5
+      },
+      {
+       "t": " for one more flight, the suitcase would have flown home with its owner."
+      }
+     ],
+     "tr": [
+      "90일 동안 그대로 놓인 가방은 닫힌 채로 앨라배마의 작은 마을 경매장에서 팔린다.",
+      "항공사들은 주인에게 더 일찍 알리지 못한 것을 사과한다.",
+      "잃어버린 가방들을 열어 분류하는 그 건물은 그 마을 중심가의 대부분을 차지한다.",
+      "직접 찾으러 오는 여행객은 거의 없지만, 보험사는 가끔 찾아간다.",
+      "짐표가 한 번의 비행만 더 버텼더라면 그 가방은 주인과 함께 집으로 날아갔을 것이다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "suitcase가 남겨진 대상이므로 과거분사 left.",
+       "wrong_ex": "leaving"
+      },
+      {
+       "n": 2,
+       "point": "동명사의 완료형",
+       "ox": "X",
+       "expl": "전치사 for 뒤이고 사과보다 앞선 일이므로 not having told로 고친다.",
+       "fix": "not having told"
+      },
+      {
+       "n": 3,
+       "point": "관계부사 where",
+       "ox": "O",
+       "expl": "뒤에 완전한 절이 오고 선행사가 장소이므로 where.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 4,
+       "point": "대동사",
+       "ox": "O",
+       "expl": "앞의 claim them을 대신 받으므로 do.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 5,
+       "point": "가정법 도치 (Had)",
+       "ox": "O",
+       "expl": "If the tag had held에서 If가 생략되어 Had가 앞으로 나온 형태.",
+       "wrong_ex": "Had the tag been held"
+      }
+     ]
+    },
+    {
+     "set": 124,
+     "title": "세상 끝의 우체국",
+     "passage": [
+      {
+       "t": "The post office at the bottom of the world "
+      },
+      {
+       "t": "employs",
+       "n": 1
+      },
+      {
+       "t": " four people each summer, and all four sort the mail by hand. The workers, "
+      },
+      {
+       "t": "whose",
+       "n": 2
+      },
+      {
+       "t": " main job is counting penguins, also run the gift shop. Letters wait for months before they "
+      },
+      {
+       "t": "are carried",
+       "n": 3
+      },
+      {
+       "t": " home on the next ship. "
+      },
+      {
+       "t": "Cold as",
+       "n": 4
+      },
+      {
+       "t": " the work sounds, thousands of people apply for it every single year. Tourists find the long line of penguins "
+      },
+      {
+       "t": "amused",
+       "n": 5
+      },
+      {
+       "t": " rather than boring."
+      }
+     ],
+     "tr": [
+      "세상의 맨 아래에 있는 그 우체국은 여름마다 네 사람을 고용하고, 그 네 사람이 우편물을 손으로 분류한다.",
+      "주된 일이 펭귄을 세는 것인 그 직원들은 기념품 가게도 함께 운영한다.",
+      "편지들은 몇 달을 기다린 뒤에야 다음 배에 실려 집으로 간다.",
+      "그 일이 춥게 들리기는 하지만, 해마다 수천 명이 그 자리에 지원한다.",
+      "관광객들은 길게 이어진 펭귄 행렬이 지겹기보다 재미있다고 느낀다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "주어·동사 수 일치",
+       "ox": "O",
+       "expl": "주어는 The post office(단수)이고 at ~ world는 수식어구이므로 employs.",
+       "wrong_ex": "employ"
+      },
+      {
+       "n": 2,
+       "point": "소유격 관계대명사",
+       "ox": "O",
+       "expl": "뒤에 무관사 명사 main duty가 오므로 whose.",
+       "wrong_ex": "who"
+      },
+      {
+       "n": 3,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "letters가 실려 가는 대상이므로 are carried.",
+       "wrong_ex": "carry"
+      },
+      {
+       "n": 4,
+       "point": "양보 도치 (형용사 + as)",
+       "ox": "O",
+       "expl": "「형용사 + as + 주어 + 동사」로 '비록 ~이지만'. sounds의 보어이므로 형용사.",
+       "wrong_ex": "Coldly as"
+      },
+      {
+       "n": 5,
+       "point": "감정분사",
+       "ox": "X",
+       "expl": "행렬이 재미를 주는 쪽이므로 amusing으로 고친다.",
+       "fix": "amusing"
+      }
+     ]
+    }
+   ],
+   "id": "기본-31",
+   "pdf": true
+  },
+  {
+   "level": "기본",
+   "round": 32,
+   "sets": [
+    {
+     "set": 125,
+     "title": "지하철에서 생긴 종",
+     "passage": [
+      {
+       "t": "The London Underground is one of the few places that "
+      },
+      {
+       "t": "have",
+       "n": 1
+      },
+      {
+       "t": " made a new species. Mosquitoes that went down with the first tunnels "
+      },
+      {
+       "t": "have lived",
+       "n": 2
+      },
+      {
+       "t": " under the city ever since. "
+      },
+      {
+       "t": "Cut off",
+       "n": 3
+      },
+      {
+       "t": " from the birds above, they began to feed on rats and people. They "
+      },
+      {
+       "t": "need not to wait",
+       "n": 4
+      },
+      {
+       "t": " for summer, because the tunnels stay warm all year. It is now impossible "
+      },
+      {
+       "t": "to cross",
+       "n": 5
+      },
+      {
+       "t": " them with their relatives on the ground."
+      }
+     ],
+     "tr": [
+      "런던 지하철은 새로운 종이 생겨난 몇 안 되는 장소 중 하나다.",
+      "첫 터널과 함께 내려간 모기들은 그 뒤로 줄곧 도시 아래에서 살아왔다.",
+      "위쪽의 새들과 단절된 채, 그들은 쥐와 사람을 먹기 시작했다.",
+      "터널이 일 년 내내 따뜻하기 때문에 그들은 여름을 기다릴 필요가 없다.",
+      "이제는 그들을 지상의 친척들과 교배시키는 것이 불가능하다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "주어·동사 수 일치 (관계사절)",
+       "ox": "O",
+       "expl": "선행사가 the few places(복수)이므로 have.",
+       "wrong_ex": "has"
+      },
+      {
+       "n": 2,
+       "point": "현재완료",
+       "ox": "O",
+       "expl": "과거부터 지금까지 이어지는 일이고 live는 목적어를 갖지 않는 자동사이므로 have lived.",
+       "wrong_ex": "have been lived"
+      },
+      {
+       "n": 3,
+       "point": "분사구문 (수동)",
+       "ox": "O",
+       "expl": "모기가 단절된 대상이므로 과거분사 Cut of.",
+       "wrong_ex": "Cutting of"
+      },
+      {
+       "n": 4,
+       "point": "조동사 need",
+       "ox": "X",
+       "expl": "need가 조동사로 쓰여 부정문을 이루므로 need not wait으로 고 친다.",
+       "fix": "need not wait"
+      },
+      {
+       "n": 5,
+       "point": "가주어 it",
+       "ox": "O",
+       "expl": "It이 가주어, to cross 이하가 진주어.",
+       "wrong_ex": "crossing"
+      }
+     ]
+    },
+    {
+     "set": 126,
+     "title": "플라밍고가 분홍인 이유",
+     "passage": [
+      {
+       "t": "A baby flamingo "
+      },
+      {
+       "t": "is born",
+       "n": 1
+      },
+      {
+       "t": " grey and keeps that colour for two years. "
+      },
+      {
+       "t": "That",
+       "n": 2
+      },
+      {
+       "t": " gives the feathers their pink is a colour in the algae it eats. The salt lakes "
+      },
+      {
+       "t": "in which",
+       "n": 3
+      },
+      {
+       "t": " the birds eat would burn human skin in minutes. A wild group is "
+      },
+      {
+       "t": "far pinker",
+       "n": 4
+      },
+      {
+       "t": " than any group in a zoo, where keepers put the colour in the food. Standing on one leg, a flamingo "
+      },
+      {
+       "t": "loses",
+       "n": 5
+      },
+      {
+       "t": " less heat to the cold water."
+      }
+     ],
+     "tr": [
+      "아기 플라밍고는 회색으로 태어나 2년 동안 그 색을 유지한다.",
+      "깃털에 분홍색을 주는 것은 그들이 먹는 조류 속의 색소다.",
+      "그 새들이 먹이를 먹는 소금 호수는 몇 분 만에 사람의 피부를 태울 것이다.",
+      "야생 무리는 동물원의 어떤 무리보다 훨씬 분홍빛인데, 동물원에서는 사육사가 먹이에 그 색을 넣는다.",
+      "한 다리로 서 있으면 플라밍고는 차가운 물에 빼앗기는 열이 더 적다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태 (be born)",
+       "ox": "O",
+       "expl": "태어나는 일은 수동형으로 쓴다.",
+       "wrong_ex": "bears"
+      },
+      {
+       "n": 2,
+       "point": "관계대명사 what",
+       "ox": "X",
+       "expl": "선행사가 없고 절 전체가 주어 자리이므로 What으로 고친다.",
+       "fix": "What"
+      },
+      {
+       "n": 3,
+       "point": "전치사 + 관계대명사",
+       "ox": "O",
+       "expl": "feed in the lakes에서 전치사 in이 앞으로 나온 형태. 전치사 뒤에 는 that을 쓸 수 없다.",
+       "wrong_ex": "in that"
+      },
+      {
+       "n": 4,
+       "point": "비교급 강조",
+       "ox": "O",
+       "expl": "비교급을 강조하는 far. very는 비교급을 강조하지 못한다.",
+       "wrong_ex": "very pinker"
+      },
+      {
+       "n": 5,
+       "point": "본동사",
+       "ox": "O",
+       "expl": "분사구문 뒤에 오는 주절의 본동사 자리이므로 loses.",
+       "wrong_ex": "losing"
+      }
+     ]
+    },
+    {
+     "set": 127,
+     "title": "빗방울의 최고 속도",
+     "passage": [
+      {
+       "t": "If the air did not push back, a falling drop "
+      },
+      {
+       "t": "would reach",
+       "n": 1
+      },
+      {
+       "t": " the speed of a bullet. The force of the air moving up around a drop "
+      },
+      {
+       "t": "balances",
+       "n": 2
+      },
+      {
+       "t": " its weight in a few seconds. "
+      },
+      {
+       "t": "Flattening",
+       "n": 3
+      },
+      {
+       "t": " as it falls, a big drop looks nothing like the teardrop we draw. That is "
+      },
+      {
+       "t": "why",
+       "n": 4
+      },
+      {
+       "t": " rain only makes you wet instead of hurting you. Scientists have long enjoyed "
+      },
+      {
+       "t": "to measure",
+       "n": 5
+      },
+      {
+       "t": " the exact limit, which is about thirty kilometres an hour."
+      }
+     ],
+     "tr": [
+      "공기가 밀어내지 않는다면 떨어지는 물방울은 총알의 속도에 이를 것이다.",
+      "물방울 주위로 올라오는 공기의 힘이 몇 초 안에 그 무게와 균형을 이룬다.",
+      "떨어지면서 납작해지기 때문에 큰 물방울은 우리가 그리는 눈물 모양과 전혀 닮지 않았다.",
+      "그래서 비는 사람을 다치게 하는 대신 젖게만 한다.",
+      "과학자들은 그 정확한 한계를 측정하는 일을 오래 즐겨 왔는데, 시속 약 30킬로미터다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "가정법 과거 (주절 조동사)",
+       "ox": "O",
+       "expl": "현재 사실의 반대를 가정하므로 「would + 동사원형」.",
+       "wrong_ex": "would have reached"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치",
+       "ox": "O",
+       "expl": "주어는 The force(단수)이고 of ~ drop은 수식어구이므로 balances.",
+       "wrong_ex": "balance"
+      },
+      {
+       "n": 3,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "물방울이 납작해지는 주체이므로 능동의 Flattening.",
+       "wrong_ex": "Flattened"
+      },
+      {
+       "n": 4,
+       "point": "관계부사 why",
+       "ox": "O",
+       "expl": "That is 뒤에서 이유를 이끄는 관계부사. 선행사 the reason이 생략된 형태.",
+       "wrong_ex": "because"
+      },
+      {
+       "n": 5,
+       "point": "동명사 목적어",
+       "ox": "X",
+       "expl": "enjoy는 동명사를 목적어로 취하므로 measuring으로 고친다.",
+       "fix": "measuring"
+      }
+     ]
+    },
+    {
+     "set": 128,
+     "title": "자전거를 삼키는 탑",
+     "passage": [
+      {
+       "t": "A tower "
+      },
+      {
+       "t": "buried",
+       "n": 1
+      },
+      {
+       "t": " under a Tokyo square takes a bicycle in eight seconds. A robot arm that "
+      },
+      {
+       "t": "grips",
+       "n": 2
+      },
+      {
+       "t": " the front wheel puts it into a hole eleven metres deep. The arm works "
+      },
+      {
+       "t": "quick",
+       "n": 3
+      },
+      {
+       "t": " enough to clear a line of fifty riders before the first train. The hole is closed "
+      },
+      {
+       "t": "so that",
+       "n": 4
+      },
+      {
+       "t": " rain and thieves never reach the bikes. A second tower "
+      },
+      {
+       "t": "is being dug",
+       "n": 5
+      },
+      {
+       "t": " next to the station this winter."
+      }
+     ],
+     "tr": [
+      "도쿄의 한 광장 아래 묻힌 탑은 자전거 한 대를 8초 만에 받아들인다.",
+      "앞바퀴를 붙잡는 로봇 팔이 그것을 11미터 깊이의 구멍으로 넣는다.",
+      "그 팔은 첫 전철이 오기 전에 쉰 명의 줄을 처리할 만큼 빠르게 움직인다.",
+      "그 구멍은 비와 도둑이 자전거에 닿지 못하도록 닫혀 있다.",
+      "올겨울 역 옆에서 두 번째 탑이 파이고 있다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "tower가 묻힌 대상이므로 과거분사 buried.",
+       "wrong_ex": "burying"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (관계사절)",
+       "ox": "O",
+       "expl": "선행사가 A robot arm(단수)이므로 grips.",
+       "wrong_ex": "grip"
+      },
+      {
+       "n": 3,
+       "point": "부사",
+       "ox": "X",
+       "expl": "동사 works를 수식하므로 quickly로 고친다.",
+       "fix": "quickly"
+      },
+      {
+       "n": 4,
+       "point": "접속사 so that",
+       "ox": "O",
+       "expl": "'~하도록'의 목적을 나타내는 접속사. 뒤에 절이 온다.",
+       "wrong_ex": "so as"
+      },
+      {
+       "n": 5,
+       "point": "진행형 수동태",
+       "ox": "O",
+       "expl": "탑이 파이는 대상이고 지금 진행 중이므로 is being dug.",
+       "wrong_ex": "is digging"
+      }
+     ]
+    }
+   ],
+   "id": "기본-32",
+   "pdf": true
+  },
+  {
+   "level": "기본",
+   "round": 33,
+   "sets": [
+    {
+     "set": 129,
+     "title": "경기 사이에 얼음을 깎는 이유",
+     "passage": [
+      {
+       "t": "Many a skater "
+      },
+      {
+       "t": "have",
+       "n": 1
+      },
+      {
+       "t": " wondered why the ice is cleaned between periods. A machine called a Zamboni cuts off the top layer, "
+      },
+      {
+       "t": "spreading",
+       "n": 2
+      },
+      {
+       "t": " hot water behind it as it moves. Hot water freezes "
+      },
+      {
+       "t": "more smoothly",
+       "n": 3
+      },
+      {
+       "t": " than cold water does, because it holds less air. A "
+      },
+      {
+       "t": "ten-minute",
+       "n": 4
+      },
+      {
+       "t": " break is long enough for the new ice to become hard. Rinks "
+      },
+      {
+       "t": "have used",
+       "n": 5
+      },
+      {
+       "t": " the same design since an American inventor built the first one in 1949."
+      }
+     ],
+     "tr": [
+      "많은 스케이터가 왜 피리어드 사이에 얼음을 청소하는지 궁금해했다.",
+      "잠보니라고 불리는 기계가 맨 윗층을 깎아 내면서 지나간 자리에 뜨거운 물을 뿌린다.",
+      "뜨거운 물은 공기를 덜 머금고 있어서 찬물보다 더 매끄럽게 언다.",
+      "10분의 휴식이면 새 얼음이 단단해지기에 충분하다.",
+      "1949년 한 미국 발명가가 첫 기계를 만든 이후로 링크들은 같은 설계를 써 왔다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "Many a + 단수 수일치",
+       "ox": "X",
+       "expl": "「Many a + 단수명사」는 뜻이 복수여도 단수 취급하므로 has로 고친다.",
+       "fix": "has"
+      },
+      {
+       "n": 2,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "기계가 물을 뿌리는 주체이므로 능동의 spreading.",
+       "wrong_ex": "spread"
+      },
+      {
+       "n": 3,
+       "point": "부사의 비교급",
+       "ox": "O",
+       "expl": "동사 freezes를 수식하므로 부사의 비교급 more smoothly.",
+       "wrong_ex": "more smooth"
+      },
+      {
+       "n": 4,
+       "point": "복합형용사 (수사 + 단위)",
+       "ox": "O",
+       "expl": "명사를 앞에서 수식하는 복합형용사에서는 단위를 단수로 쓴다.",
+       "wrong_ex": "ten-minutes"
+      },
+      {
+       "n": 5,
+       "point": "현재완료",
+       "ox": "O",
+       "expl": "과거부터 지금까지 이어지는 일이고 뒤에 목적어가 있으므로 능동의 have used.",
+       "wrong_ex": "have been used"
+      }
+     ]
+    },
+    {
+     "set": 130,
+     "title": "세상의 바나나가 모두 같은 이유",
+     "passage": [
+      {
+       "t": "Almost every banana in a European shop "
+      },
+      {
+       "t": "is",
+       "n": 1
+      },
+      {
+       "t": " a Cavendish, a single clone grown everywhere. The plants are "
+      },
+      {
+       "t": "grown",
+       "n": 2
+      },
+      {
+       "t": " from cuttings, so each tree is a copy of the last one. "
+      },
+      {
+       "t": "Since",
+       "n": 3
+      },
+      {
+       "t": " every plant is the same, one fungus can reach all of them at once. The industry cannot protect "
+      },
+      {
+       "t": "them",
+       "n": 4
+      },
+      {
+       "t": " against the disease now spreading across Asia. If the fungus reaches South America, shops "
+      },
+      {
+       "t": "will have",
+       "n": 5
+      },
+      {
+       "t": " to sell a different banana."
+      }
+     ],
+     "tr": [
+      "유럽 상점의 거의 모든 바나나는 캐번디시인데, 어디서나 재배되는 단일 클론이다.",
+      "그 나무들은 꺾꽂이로 길러지기 때문에 모든 나무가 바로 앞 나무의 복제본이다.",
+      "모든 나무가 똑같기 때문에 곰팡이 하나가 그것들 전부에 한꺼번에 닿을 수 있다.",
+      "업계는 지금 아시아 전역으로 퍼지는 그 병으로부터 스스로를 지키지 못한다.",
+      "그 곰팡이가 남아메리카에 닿으면 가게들은 다른 바나나를 팔아야 할 것이다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "주어·동사 수 일치 (every)",
+       "ox": "O",
+       "expl": "「every + 단수명사」는 단수 취급한다.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "식물이 길러지는 대상이므로 are grown.",
+       "wrong_ex": "growing"
+      },
+      {
+       "n": 3,
+       "point": "접속사 since (이유)",
+       "ox": "O",
+       "expl": "뒤에 절이 오므로 접속사. because of는 구를 이끈다.",
+       "wrong_ex": "Because of"
+      },
+      {
+       "n": 4,
+       "point": "재귀대명사",
+       "ox": "X",
+       "expl": "보호하는 주체와 보호받는 대상이 모두 The industry이므로 itself 로 고친다.",
+       "fix": "itself"
+      },
+      {
+       "n": 5,
+       "point": "조건절과 주절의 시제",
+       "ox": "O",
+       "expl": "조건 부사절에서는 현재가 미래를 대신하고, 주절에는 will을 쓴다.",
+       "wrong_ex": "would have"
+      }
+     ]
+    },
+    {
+     "set": 131,
+     "title": "벤치에 붙은 이름표",
+     "passage": [
+      {
+       "t": "City councils "
+      },
+      {
+       "t": "have been selling",
+       "n": 1
+      },
+      {
+       "t": " bench plaques in public parks since the 1970s, and the waiting lists keep growing. The bench "
+      },
+      {
+       "t": "where",
+       "n": 2
+      },
+      {
+       "t": " one family chose looks out at the water at the end of the pier. A plaque "
+      },
+      {
+       "t": "screwed",
+       "n": 3
+      },
+      {
+       "t": " to the back of the bench lasts about twenty years in salty air. Some benches carry one name, "
+      },
+      {
+       "t": "others",
+       "n": 4
+      },
+      {
+       "t": " carry three generations of one family. Many families "
+      },
+      {
+       "t": "must have waited",
+       "n": 5
+      },
+      {
+       "t": " years for a seat by the sea."
+      }
+     ],
+     "tr": [
+      "시의회는 1970년대부터 공원 벤치의 명패를 팔아 왔고, 대기자 명단은 계속 늘고 있다.",
+      "한 가족이 고른 그 벤치는 부두 끝에서 바다를 바라본다.",
+      "벤치 등받이에 나사로 고정된 명패는 소금기 있는 공기 속에서 약 20년을 간다.",
+      "어떤 벤치에는 이름이 하나 적혀 있고, 어떤 벤치에는 한 가족의 삼 대가 적혀 있다.",
+      "많은 가족이 바다 옆 자리를 얻으려고 몇 년을 기다렸음이 틀림없다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "현재완료진행",
+       "ox": "O",
+       "expl": "1970년대부터 지금까지 계속되는 일이므로 have been selling.",
+       "wrong_ex": "have been sold"
+      },
+      {
+       "n": 2,
+       "point": "관계부사 / 관계대명사",
+       "ox": "X",
+       "expl": "chose의 목적어가 빠진 불완전한 절이므로 that(which)으로 고친다.",
+       "fix": "that"
+      },
+      {
+       "n": 3,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "명패가 고정된 대상이므로 과거분사 screwed.",
+       "wrong_ex": "screwing"
+      },
+      {
+       "n": 4,
+       "point": "부정대명사 others",
+       "ox": "O",
+       "expl": "「Some ~, others ~」로 정해지지 않은 나머지 일부를 가리킨다.",
+       "wrong_ex": "another"
+      },
+      {
+       "n": 5,
+       "point": "조동사 + 완료시제",
+       "ox": "O",
+       "expl": "과거의 일에 대한 강한 추측이므로 「must have + p.p.」.",
+       "wrong_ex": "must wait"
+      }
+     ]
+    },
+    {
+     "set": 132,
+     "title": "바다에 내리는 눈",
+     "passage": [
+      {
+       "t": "Falling",
+       "n": 1
+      },
+      {
+       "t": " slowly through the dark, marine snow carries food to the deepest animals. What looks like snow "
+      },
+      {
+       "t": "is",
+       "n": 2
+      },
+      {
+       "t": " mostly dead plankton, shells and waste from the sunny water above. Scientists put traps down "
+      },
+      {
+       "t": "to catch",
+       "n": 3
+      },
+      {
+       "t": " the pieces before they land on the sea floor. "
+      },
+      {
+       "t": "While",
+       "n": 4
+      },
+      {
+       "t": " a storm can move the surface for days, the snowfall below never stops. This quiet rain feeds more animals than "
+      },
+      {
+       "t": "any other food sources",
+       "n": 5
+      },
+      {
+       "t": " in the deep ocean."
+      }
+     ],
+     "tr": [
+      "어둠 속을 천천히 떨어지며 바다눈은 가장 깊은 곳의 동물들에게 먹이를 나른다.",
+      "눈처럼 보이는 것은 대부분 죽은 플랑크톤과 껍데기, 그리고 햇빛이 닿는 위쪽 바다에서 나온 찌꺼기다.",
+      "과학자들은 그 조각들이 해저에 내려앉기 전에 붙잡으려고 덫을 내려 둔다.",
+      "폭풍이 며칠 동안 수면을 흔들 수는 있어도, 그 아래에 내리는 눈은 결코 그치지 않는다.",
+      "이 조용한 비는 깊은 바다의 다른 어떤 먹이원보다 더 많은 동물을 먹여 살린다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "바다눈이 떨어지는 주체이므로 능동의 Falling.",
+       "wrong_ex": "Fallen"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (명사절 주어)",
+       "ox": "O",
+       "expl": "What이 이끄는 명사절이 주어이므로 단수 취급.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 3,
+       "point": "부정사 (목적)",
+       "ox": "O",
+       "expl": "'~하기 위해'를 나타내는 부사적 용법.",
+       "wrong_ex": "catching"
+      },
+      {
+       "n": 4,
+       "point": "접속사 while",
+       "ox": "O",
+       "expl": "뒤에 절이 오고 대조를 나타내는 접속사. during은 전치사다.",
+       "wrong_ex": "During"
+      },
+      {
+       "n": 5,
+       "point": "비교급 + than any other",
+       "ox": "X",
+       "expl": "「than any other + 단수명사」이므로 any other food source 로 고친다.",
+       "fix": "any other food source"
+      }
+     ]
+    }
+   ],
+   "id": "기본-33",
+   "pdf": true
+  },
+  {
+   "level": "기본",
+   "round": 34,
+   "sets": [
+    {
+     "set": 133,
+     "title": "지폐 속의 금속 띠",
+     "passage": [
+      {
+       "t": "A thin metal strip "
+      },
+      {
+       "t": "woven",
+       "n": 1
+      },
+      {
+       "t": " into the paper shines green under an ultraviolet lamp. The number of fake notes found each year "
+      },
+      {
+       "t": "has fallen",
+       "n": 2
+      },
+      {
+       "t": " by half since the strip appeared. "
+      },
+      {
+       "t": "Despite",
+       "n": 3
+      },
+      {
+       "t": " the strip is thinner than a hair, it survives a washing machine and a hot iron. It is made "
+      },
+      {
+       "t": "to be read",
+       "n": 4
+      },
+      {
+       "t": " by a cash machine rather than by a tired shop worker. Without it, forgers "
+      },
+      {
+       "t": "would have copied",
+       "n": 5
+      },
+      {
+       "t": " the design in a few months."
+      }
+     ],
+     "tr": [
+      "종이에 짜 넣은 얇은 금속 띠는 자외선 램프 아래에서 초록빛을 낸다.",
+      "그 띠가 등장한 이후로 해마다 발견되는 위조지폐의 수가 절반으로 줄었다.",
+      "그 띠는 머리카락보다 얇지만 세탁기와 뜨거운 다리미를 견뎌 낸다.",
+      "그것은 지친 가게 직원이 아니라 현금인출기가 읽도록 만들어졌다.",
+      "그것이 없었다면 위조범들은 몇 달 만에 그 디자인을 베꼈을 것이다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "띠가 짜 넣어진 대상이므로 과거분사 woven.",
+       "wrong_ex": "weaving"
+      },
+      {
+       "n": 2,
+       "point": "The number of 수일치",
+       "ox": "O",
+       "expl": "「the number of + 복수명사」는 '~의 수'로 단수 취급한다.",
+       "wrong_ex": "have fallen"
+      },
+      {
+       "n": 3,
+       "point": "접속사 / 전치사",
+       "ox": "X",
+       "expl": "뒤에 절이 오므로 전치사 Despite가 아니라 접속사 Although로 고 친다.",
+       "fix": "Although"
+      },
+      {
+       "n": 4,
+       "point": "부정사의 수동형",
+       "ox": "O",
+       "expl": "띠가 읽히는 대상이므로 to be read.",
+       "wrong_ex": "to read"
+      },
+      {
+       "n": 5,
+       "point": "조동사 + 완료시제",
+       "ox": "O",
+       "expl": "Without은 가정법을 이끌고 과거 사실의 반대이므로 「would have + p.p.」.",
+       "wrong_ex": "would copy"
+      }
+     ]
+    },
+    {
+     "set": 134,
+     "title": "코끼리가 점프하지 못하는 이유",
+     "passage": [
+      {
+       "t": "A cat leaves the ground when it runs, and so "
+      },
+      {
+       "t": "are",
+       "n": 1
+      },
+      {
+       "t": " most other four-legged animals. An elephant never does: its legs are "
+      },
+      {
+       "t": "built",
+       "n": 2
+      },
+      {
+       "t": " like columns and its knees cannot bend far enough. Most of its weight "
+      },
+      {
+       "t": "rests",
+       "n": 3
+      },
+      {
+       "t": " on bone rather than on muscle. A six-tonne body even avoids "
+      },
+      {
+       "t": "running",
+       "n": 4
+      },
+      {
+       "t": " in the real sense, because one foot always stays on the ground. "
+      },
+      {
+       "t": "Nor can",
+       "n": 5
+      },
+      {
+       "t": " a rhino jump, and for the same reason."
+      }
+     ],
+     "tr": [
+      "고양이는 달릴 때 땅에서 발을 떼고, 다른 네발짐승 대부분도 그렇다.",
+      "코끼리는 결코 그러지 못한다. 다리가 기둥처럼 만들어져 있어 무릎이 충분히 구부러지지 않기 때문이다.",
+      "몸무게의 대부분은 근육이 아니라 뼈에 실린다.",
+      "6톤짜리 몸은 진짜 의미의 달리기조차 피하는데, 한쪽 발은 늘 땅에 붙어 있기 때문이다.",
+      "코뿔소도 점프하지 못하는데, 같은 이유에서다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "so + 대동사 도치",
+       "ox": "X",
+       "expl": "앞의 leaves를 대신 받는 자리이므로 so do most로 고친다.",
+       "fix": "so do"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "다리가 만들어진 대상이므로 과거분사 built.",
+       "wrong_ex": "building"
+      },
+      {
+       "n": 3,
+       "point": "부분표현 수일치",
+       "ox": "O",
+       "expl": "「Most of + 단수명사(weight)」이므로 단수 동사 rests.",
+       "wrong_ex": "rest"
+      },
+      {
+       "n": 4,
+       "point": "동명사 목적어",
+       "ox": "O",
+       "expl": "avoid는 동명사를 목적어로 취한다.",
+       "wrong_ex": "to run"
+      },
+      {
+       "n": 5,
+       "point": "Nor 도치",
+       "ox": "O",
+       "expl": "부정의 Nor가 문두에 오면 조동사와 주어를 도치한다.",
+       "wrong_ex": "Nor a rhino can"
+      }
+     ]
+    },
+    {
+     "set": 135,
+     "title": "노래하는 모래언덕",
+     "passage": [
+      {
+       "t": ""
+      },
+      {
+       "t": "Sliding",
+       "n": 1
+      },
+      {
+       "t": " down a steep face, dry sand can sound like a cello behind a wall. A dune "
+      },
+      {
+       "t": "whose",
+       "n": 2
+      },
+      {
+       "t": " grains are all about the same size sings the clearest note. Travellers "
+      },
+      {
+       "t": "have described",
+       "n": 3
+      },
+      {
+       "t": " the sound since the ninth century, and some of them said ghosts made it. The dune stays silent "
+      },
+      {
+       "t": "unless",
+       "n": 4
+      },
+      {
+       "t": " the surface is completely dry. It is the size of the grains "
+      },
+      {
+       "t": "what",
+       "n": 5
+      },
+      {
+       "t": " decides the pitch, not the height of the dune."
+      }
+     ],
+     "tr": [
+      "가파른 면을 미끄러져 내려갈 때 마른 모래는 벽 뒤의 첼로 같은 소리를 낼 수 있다.",
+      "알갱이 크기가 모두 비슷한 모래언덕이 가장 맑은 음을 낸다.",
+      "9세기부터 여행자들이 그 소리를 기록해 왔고, 그중 일부는 유령이 내는 소리라고 말했다.",
+      "표면이 완전히 마르지 않으면 모래언덕은 소리를 내지 않는다.",
+      "음높이를 결정하는 것은 모래언덕의 높이가 아니라 알갱이의 크기다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "모래가 미끄러져 내려가는 주체이므로 능동의 Sliding.",
+       "wrong_ex": "Slid"
+      },
+      {
+       "n": 2,
+       "point": "소유격 관계대명사",
+       "ox": "O",
+       "expl": "뒤에 무관사 명사 grains가 오므로 whose.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 3,
+       "point": "현재완료",
+       "ox": "O",
+       "expl": "9세기부터 지금까지 이어지는 일이고 뒤에 목적어가 있으므로 능동.",
+       "wrong_ex": "have been described"
+      },
+      {
+       "n": 4,
+       "point": "접속사 unless",
+       "ox": "O",
+       "expl": "'~하지 않는 한'. 뒤에 절이 온다.",
+       "wrong_ex": "without"
+      },
+      {
+       "n": 5,
+       "point": "It ~ that 강조구문",
+       "ox": "X",
+       "expl": "강조구문의 연결어는 that이므로 what을 that으로 고친다.",
+       "fix": "that"
+      }
+     ]
+    },
+    {
+     "set": 136,
+     "title": "최초의 횡단보도",
+     "passage": [
+      {
+       "t": "The first zebra crossing "
+      },
+      {
+       "t": "was painted",
+       "n": 1
+      },
+      {
+       "t": " in the town of Slough in 1951. Nobody knew how "
+      },
+      {
+       "t": "should drivers behave",
+       "n": 2
+      },
+      {
+       "t": " at the new black and white lines, and the first week brought three near accidents. The council painted the stripes, put up a flashing light and "
+      },
+      {
+       "t": "told",
+       "n": 3
+      },
+      {
+       "t": " the newspapers nothing. 1951 was the year "
+      },
+      {
+       "t": "when",
+       "n": 4
+      },
+      {
+       "t": " Britain decided that walkers came first. "
+      },
+      {
+       "t": "There are",
+       "n": 5
+      },
+      {
+       "t": " now about seven thousand of them in London alone."
+      }
+     ],
+     "tr": [
+      "최초의 얼룩말 횡단보도는 1951년 슬라우라는 마을에 그려졌다.",
+      "새로 생긴 흑백 줄무늬에서 운전자가 어떻게 행동해야 하는지 아무도 몰랐고, 첫 주에만 아슬아슬한 사고가 세 번 있었다.",
+      "의회는 줄무늬를 칠하고 점멸등을 세웠을 뿐 신문에는 아무 말도 하지 않았다.",
+      "1951년은 영국이 보행자가 먼저라고 결정한 해였다.",
+      "지금은 런던에만 약 7천 개가 있다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태 (과거)",
+       "ox": "O",
+       "expl": "횡단보도가 그려진 대상이므로 was painted.",
+       "wrong_ex": "painted"
+      },
+      {
+       "n": 2,
+       "point": "간접의문문 어순",
+       "ox": "X",
+       "expl": "knew의 목적어가 되는 의문사절이므로 「의문사 + 주어 + 동사」 어순으로 고친다.",
+       "fix": "drivers should behave"
+      },
+      {
+       "n": 3,
+       "point": "병렬 구조",
+       "ox": "O",
+       "expl": "painted, installed와 and로 이어지므로 과거시제 told.",
+       "wrong_ex": "telling"
+      },
+      {
+       "n": 4,
+       "point": "관계부사 when",
+       "ox": "O",
+       "expl": "선행사가 the year이고 뒤에 완전한 절이 오므로 when.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 5,
+       "point": "There + be 수일치",
+       "ox": "O",
+       "expl": "뒤의 주어가 복수(seven thousand)이므로 There are.",
+       "wrong_ex": "There is"
+      }
+     ]
+    }
+   ],
+   "id": "기본-34",
+   "pdf": true
+  },
+  {
+   "level": "기본",
+   "round": 35,
+   "sets": [
+    {
+     "set": 137,
+     "title": "자판기가 가짜 동전을 걸러내는 법",
+     "passage": [
+      {
+       "t": "A coin "
+      },
+      {
+       "t": "dropped",
+       "n": 1
+      },
+      {
+       "t": " into the slot rolls past three sensors in less than a second. What the machine measures "
+      },
+      {
+       "t": "is",
+       "n": 2
+      },
+      {
+       "t": " weight, thickness and the way the metal answers a magnet. The sensors decide "
+      },
+      {
+       "t": "whether",
+       "n": 3
+      },
+      {
+       "t": " the coin is real before it reaches the tray. It is almost impossible "
+      },
+      {
+       "t": "of a forger",
+       "n": 4
+      },
+      {
+       "t": " to match all three numbers at once. The newest machines refuse even the best fake "
+      },
+      {
+       "t": "ever made",
+       "n": 5
+      },
+      {
+       "t": " in a small back-street workshop."
+      }
+     ],
+     "tr": [
+      "투입구에 떨어진 동전은 1초도 안 되어 세 개의 센서를 지나 굴러간다.",
+      "기계가 재는 것은 무게와 두께, 그리고 금속이 자석에 반응하는 방식이다.",
+      "센서들은 동전이 받침대에 닿기 전에 그것이 진짜인지를 판단한다.",
+      "위조범이 세 가지 수치를 한꺼번에 맞추기란 거의 불가능하다.",
+      "최신 기계는 작은 뒷골목 공방에서 만들어진 가장 잘 만든 가짜조차 거부한다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "동전이 떨어뜨려진 대상이므로 과거분사 dropped.",
+       "wrong_ex": "dropping"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (명사절 주어)",
+       "ox": "O",
+       "expl": "What이 이끄는 명사절이 주어이므로 단수 취급.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 3,
+       "point": "명사절 접속사 whether",
+       "ox": "O",
+       "expl": "decide의 목적어로 '~인지'를 뜻하는 명사절을 이끈다.",
+       "wrong_ex": "that"
+      },
+      {
+       "n": 4,
+       "point": "부정사의 의미상 주어",
+       "ox": "X",
+       "expl": "성질을 나타내는 형용사가 아니므로 for a forger로 고친다.",
+       "fix": "for a forger"
+      },
+      {
+       "n": 5,
+       "point": "최상급 + 분사",
+       "ox": "O",
+       "expl": "fake를 뒤에서 수식하는 과거분사. '지금까지 만들어진 중 가장 ~ 한'.",
+       "wrong_ex": "ever making"
+      }
+     ]
+    },
+    {
+     "set": 138,
+     "title": "눈 온 날이 조용한 이유",
+     "passage": [
+      {
+       "t": "The air "
+      },
+      {
+       "t": "remains quietly",
+       "n": 1
+      },
+      {
+       "t": " for hours after heavy snow, as if someone had covered the street with cloth. Falling flakes trap air between them, "
+      },
+      {
+       "t": "leaving",
+       "n": 2
+      },
+      {
+       "t": " a layer full of tiny holes, each one a trap. The holes swallow sound waves, "
+      },
+      {
+       "t": "which",
+       "n": 3
+      },
+      {
+       "t": " would otherwise bounce off the hard ground. "
+      },
+      {
+       "t": "The deeper",
+       "n": 4
+      },
+      {
+       "t": " the snow lies, the softer the traffic sounds. By morning the surface "
+      },
+      {
+       "t": "has been pressed",
+       "n": 5
+      },
+      {
+       "t": " flat by tyres, and the quiet is gone."
+      }
+     ],
+     "tr": [
+      "폭설이 내린 뒤 몇 시간 동안 공기는 고요한데, 마치 누군가 거리를 천으로 덮어 둔 것 같다.",
+      "떨어지는 눈송이들은 그 사이에 공기를 가두어, 구멍 하나하나가 덫인 층을 남긴다.",
+      "그 구멍들이 음파를 삼키는데, 그러지 않았다면 음파는 단단한 바닥에 부딪혀 되튀었을 것이다.",
+      "눈이 깊이 쌓일수록 차 소리는 더 부드러워진다.",
+      "아침이 되면 표면은 타이어에 눌려 평평해지고, 그 고요함은 사라진다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "보어 자리의 형용사",
+       "ox": "X",
+       "expl": "remain의 보어 자리이므로 형용사 quiet로 고친다.",
+       "fix": "quiet"
+      },
+      {
+       "n": 2,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "눈송이들이 남기는 주체이므로 능동의 leaving.",
+       "wrong_ex": "left"
+      },
+      {
+       "n": 3,
+       "point": "계속적 용법 관계대명사",
+       "ox": "O",
+       "expl": "앞의 sound waves를 보충 설명하는 which. that은 계속적 용법에 쓸 수 없다.",
+       "wrong_ex": "that"
+      },
+      {
+       "n": 4,
+       "point": "the 비교급, the 비교급",
+       "ox": "O",
+       "expl": "'~할수록 더 …하다'. 비교급 앞에 the를 쓴다.",
+       "wrong_ex": "Deeper"
+      },
+      {
+       "n": 5,
+       "point": "현재완료 수동태",
+       "ox": "O",
+       "expl": "표면이 눌리는 대상이므로 has been pressed.",
+       "wrong_ex": "has pressed"
+      }
+     ]
+    },
+    {
+     "set": 139,
+     "title": "기내식이 싱거운 이유",
+     "passage": [
+      {
+       "t": "The air in a plane at cruising height "
+      },
+      {
+       "t": "holds",
+       "n": 1
+      },
+      {
+       "t": " less water than the air above a desert. A nose "
+      },
+      {
+       "t": "dried",
+       "n": 2
+      },
+      {
+       "t": " by that air loses about a third of its sense of smell. Cooks therefore add more salt, more lemon and "
+      },
+      {
+       "t": "using",
+       "n": 3
+      },
+      {
+       "t": " stronger herbs than they would on the ground. "
+      },
+      {
+       "t": "It is",
+       "n": 4
+      },
+      {
+       "t": " the dry air, not the height itself, that dulls the tongue. Only in the air "
+      },
+      {
+       "t": "does tomato juice taste",
+       "n": 5
+      },
+      {
+       "t": " right to many passengers."
+      }
+     ],
+     "tr": [
+      "순항 고도의 비행기 안 공기는 사막 위의 공기보다 수분을 덜 머금고 있다.",
+      "그 공기에 마른 코는 후각의 약 3분의 1을 잃는다.",
+      "그래서 요리사들은 지상에서보다 소금을 더 넣고 레몬을 더하며 향이 강한 허브를 쓴다.",
+      "혀를 둔하게 만드는 것은 높이 자체가 아니라 건조한 공기다.",
+      "많은 승객에게 토마토 주스는 비행 중에만 제맛이 난다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "주어·동사 수 일치",
+       "ox": "O",
+       "expl": "주어는 The air(단수)이고 in ~ height는 수식어구이므로 holds.",
+       "wrong_ex": "hold"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "코가 말려지는 대상이므로 과거분사 dried.",
+       "wrong_ex": "drying"
+      },
+      {
+       "n": 3,
+       "point": "병렬 구조",
+       "ox": "X",
+       "expl": "add의 목적어가 and로 이어지는 구조이므로 use stronger herbs 로 고친다.",
+       "fix": "use"
+      },
+      {
+       "n": 4,
+       "point": "It ~ that 강조구문",
+       "ox": "O",
+       "expl": "the dryness를 강조하는 「It is ~ that」 구문.",
+       "wrong_ex": "There is"
+      },
+      {
+       "n": 5,
+       "point": "Only + 부사구 도치",
+       "ox": "O",
+       "expl": "Only가 이끄는 부사구가 문두에 오면 조동사와 주어를 도치한다.",
+       "wrong_ex": "tomato juice tastes"
+      }
+     ]
+    },
+    {
+     "set": 140,
+     "title": "고양이가 떨어져도 서는 법",
+     "passage": [
+      {
+       "t": ""
+      },
+      {
+       "t": "Turning",
+       "n": 1
+      },
+      {
+       "t": " its front half one way and its back half the other, a cat rights itself in half a second. The reflex "
+      },
+      {
+       "t": "that",
+       "n": 2
+      },
+      {
+       "t": " vets call the righting response appears at about four weeks old. A fall from the fifth floor is often "
+      },
+      {
+       "t": "less dangerous",
+       "n": 3
+      },
+      {
+       "t": " than a fall from the second. If the drop "
+      },
+      {
+       "t": "had been",
+       "n": 4
+      },
+      {
+       "t": " shorter, the animal would have landed with stiff legs instead of an open body. A cat's bones are also lighter than "
+      },
+      {
+       "t": "a dog",
+       "n": 5
+      },
+      {
+       "t": ", which helps on landing."
+      }
+     ],
+     "tr": [
+      "앞쪽 몸을 한 방향으로, 뒤쪽 몸을 반대 방향으로 비틀며 고양이는 0.5초 만에 자세를 바로잡는다.",
+      "수의사들이 '바로잡기 반사'라고 부르는 그 반사는 생후 4주쯤에 나타난다.",
+      "5층에서의 추락이 2층에서의 추락보다 덜 위험한 경우가 많다.",
+      "떨어지는 거리가 더 짧았다면 그 동물은 몸을 펴지 못하고 다리를 뻣뻣하게 편 채 착지했을 것이다.",
+      "고양이의 뼈는 개의 뼈보다 가볍기도 한데, 이것이 착지에 도움이 된다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "고양이가 비트는 주체이므로 능동의 Turning.",
+       "wrong_ex": "Turned"
+      },
+      {
+       "n": 2,
+       "point": "목적격 관계대명사",
+       "ox": "O",
+       "expl": "call의 목적어가 빠진 자리이고 선행사가 있으므로 that.",
+       "wrong_ex": "what"
+      },
+      {
+       "n": 3,
+       "point": "비교급",
+       "ox": "O",
+       "expl": "'덜 ~한'을 나타내는 less + 원급 + than.",
+       "wrong_ex": "least dangerous"
+      },
+      {
+       "n": 4,
+       "point": "가정법 시제 (if절)",
+       "ox": "O",
+       "expl": "과거 사실의 반대를 가정하므로 if절에 had been.",
+       "wrong_ex": "was"
+      },
+      {
+       "n": 5,
+       "point": "비교 대상의 일치",
+       "ox": "X",
+       "expl": "고양이의 뼈와 비교되는 것은 개의 뼈이므로 those of a dog로 고 친다.",
+       "fix": "those of a dog"
+      }
+     ]
+    }
+   ],
+   "id": "기본-35",
+   "pdf": true
+  },
+  {
+   "level": "기본",
+   "round": 36,
+   "sets": [
+    {
+     "set": 141,
+     "title": "메뉴판이 지갑을 여는 방법",
+     "passage": [
+      {
+       "t": "With the prices "
+      },
+      {
+       "t": "arranging",
+       "n": 1
+      },
+      {
+       "t": " in a neat column, diners read straight down the list and pick the cheapest dish. The size of the numbers on a menu "
+      },
+      {
+       "t": "changes",
+       "n": 2
+      },
+      {
+       "t": " what people are ready to spend. Restaurants spend months on "
+      },
+      {
+       "t": "deciding",
+       "n": 3
+      },
+      {
+       "t": " where the expensive dishes should sit. "
+      },
+      {
+       "t": "Not only does",
+       "n": 4
+      },
+      {
+       "t": " a boxed dish sell better, but it also raises the bill at the next table. A dish "
+      },
+      {
+       "t": "framed",
+       "n": 5
+      },
+      {
+       "t": " in its own box can sell more than the same dish hidden in a list."
+      }
+     ],
+     "tr": [
+      "가격이 가지런한 세로줄로 배열되어 있으면 손님들은 목록을 쭉 내려 읽고 가장 싼 요리를 고른다.",
+      "메뉴판 숫자의 크기는 사람들이 쓸 마음이 있는 금액을 바꾼다.",
+      "식당들은 비싼 요리를 어디에 놓을지 정하는 데 몇 달을 쓴다.",
+      "상자로 둘러싼 요리는 더 잘 팔릴 뿐 아니라 옆 테이블의 계산서까지 올린다.",
+      "자기만의 상자 안에 들어간 요리는 목록에 숨은 같은 요리보다 더 많이 팔릴 수 있다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "with + 목적어 + 분사",
+       "ox": "X",
+       "expl": "가격이 배열되는 대상이므로 arranged로 고친다.",
+       "fix": "arranged"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치",
+       "ox": "O",
+       "expl": "주어는 The size(단수)이고 of ~ menu는 수식어구이므로 changes.",
+       "wrong_ex": "change"
+      },
+      {
+       "n": 3,
+       "point": "전치사 + 동명사",
+       "ox": "O",
+       "expl": "on은 전치사이므로 뒤에 동명사가 온다.",
+       "wrong_ex": "to decide"
+      },
+      {
+       "n": 4,
+       "point": "Not only 도치",
+       "ox": "O",
+       "expl": "부정어구 Not only가 문두에 오면 조동사와 주어를 도치한다.",
+       "wrong_ex": "Not only a boxed dish does"
+      },
+      {
+       "n": 5,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "요리가 상자에 둘러싸인 대상이므로 과거분사 framed.",
+       "wrong_ex": "framing"
+      }
+     ]
+    },
+    {
+     "set": 142,
+     "title": "수술복이 초록색인 이유",
+     "passage": [
+      {
+       "t": "Staring",
+       "n": 1
+      },
+      {
+       "t": " at red blood for an hour, a doctor begins to see green ghosts on every white wall. The illusion "
+      },
+      {
+       "t": "is happened",
+       "n": 2
+      },
+      {
+       "t": " only after the eye has been filled with one colour. A green gown makes the ghost image "
+      },
+      {
+       "t": "invisible",
+       "n": 3
+      },
+      {
+       "t": ", because green and red cancel each other. Doctors "
+      },
+      {
+       "t": "switched",
+       "n": 4
+      },
+      {
+       "t": " from white to green in the 1910s for exactly this reason. If the gowns were white, every operation "
+      },
+      {
+       "t": "would leave",
+       "n": 5
+      },
+      {
+       "t": " pale shadows floating across the room."
+      }
+     ],
+     "tr": [
+      "붉은 피를 한 시간 들여다보면 의사는 하얀 벽마다 초록색 잔상이 보이기 시작한다.",
+      "그 착시는 눈이 한 가지 색으로 가득 찬 뒤에야 일어난다.",
+      "초록색 가운은 그 잔상을 보이지 않게 만드는데, 초록과 빨강이 서로를 상쇄하기 때문이다.",
+      "의사들은 바로 이 이유로 1910년대에 흰색에서 초록색으로 바꾸었다.",
+      "가운이 흰색이라면 수술마다 희미한 그림자가 방 안을 떠다닐 것이다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "외과의가 들여다보는 주체이므로 능동의 Staring.",
+       "wrong_ex": "Stared"
+      },
+      {
+       "n": 2,
+       "point": "자동사의 수동태 불가",
+       "ox": "X",
+       "expl": "happen은 목적어를 갖지 않는 자동사이므로 happens로 고친다.",
+       "fix": "happens"
+      },
+      {
+       "n": 3,
+       "point": "목적격보어 (형용사)",
+       "ox": "O",
+       "expl": "makes의 목적격보어 자리이므로 형용사 invisible.",
+       "wrong_ex": "invisibly"
+      },
+      {
+       "n": 4,
+       "point": "과거시제",
+       "ox": "O",
+       "expl": "in the 1910s라는 과거 시점이 있으므로 과거시제로 쓴다.",
+       "wrong_ex": "have switched"
+      },
+      {
+       "n": 5,
+       "point": "가정법 과거 (주절 조동사)",
+       "ox": "O",
+       "expl": "현재 사실의 반대를 가정하므로 「would + 동사원형」.",
+       "wrong_ex": "would have left"
+      }
+     ]
+    },
+    {
+     "set": 143,
+     "title": "겨울에 짧아지는 다리",
+     "passage": [
+      {
+       "t": "A steel bridge "
+      },
+      {
+       "t": "is built",
+       "n": 1
+      },
+      {
+       "t": " with a gap at each end, and engineers call those gaps expansion joints. "
+      },
+      {
+       "t": "As",
+       "n": 2
+      },
+      {
+       "t": " the temperature falls, the whole road shrinks by a few centimetres. A kilometre of steel is about thirty centimetres "
+      },
+      {
+       "t": "shorter",
+       "n": 3
+      },
+      {
+       "t": " in January than in July. Each of the joints "
+      },
+      {
+       "t": "are",
+       "n": 4
+      },
+      {
+       "t": " checked twice a year, once in the cold and once in the heat. "
+      },
+      {
+       "t": "It takes",
+       "n": 5
+      },
+      {
+       "t": " a long bridge about an hour to become still after the sun goes down."
+      }
+     ],
+     "tr": [
+      "강철 다리는 양 끝에 틈을 두고 지어지며, 기술자들은 그 틈을 신축 이음이라고 부른다.",
+      "기온이 떨어짐에 따라 도로 전체가 몇 센티미터 줄어든다.",
+      "1킬로미터짜리 강철은 7월보다 1월에 약 30센티미터 더 짧다.",
+      "이음새는 각각 일 년에 두 번, 추울 때 한 번 더울 때 한 번 점검된다.",
+      "긴 다리가 해가 진 뒤 잠잠해지기까지는 약 한 시간이 걸린다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "다리가 지어지는 대상이므로 is built.",
+       "wrong_ex": "builds"
+      },
+      {
+       "n": 2,
+       "point": "접속사 as",
+       "ox": "O",
+       "expl": "'~함에 따라'를 뜻하며 뒤에 절이 온다.",
+       "wrong_ex": "With"
+      },
+      {
+       "n": 3,
+       "point": "비교급",
+       "ox": "O",
+       "expl": "than과 짝을 이루므로 비교급 shorter.",
+       "wrong_ex": "shortest"
+      },
+      {
+       "n": 4,
+       "point": "Each of + 단수동사",
+       "ox": "X",
+       "expl": "「Each of + 복수명사」는 단수 취급하므로 is로 고친다.",
+       "fix": "is"
+      },
+      {
+       "n": 5,
+       "point": "It takes + 시간 + to 부정사",
+       "ox": "O",
+       "expl": "'~하는 데 …가 걸리다'. It이 가주어다.",
+       "wrong_ex": "It is taken"
+      }
+     ]
+    },
+    {
+     "set": 144,
+     "title": "전선에 앉은 새",
+     "passage": [
+      {
+       "t": "A bird that "
+      },
+      {
+       "t": "sits",
+       "n": 1
+      },
+      {
+       "t": " on a single wire never completes a circuit, so no current passes through it. Its feet are "
+      },
+      {
+       "t": "placed",
+       "n": 2
+      },
+      {
+       "t": " so close together that almost no voltage separates them. The fact "
+      },
+      {
+       "t": "what",
+       "n": 3
+      },
+      {
+       "t": " both feet sit at the same voltage is what keeps the bird alive. A squirrel that touched a transformer and a pole at the same time "
+      },
+      {
+       "t": "must have bridged",
+       "n": 4
+      },
+      {
+       "t": " two very different voltages. "
+      },
+      {
+       "t": "Never does a bird feel",
+       "n": 5
+      },
+      {
+       "t": " the current unless a wing touches a second line."
+      }
+     ],
+     "tr": [
+      "전선 한 가닥에 앉은 새는 회로를 완성하지 않기 때문에 전류가 몸을 지나가지 않는다.",
+      "두 발이 아주 가까이 놓여 있어서 그 사이에는 전압 차가 거의 없다.",
+      "두 발이 같은 전압에 있다는 사실이 바로 새를 살려 두는 것이다.",
+      "변압기와 기둥을 동시에 건드린 다람쥐는 아주 다른 두 전압을 이어 버린 것이 틀림없다.",
+      "날개가 두 번째 선에 닿지 않는 한 새는 결코 전류를 느끼지 않는다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "주격 관계대명사 + 수일치",
+       "ox": "O",
+       "expl": "선행사가 A bird(단수)이므로 sits.",
+       "wrong_ex": "sit"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "두 발이 놓이는 대상이므로 과거분사 placed.",
+       "wrong_ex": "placing"
+      },
+      {
+       "n": 3,
+       "point": "동격의 that",
+       "ox": "X",
+       "expl": "The fact의 내용을 설명하는 동격절이므로 that으로 고친다.",
+       "fix": "that"
+      },
+      {
+       "n": 4,
+       "point": "조동사 + 완료시제",
+       "ox": "O",
+       "expl": "과거의 일에 대한 강한 추측이므로 「must have + p.p.」.",
+       "wrong_ex": "must bridge"
+      },
+      {
+       "n": 5,
+       "point": "Never 도치",
+       "ox": "O",
+       "expl": "부정어 Never가 문두에 오면 조동사와 주어를 도치한다.",
+       "wrong_ex": "Never a bird feels"
+      }
+     ]
+    }
+   ],
+   "id": "기본-36",
+   "pdf": true
+  },
+  {
+   "level": "기본",
+   "round": 37,
+   "sets": [
+    {
+     "set": 145,
+     "title": "커피 얼룩이 고리로 남는 이유",
+     "passage": [
+      {
+       "t": "Drying",
+       "n": 1
+      },
+      {
+       "t": " from the edge inwards, a coffee drop leaves a dark ring instead of an even mark. The edge is the one place "
+      },
+      {
+       "t": "where",
+       "n": 2
+      },
+      {
+       "t": " the liquid cannot pull back, because it sticks to the table. Tiny bits are "
+      },
+      {
+       "t": "dragged",
+       "n": 3
+      },
+      {
+       "t": " outwards by the flow that replaces the water lost there. A drop of ink dries "
+      },
+      {
+       "t": "as evenly as",
+       "n": 4
+      },
+      {
+       "t": " a drop of water does, which puzzled scientists for years. They solved it by mixing two shapes of bits, one round and "
+      },
+      {
+       "t": "another",
+       "n": 5
+      },
+      {
+       "t": " long."
+      }
+     ],
+     "tr": [
+      "가장자리에서 안쪽으로 마르기 때문에 커피 방울은 고른 자국 대신 짙은 고리를 남긴다.",
+      "가장자리는 액체가 물러설 수 없는 유일한 자리인데, 그곳이 탁자에 달라붙어 있기 때문이다.",
+      "그곳에서 사라진 물을 메우는 흐름이 작은 알갱이들을 바깥으로 끌고 간다.",
+      "잉크 방울은 물방울만큼이나 고르게 마르는데, 이것이 여러 해 동안 과학자들을 괴롭혔다.",
+      "그들은 둥근 알갱이와 긴 알갱이, 두 가지 모양을 섞어 그 문제를 풀었다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "커피 방울이 마르는 주체이므로 능동의 Drying.",
+       "wrong_ex": "Dried"
+      },
+      {
+       "n": 2,
+       "point": "관계부사 where",
+       "ox": "O",
+       "expl": "선행사가 장소(the one place)이고 뒤에 완전한 절이 온다.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 3,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "입자가 끌려가는 대상이므로 are dragged.",
+       "wrong_ex": "dragging"
+      },
+      {
+       "n": 4,
+       "point": "원급 비교 (부사)",
+       "ox": "O",
+       "expl": "동사 dries를 수식하므로 부사의 원급 as evenly as.",
+       "wrong_ex": "as even as"
+      },
+      {
+       "n": 5,
+       "point": "부정대명사 the other",
+       "ox": "X",
+       "expl": "둘 중 나머지 하나를 가리키므로 the other로 고친다.",
+       "fix": "the other"
+      }
+     ]
+    },
+    {
+     "set": 146,
+     "title": "지문이 없는 사람들",
+     "passage": [
+      {
+       "t": "A rare gene "
+      },
+      {
+       "t": "is left",
+       "n": 1
+      },
+      {
+       "t": " about five hundred people in the world without a single fingerprint. The condition, "
+      },
+      {
+       "t": "known",
+       "n": 2
+      },
+      {
+       "t": " as adermatoglyphia, was named only in 2007. Families "
+      },
+      {
+       "t": "whose",
+       "n": 3
+      },
+      {
+       "t": " members have no lines on their fingers are often held for hours at borders. Passports were stamped by hand "
+      },
+      {
+       "t": "until",
+       "n": 4
+      },
+      {
+       "t": " machines began reading skin instead of paper. "
+      },
+      {
+       "t": "The affected",
+       "n": 5
+      },
+      {
+       "t": " pass the trait to about half of their children, and nothing else about them is unusual."
+      }
+     ],
+     "tr": [
+      "희귀한 유전자 하나 때문에 전 세계 약 500명에게는 지문이 하나도 없다.",
+      "무피부문증이라고 알려진 그 증상은 2007년에야 이름이 붙었다.",
+      "손가락에 선이 없는 구성원이 있는 가족들은 국경에서 몇 시간씩 붙들리곤 한다.",
+      "기계가 종이 대신 피부를 읽기 시작할 때까지 여권은 손으로 도장을 찍었다.",
+      "그 증상을 가진 사람들은 자녀의 약 절반에게 그 형질을 물려주며, 그 밖에는 특별한 점이 없다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "능동태 / 수동태",
+       "ox": "X",
+       "expl": "뒤에 목적어(about five hundred people)가 있으므로 능동의 leaves로 고친다.",
+       "fix": "leaves"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "그 증상이 '~라고 알려진' 것이므로 과거분사 known.",
+       "wrong_ex": "knowing"
+      },
+      {
+       "n": 3,
+       "point": "소유격 관계대명사",
+       "ox": "O",
+       "expl": "뒤에 무관사 명사 members가 오므로 whose.",
+       "wrong_ex": "who"
+      },
+      {
+       "n": 4,
+       "point": "접속사 until",
+       "ox": "O",
+       "expl": "'~할 때까지'를 뜻하며 뒤에 절이 온다. during은 전치사다.",
+       "wrong_ex": "during"
+      },
+      {
+       "n": 5,
+       "point": "the + 분사",
+       "ox": "O",
+       "expl": "「the + 분사」는 '~한 사람들'을 뜻하며 복수 취급한다.",
+       "wrong_ex": "The afecteds"
+      }
+     ]
+    },
+    {
+     "set": 147,
+     "title": "위치를 숨긴 나무",
+     "passage": [
+      {
+       "t": "The place of the oldest pine "
+      },
+      {
+       "t": "has been kept",
+       "n": 1
+      },
+      {
+       "t": " secret since a student cut down its rival in 1964. The ring count "
+      },
+      {
+       "t": "that",
+       "n": 2
+      },
+      {
+       "t": " scientists trust comes from one small core sample, not from the stump. Nearly every visitor to the forest "
+      },
+      {
+       "t": "walks",
+       "n": 3
+      },
+      {
+       "t": " past the tree without knowing which one it is. "
+      },
+      {
+       "t": "Comparing",
+       "n": 4
+      },
+      {
+       "t": " with the trees around it, the pine looks ordinary and rather small. A visitor who cut a date into the bark "
+      },
+      {
+       "t": "may have shortened",
+       "n": 5
+      },
+      {
+       "t": " its life by a hundred years."
+      }
+     ],
+     "tr": [
+      "가장 오래된 소나무가 있는 곳은 1964년 한 학생이 그 경쟁 나무를 베어 버린 뒤로 비밀에 부쳐져 왔다.",
+      "과학자들이 신뢰하는 나이테 수는 그루터기가 아니라 작은 코어 시료 하나에서 나온 것이다.",
+      "그 숲을 찾는 거의 모든 방문객은 어느 것이 그 나무인지 모른 채 그 앞을 지나간다.",
+      "주위의 나무들과 비교하면 그 소나무는 평범하고 오히려 작아 보인다.",
+      "껍질에 날짜를 새긴 어떤 방문객은 그 나무의 수명을 백 년쯤 줄였을지도 모른다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "현재완료 수동태",
+       "ox": "O",
+       "expl": "위치가 지켜지는 대상이고 1964년부터 지금까지 이어지므로 has been kept.",
+       "wrong_ex": "has kept"
+      },
+      {
+       "n": 2,
+       "point": "목적격 관계대명사",
+       "ox": "O",
+       "expl": "trust의 목적어가 빠진 자리이고 선행사가 있으므로 that.",
+       "wrong_ex": "what"
+      },
+      {
+       "n": 3,
+       "point": "주어·동사 수 일치 (every)",
+       "ox": "O",
+       "expl": "「every + 단수명사」는 단수 취급한다.",
+       "wrong_ex": "walk"
+      },
+      {
+       "n": 4,
+       "point": "분사구문 (수동)",
+       "ox": "X",
+       "expl": "나무가 비교되는 대상이므로 Compared로 고친다.",
+       "fix": "Compared"
+      },
+      {
+       "n": 5,
+       "point": "조동사 + 완료시제",
+       "ox": "O",
+       "expl": "과거의 일에 대한 추측이므로 「may have + p.p.」.",
+       "wrong_ex": "may shorten"
+      }
+     ]
+    },
+    {
+     "set": 148,
+     "title": "고속도로 점선의 길이",
+     "passage": [
+      {
+       "t": "The white dashes "
+      },
+      {
+       "t": "painted",
+       "n": 1
+      },
+      {
+       "t": " down the middle of a motorway are three metres long. A number of studies "
+      },
+      {
+       "t": "has shown",
+       "n": 2
+      },
+      {
+       "t": " that drivers guess only half that length. Looking down a straight road at speed, a driver "
+      },
+      {
+       "t": "judges",
+       "n": 3
+      },
+      {
+       "t": " distance mostly by the gaps between them. The gap between two dashes is three times "
+      },
+      {
+       "t": "as long as",
+       "n": 4
+      },
+      {
+       "t": " the dash itself. "
+      },
+      {
+       "t": "Were the dashes",
+       "n": 5
+      },
+      {
+       "t": " shorter, drivers would judge their own speed even more badly."
+      }
+     ],
+     "tr": [
+      "고속도로 한가운데 그려진 흰 점선은 길이가 3미터다.",
+      "여러 연구는 운전자들이 그 길이의 절반으로만 짐작한다는 것을 보여 주었다.",
+      "곧은 도로를 빠른 속도로 내려다보며 운전자는 주로 그 사이의 간격으로 거리를 가늠한다.",
+      "점선 두 개 사이의 간격은 점선 자체의 세 배 길이다.",
+      "점선이 더 짧다면 운전자들은 자기 속도를 훨씬 더 심하게 잘못 판단할 것이다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "점선이 그려진 대상이므로 과거분사 painted.",
+       "wrong_ex": "painting"
+      },
+      {
+       "n": 2,
+       "point": "A number of + 복수동사",
+       "ox": "X",
+       "expl": "「a number of + 복수명사」는 '많은 ~'으로 복수 취급하므로 have shown으로 고친다.",
+       "fix": "have shown"
+      },
+      {
+       "n": 3,
+       "point": "본동사",
+       "ox": "O",
+       "expl": "분사구문 뒤에 오는 주절의 본동사 자리이므로 judges.",
+       "wrong_ex": "judging"
+      },
+      {
+       "n": 4,
+       "point": "배수 비교",
+       "ox": "O",
+       "expl": "「배수사 + as + 원급 + as」 형태.",
+       "wrong_ex": "as longer as"
+      },
+      {
+       "n": 5,
+       "point": "가정법 도치",
+       "ox": "O",
+       "expl": "If the dashes were shorter에서 If가 생략되어 Were가 앞으로 나온 형태.",
+       "wrong_ex": "Was the dashes"
+      }
+     ]
+    }
+   ],
+   "id": "기본-37",
+   "pdf": true
+  },
+  {
+   "level": "기본",
+   "round": 38,
+   "sets": [
+    {
+     "set": 149,
+     "title": "비둘기가 고개를 끄덕이는 이유",
+     "passage": [
+      {
+       "t": "Walking",
+       "n": 1
+      },
+      {
+       "t": " across a square, a pigeon seems to nod with every step. What the bird really does "
+      },
+      {
+       "t": "is",
+       "n": 2
+      },
+      {
+       "t": " hold its head still while the body catches up. Scientists let the birds "
+      },
+      {
+       "t": "to walk",
+       "n": 3
+      },
+      {
+       "t": " on a treadmill, and the nodding stopped at once, though the legs kept moving. The eye needs a steady picture, "
+      },
+      {
+       "t": "for which",
+       "n": 4
+      },
+      {
+       "t": " the neck does all the work. "
+      },
+      {
+       "t": "Keeping",
+       "n": 5
+      },
+      {
+       "t": " the head still, not nodding, is what a pigeon is really doing."
+      }
+     ],
+     "tr": [
+      "광장을 걸을 때 비둘기는 걸음마다 고개를 끄덕이는 것처럼 보인다.",
+      "그 새가 정말로 하는 일은 몸이 따라오는 동안 머리를 가만히 두는 것이다.",
+      "과학자들이 비둘기를 러닝머신 위에서 걷게 하자, 다리는 계속 움직였는데도 끄덕임은 곧바로 멈췄다.",
+      "눈은 흔들리지 않는 그림을 필요로 하는데, 그 일을 목이 전부 해낸다.",
+      "비둘기가 실제로 하고 있는 것은 끄덕이는 것이 아니라 머리를 고정하는 것이다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "비둘기가 걷는 주체이므로 능동의 Walking.",
+       "wrong_ex": "Walked"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (명사절 주어)",
+       "ox": "O",
+       "expl": "What이 이끄는 명사절이 주어이므로 단수 취급.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 3,
+       "point": "사역동사 let + 원형부정사",
+       "ox": "X",
+       "expl": "let의 목적격보어 자리이므로 walk로 고친다.",
+       "fix": "walk"
+      },
+      {
+       "n": 4,
+       "point": "전치사 + 관계대명사",
+       "ox": "O",
+       "expl": "does the work for the image에서 전치사 for가 앞으로 나온 형태. 전치사 뒤에는 that을 쓸 수 없다.",
+       "wrong_ex": "for that"
+      },
+      {
+       "n": 5,
+       "point": "동명사 주어",
+       "ox": "O",
+       "expl": "문장의 주어 자리이므로 동명사 Keeping.",
+       "wrong_ex": "Kept"
+      }
+     ]
+    },
+    {
+     "set": 150,
+     "title": "오래된 필름의 식초 냄새",
+     "passage": [
+      {
+       "t": "A reel of old film is not worth "
+      },
+      {
+       "t": "to save",
+       "n": 1
+      },
+      {
+       "t": " once it begins to smell of vinegar. The acid "
+      },
+      {
+       "t": "trapped",
+       "n": 2
+      },
+      {
+       "t": " inside the closed can attacks the plastic from inside. "
+      },
+      {
+       "t": "Once",
+       "n": 3
+      },
+      {
+       "t": " one reel goes bad, the smell spreads to the reels next to it. About a third of the world's film archives "
+      },
+      {
+       "t": "are",
+       "n": 4
+      },
+      {
+       "t": " already too far gone. Only by freezing the reels "
+      },
+      {
+       "t": "can an archive",
+       "n": 5
+      },
+      {
+       "t": " stop the clock, and freezers cost money every year."
+      }
+     ],
+     "tr": [
+      "오래된 필름 릴은 일단 식초 냄새가 나기 시작하면 살릴 가치가 없다.",
+      "닫힌 통 안에 갇힌 산이 안쪽에서부터 플라스틱을 공격한다.",
+      "릴 하나가 상하면 그 냄새가 바로 옆 릴들로 퍼진다.",
+      "세계 필름 아카이브의 약 3분의 1은 이미 손쓸 수 없는 상태다.",
+      "릴을 얼리는 방법으로만 아카이브는 시계를 멈출 수 있는데, 냉동고에는 해마다 돈이 든다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "be worth + 동명사",
+       "ox": "X",
+       "expl": "worth 뒤에는 동명사가 오므로 saving으로 고친다.",
+       "fix": "saving"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "산이 갇힌 대상이므로 과거분사 trapped.",
+       "wrong_ex": "trapping"
+      },
+      {
+       "n": 3,
+       "point": "접속사 once",
+       "ox": "O",
+       "expl": "'일단 ~하면'을 뜻하며 뒤에 절이 온다.",
+       "wrong_ex": "Despite"
+      },
+      {
+       "n": 4,
+       "point": "부분표현 수일치",
+       "ox": "O",
+       "expl": "「a third of + 복수명사」이므로 복수 동사 are.",
+       "wrong_ex": "is"
+      },
+      {
+       "n": 5,
+       "point": "Only + 부사구 도치",
+       "ox": "O",
+       "expl": "Only가 이끄는 부사구가 문두에 오면 조동사와 주어를 도치한다.",
+       "wrong_ex": "an archive can"
+      }
+     ]
+    },
+    {
+     "set": 151,
+     "title": "심장박동 사이에 쏘는 화살",
+     "passage": [
+      {
+       "t": "Coaches "
+      },
+      {
+       "t": "have been teaching",
+       "n": 1
+      },
+      {
+       "t": " the trick to their best archers since the 1970s. An archer lets the arrow go "
+      },
+      {
+       "t": "among",
+       "n": 2
+      },
+      {
+       "t": " two heartbeats, in the half-second when the chest is still. The pause "
+      },
+      {
+       "t": "when",
+       "n": 3
+      },
+      {
+       "t": " the pulse fades is all the shooter needs. A heartbeat moves the bow by a distance "
+      },
+      {
+       "t": "small enough",
+       "n": 4
+      },
+      {
+       "t": " to be invisible and big enough to cost a point. "
+      },
+      {
+       "t": "It is not until",
+       "n": 5
+      },
+      {
+       "t": " the pulse has passed that the fingers open."
+      }
+     ],
+     "tr": [
+      "코치들은 1970년대부터 최고의 궁수들에게 그 요령을 가르쳐 왔다.",
+      "궁수는 두 번의 심장박동 사이, 가슴이 멈추는 0.5초에 화살을 놓는다.",
+      "맥박이 잦아드는 그 짧은 틈이면 선수에게는 충분하다.",
+      "심장박동은 눈에 보이지 않을 만큼 작지만 1점을 잃기에는 충분한 거리만큼 활을 움직인다.",
+      "맥박이 지나가고 나서야 비로소 손가락이 펴진다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "현재완료진행",
+       "ox": "O",
+       "expl": "1970년대부터 지금까지 이어지는 일이므로 have been teaching.",
+       "wrong_ex": "have been taught"
+      },
+      {
+       "n": 2,
+       "point": "전치사 between",
+       "ox": "X",
+       "expl": "둘 사이를 뜻하므로 between으로 고친다. among은 셋 이상이다.",
+       "fix": "between"
+      },
+      {
+       "n": 3,
+       "point": "관계부사 when",
+       "ox": "O",
+       "expl": "선행사가 시간(The pause)이고 뒤에 완전한 절이 온다.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 4,
+       "point": "형용사 + enough 어순",
+       "ox": "O",
+       "expl": "enough가 형용사를 수식할 때는 형용사 뒤에 온다.",
+       "wrong_ex": "enough small"
+      },
+      {
+       "n": 5,
+       "point": "It is not until ~ that",
+       "ox": "O",
+       "expl": "'~하고 나서야 비로소 …하다'를 나타내는 강조 구문.",
+       "wrong_ex": "It is only until"
+      }
+     ]
+    },
+    {
+     "set": 152,
+     "title": "산불 뒤에 가장 먼저 오는 것",
+     "passage": [
+      {
+       "t": "Ground "
+      },
+      {
+       "t": "burned",
+       "n": 1
+      },
+      {
+       "t": " to ash in August is green again by June. The seeds "
+      },
+      {
+       "t": "that",
+       "n": 2
+      },
+      {
+       "t": " the fire opens have waited in the soil for tens of years. Morels "
+      },
+      {
+       "t": "are found",
+       "n": 3
+      },
+      {
+       "t": " within weeks, often exactly where the fire was hottest. The first year after a fire brings more flowers than "
+      },
+      {
+       "t": "any other year",
+       "n": 4
+      },
+      {
+       "t": " in the whole cycle. Neither of the two pines on the hill "
+      },
+      {
+       "t": "survive",
+       "n": 5
+      },
+      {
+       "t": " a big fire, but both leave seeds behind."
+      }
+     ],
+     "tr": [
+      "8월에 재가 되도록 탄 땅은 6월이면 다시 푸르다.",
+      "불이 열어 준 그 씨앗들은 수십 년을 흙 속에서 기다려 왔다.",
+      "곰보버섯은 몇 주 안에 발견되는데, 흔히 불이 가장 뜨거웠던 바로 그 자리에서 나온다.",
+      "산불 뒤 첫해는 그 순환의 다른 어떤 해보다 많은 꽃을 피운다.",
+      "언덕의 두 소나무 가운데 어느 쪽도 큰불에서 살아남지 못하지만, 둘 다 씨앗은 남긴다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "땅이 타 버린 대상이므로 과거분사 burned.",
+       "wrong_ex": "burning"
+      },
+      {
+       "n": 2,
+       "point": "목적격 관계대명사",
+       "ox": "O",
+       "expl": "cracks open의 목적어가 빠진 자리이고 선행사가 있으므로 that.",
+       "wrong_ex": "what"
+      },
+      {
+       "n": 3,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "버섯이 발견되는 대상이므로 are found.",
+       "wrong_ex": "find"
+      },
+      {
+       "n": 4,
+       "point": "비교급 + than any other",
+       "ox": "O",
+       "expl": "「than any other + 단수명사」 형태.",
+       "wrong_ex": "any other years"
+      },
+      {
+       "n": 5,
+       "point": "Neither of + 단수동사",
+       "ox": "X",
+       "expl": "「Neither of + 복수명사」는 단수 취급하므로 survives로 고친다.",
+       "fix": "survives"
+      }
+     ]
+    }
+   ],
+   "id": "기본-38",
+   "pdf": true
+  },
+  {
+   "level": "기본",
+   "round": 39,
+   "sets": [
+    {
+     "set": 153,
+     "title": "고래의 귀지로 읽는 나이",
+     "passage": [
+      {
+       "t": "A plug "
+      },
+      {
+       "t": "pulled",
+       "n": 1
+      },
+      {
+       "t": " from a blue whale's ear can be twenty-five centimetres long. Each dark band in the wax "
+      },
+      {
+       "t": "marks",
+       "n": 2
+      },
+      {
+       "t": " one feeding season, just like a tree ring. Most of the plugs in museums "
+      },
+      {
+       "t": "were collected",
+       "n": 3
+      },
+      {
+       "t": " by whale hunters a hundred years ago. Hormones in the layers show "
+      },
+      {
+       "t": "what",
+       "n": 4
+      },
+      {
+       "t": " the animals were under stress during the war years. If the hunters "
+      },
+      {
+       "t": "had thrown",
+       "n": 5
+      },
+      {
+       "t": " the plugs away, a hundred years of ocean data would be gone."
+      }
+     ],
+     "tr": [
+      "흰긴수염고래의 귀에서 뽑아낸 마개는 길이가 25센티미터에 이르기도 한다.",
+      "귀지 속 어두운 띠 하나하나는 나이테처럼 한 번의 섭식 계절을 표시한다.",
+      "박물관에 있는 마개 대부분은 백 년 전 고래잡이들이 모은 것이다.",
+      "층 속의 호르몬은 전쟁 시기에 그 동물들이 스트레스를 받고 있었다는 것을 보여 준다.",
+      "고래잡이들이 그 마개를 버렸더라면 백 년치 해양 자료가 사라졌을 것이다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "마개가 뽑히는 대상이므로 과거분사 pulled.",
+       "wrong_ex": "pulling"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (Each)",
+       "ox": "O",
+       "expl": "「Each + 단수명사」는 단수 취급한다.",
+       "wrong_ex": "mark"
+      },
+      {
+       "n": 3,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "마개가 모아진 대상이므로 were collected.",
+       "wrong_ex": "collected"
+      },
+      {
+       "n": 4,
+       "point": "명사절 접속사 that",
+       "ox": "X",
+       "expl": "뒤에 완전한 절이 오므로 관계대명사 what이 아니라 that으로 고친다.",
+       "fix": "that"
+      },
+      {
+       "n": 5,
+       "point": "가정법 시제 (if절)",
+       "ox": "O",
+       "expl": "과거 사실의 반대를 가정하므로 if절에 had thrown.",
+       "wrong_ex": "threw"
+      }
+     ]
+    },
+    {
+     "set": 154,
+     "title": "착륙 전 바퀴가 돌지 않는 이유",
+     "passage": [
+      {
+       "t": "Although",
+       "n": 1
+      },
+      {
+       "t": " the wheels look still, they meet the runway at 250 kilometres an hour. The rubber "
+      },
+      {
+       "t": "torn",
+       "n": 2
+      },
+      {
+       "t": " from the tyres in that first second paints the first metres of the runway black. The weight of the plane and the speed of the landing "
+      },
+      {
+       "t": "makes",
+       "n": 3
+      },
+      {
+       "t": " the rubber boil. Engineers once thought about "
+      },
+      {
+       "t": "spinning",
+       "n": 4
+      },
+      {
+       "t": " the wheels before landing, but the extra weight killed the idea. Only after the skid ends "
+      },
+      {
+       "t": "does the brake take",
+       "n": 5
+      },
+      {
+       "t": " hold."
+      }
+     ],
+     "tr": [
+      "바퀴는 멈춰 있는 것처럼 보이지만, 시속 250킬로미터로 활주로를 만난다.",
+      "그 첫 1초에 타이어에서 뜯겨 나간 고무가 활주로 앞쪽 몇 미터를 검게 칠한다.",
+      "비행기의 무게와 착륙 속도가 그 고무를 끓게 만든다.",
+      "기술자들은 한때 착륙 전에 바퀴를 미리 돌려 두는 방안을 고민했지만, 늘어나는 무게 때문에 접었다.",
+      "미끄러짐이 끝난 뒤에야 브레이크가 듣기 시작한다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "접속사 Although",
+       "ox": "O",
+       "expl": "뒤에 절이 오므로 접속사. Despite는 전치사다.",
+       "wrong_ex": "Despite"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "고무가 뜯겨 나간 대상이므로 과거분사 torn.",
+       "wrong_ex": "tearing"
+      },
+      {
+       "n": 3,
+       "point": "주어·동사 수 일치 (A and B)",
+       "ox": "X",
+       "expl": "and로 이어진 복수 주어이므로 make로 고친다.",
+       "fix": "make"
+      },
+      {
+       "n": 4,
+       "point": "전치사 + 동명사",
+       "ox": "O",
+       "expl": "about은 전치사이므로 뒤에 동명사가 온다.",
+       "wrong_ex": "to spin"
+      },
+      {
+       "n": 5,
+       "point": "Only + 부사절 도치",
+       "ox": "O",
+       "expl": "Only가 이끄는 부사절이 문두에 오면 주절을 도치한다.",
+       "wrong_ex": "the brake takes"
+      }
+     ]
+    },
+    {
+     "set": 155,
+     "title": "1초를 더하는 날",
+     "passage": [
+      {
+       "t": "Add",
+       "n": 1
+      },
+      {
+       "t": " one second to the last day of June keeps the world's clocks honest. The earth shakes a little as it turns, "
+      },
+      {
+       "t": "losing",
+       "n": 2
+      },
+      {
+       "t": " a few thousandths of a second each day. The extra second is added at midnight UTC, "
+      },
+      {
+       "t": "which",
+       "n": 3
+      },
+      {
+       "t": " falls in the middle of a trading day in Asia. Over a hundred years the gap grows to about a minute, "
+      },
+      {
+       "t": "far less",
+       "n": 4
+      },
+      {
+       "t": " than most people expect. After 2035 the leap second "
+      },
+      {
+       "t": "will be dropped",
+       "n": 5
+      },
+      {
+       "t": " altogether."
+      }
+     ],
+     "tr": [
+      "6월의 마지막 날에 1초를 더하는 것이 세계의 시계를 정직하게 유지한다.",
+      "지구는 돌면서 조금씩 흔들려 하루에 몇 천분의 1초씩을 잃는다.",
+      "그 1초는 협정세계시 자정에 더해지는데, 그 시각은 아시아에서는 거래 시간 한가운데에 걸린다.",
+      "백 년 동안 그 차이는 약 1분까지 벌어지는데, 대부분의 사람들이 생각하는 것보다 훨씬 적다.",
+      "2035년 이후에는 윤초가 아예 폐지될 것이다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "동명사 주어",
+       "ox": "X",
+       "expl": "문장의 주어 자리이므로 Adding으로 고친다.",
+       "fix": "Adding"
+      },
+      {
+       "n": 2,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "지구가 잃는 주체이므로 능동의 losing.",
+       "wrong_ex": "lost"
+      },
+      {
+       "n": 3,
+       "point": "계속적 용법 관계대명사",
+       "ox": "O",
+       "expl": "앞의 midnight UTC를 보충 설명하는 which. that은 계속적 용법에 쓸 수 없다.",
+       "wrong_ex": "that"
+      },
+      {
+       "n": 4,
+       "point": "비교급 강조",
+       "ox": "O",
+       "expl": "비교급 less를 강조하는 far. very는 비교급을 강조하지 못한다.",
+       "wrong_ex": "very less"
+      },
+      {
+       "n": 5,
+       "point": "미래 수동태",
+       "ox": "O",
+       "expl": "윤초가 폐지되는 대상이므로 will be dropped.",
+       "wrong_ex": "will drop"
+      }
+     ]
+    },
+    {
+     "set": 156,
+     "title": "걸음을 세는 사막 개미",
+     "passage": [
+      {
+       "t": "The only landmark "
+      },
+      {
+       "t": "that",
+       "n": 1
+      },
+      {
+       "t": " the open desert offers is the sun itself, and even that moves across the sky. Researchers regard the ant "
+      },
+      {
+       "t": "to be",
+       "n": 2
+      },
+      {
+       "t": " a walking step counter that counts its own steps. "
+      },
+      {
+       "t": "Glued",
+       "n": 3
+      },
+      {
+       "t": " onto stilts, the ants walked straight past the nest and kept going. If their legs "
+      },
+      {
+       "t": "were",
+       "n": 4
+      },
+      {
+       "t": " shorter, the count would stop before home. "
+      },
+      {
+       "t": "The longer",
+       "n": 5
+      },
+      {
+       "t": " the legs, the farther an ant walks before it turns around."
+      }
+     ],
+     "tr": [
+      "탁 트인 사막이 주는 유일한 표지는 태양 그 자체인데, 그 태양마저 하늘을 가로질러 움직인다.",
+      "연구자들은 그 개미를 자기 걸음을 세는 걸어 다니는 걸음 계수기로 여긴다.",
+      "죽마에 붙여 놓자 개미들은 둥지를 그대로 지나쳐 계속 걸어갔다.",
+      "다리가 더 짧다면 그 셈은 집에 닿기 전에 끝날 것이다.",
+      "다리가 길수록 개미는 방향을 돌리기 전에 더 멀리 걷는다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "관계대명사 that",
+       "ox": "O",
+       "expl": "선행사에 The only가 붙어 있으므로 that을 쓴다.",
+       "wrong_ex": "what"
+      },
+      {
+       "n": 2,
+       "point": "목적격보어 as",
+       "ox": "X",
+       "expl": "「regard A as B」 형태이므로 as로 고친다.",
+       "fix": "as"
+      },
+      {
+       "n": 3,
+       "point": "분사구문 (수동)",
+       "ox": "O",
+       "expl": "개미가 붙여진 대상이므로 과거분사 Glued.",
+       "wrong_ex": "Gluing"
+      },
+      {
+       "n": 4,
+       "point": "가정법 시제 (if절)",
+       "ox": "O",
+       "expl": "현재 사실의 반대를 가정하므로 if절에 과거동사 were.",
+       "wrong_ex": "had been"
+      },
+      {
+       "n": 5,
+       "point": "the 비교급, the 비교급",
+       "ox": "O",
+       "expl": "'~할수록 더 …하다'. 비교급 앞에 the를 쓴다.",
+       "wrong_ex": "Longer"
+      }
+     ]
+    }
+   ],
+   "id": "기본-39",
+   "pdf": true
+  },
+  {
+   "level": "기본",
+   "round": 40,
+   "sets": [
+    {
+     "set": 157,
+     "title": "기차 선로 사이의 자갈",
+     "passage": [
+      {
+       "t": "Stone "
+      },
+      {
+       "t": "crushed",
+       "n": 1
+      },
+      {
+       "t": " into sharp pieces does a job that smooth round stones cannot. The layer of such stones under a railway tie "
+      },
+      {
+       "t": "spreads",
+       "n": 2
+      },
+      {
+       "t": " the weight of a train across soft ground. Without that layer, a passing train "
+      },
+      {
+       "t": "would press",
+       "n": 3
+      },
+      {
+       "t": " the ties straight down into the soil. Rain also runs away through the bed "
+      },
+      {
+       "t": "on which",
+       "n": 4
+      },
+      {
+       "t": " the rails finally rest. The gravel that workers pack between and under the ties "
+      },
+      {
+       "t": "making",
+       "n": 5
+      },
+      {
+       "t": " the whole track quiet enough to live beside."
+      }
+     ],
+     "tr": [
+      "날카로운 조각으로 부순 돌은 매끈하고 둥근 돌이 못 하는 일을 한다.",
+      "철도 침목 아래에 깔린 그런 돌의 층은 기차의 무게를 무른 땅 전체로 퍼뜨린다.",
+      "그 층이 없다면 지나가는 기차가 침목을 흙 속으로 곧장 눌러 박을 것이다.",
+      "빗물 역시 레일이 최종적으로 얹히는 그 바닥을 통해 빠져나간다.",
+      "작업자들이 침목 사이와 아래에 다져 넣는 자갈이 선로 전체를 그 옆에서 살 수 있을 만큼 조용하게 만든다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동, 후치수식)",
+       "ox": "O",
+       "expl": "돌이 부서지는 대상이므로 과거분사 crushed가 Stone을 뒤에서 수식한다.",
+       "wrong_ex": "crushing"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (주어 뒤 수식어구)",
+       "ox": "O",
+       "expl": "주어는 The layer이므로 단수동사 spreads. of such stones 이하는 수식어구다.",
+       "wrong_ex": "spread"
+      },
+      {
+       "n": 3,
+       "point": "가정법 과거 (주절 조동사)",
+       "ox": "O",
+       "expl": "Without that layer가 if절을 대신한다. 현재 사실의 반대이므로 주절은 would + 동사원형.",
+       "wrong_ex": "would have pressed"
+      },
+      {
+       "n": 4,
+       "point": "전치사 + 관계대명사",
+       "ox": "O",
+       "expl": "뒤에 완전한 절이 오고 bed를 받는 전치사 on이 필요하므로 on which. 전치사 뒤에는 that을 쓸 수 없다.",
+       "wrong_ex": "which / on that"
+      },
+      {
+       "n": 5,
+       "point": "문장의 본동사",
+       "ox": "X",
+       "expl": "주어 The gravel 뒤에 관계사절이 길게 끼어 있을 뿐 본동사가 없으므로 makes로 고친다.",
+       "fix": "makes"
+      }
+     ]
+    },
+    {
+     "set": 158,
+     "title": "사라지는 소방서 미끄럼봉",
+     "passage": [
+      {
+       "t": "The brass pole "
+      },
+      {
+       "t": "was taken out",
+       "n": 1
+      },
+      {
+       "t": " of most new fire stations after a study of ankle injuries. Firefighters had also complained about "
+      },
+      {
+       "t": "climbing",
+       "n": 2
+      },
+      {
+       "t": " back up the thing at the end of every call. A modern station has its crews "
+      },
+      {
+       "t": "to sleep",
+       "n": 3
+      },
+      {
+       "t": " on the ground floor, so there is nothing to slide down. The few rooms "
+      },
+      {
+       "t": "where",
+       "n": 4
+      },
+      {
+       "t": " a pole is still there keep a thick mat on the floor under it. Rarely "
+      },
+      {
+       "t": "does a new design put",
+       "n": 5
+      },
+      {
+       "t": " the beds above the fire trucks at all."
+      }
+     ],
+     "tr": [
+      "놋쇠 미끄럼봉은 발목 부상에 관한 연구가 나온 뒤 새로 짓는 소방서 대부분에서 치워졌다.",
+      "소방대원들 역시 출동이 끝날 때마다 그것을 다시 기어 올라가는 일에 대해 불평해 왔다.",
+      "요즘 소방서는 대원들을 1층에서 자게 하므로 타고 내려올 것이 아예 없다.",
+      "미끄럼봉이 아직 남아 있는 몇 안 되는 방은 그 아래 바닥에 두꺼운 매트를 둔다.",
+      "새 설계가 잠자리를 소방차 위층에 두는 일은 좀처럼 없다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "미끄럼봉이 치워지는 대상이므로 was taken out.",
+       "wrong_ex": "took out"
+      },
+      {
+       "n": 2,
+       "point": "전치사 + 동명사",
+       "ox": "O",
+       "expl": "about은 전치사이므로 뒤에 동명사가 온다.",
+       "wrong_ex": "to climb"
+      },
+      {
+       "n": 3,
+       "point": "사역동사 have + 원형",
+       "ox": "X",
+       "expl": "사역동사 have의 목적격보어는 동사원형이므로 sleep으로 고친다.",
+       "fix": "sleep"
+      },
+      {
+       "n": 4,
+       "point": "관계부사 where",
+       "ox": "O",
+       "expl": "뒤에 완전한 절이 오고 선행사가 장소이므로 where.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 5,
+       "point": "Rarely 도치",
+       "ox": "O",
+       "expl": "준부정어 Rarely가 문두에 오면 주어와 동사를 도치한다.",
+       "wrong_ex": "a new design puts"
+      }
+     ]
+    },
+    {
+     "set": 159,
+     "title": "샤워 커튼이 안으로 빨려드는 이유",
+     "passage": [
+      {
+       "t": "A shower head pours hot water "
+      },
+      {
+       "t": "steady",
+       "n": 1
+      },
+      {
+       "t": " into a column of cold bathroom air. "
+      },
+      {
+       "t": "Dragging",
+       "n": 2
+      },
+      {
+       "t": " the air near it downward, the falling water leaves a thin pocket of low pressure behind. The pressure on the two sides of the thin plastic sheet "
+      },
+      {
+       "t": "is",
+       "n": 3
+      },
+      {
+       "t": " no longer the same. Warm steam pushes the curtain outward much less than the moving air "
+      },
+      {
+       "t": "does",
+       "n": 4
+      },
+      {
+       "t": ". The curtain therefore has nowhere "
+      },
+      {
+       "t": "to go",
+       "n": 5
+      },
+      {
+       "t": " but inward, toward the legs of the person washing."
+      }
+     ],
+     "tr": [
+      "샤워기는 차가운 욕실 공기 기둥 속으로 뜨거운 물을 꾸준히 쏟아붓는다.",
+      "가까운 공기를 아래로 끌어내리면서, 떨어지는 물은 뒤에 얇은 저압의 주머니를 남긴다.",
+      "얇은 비닐 한 장의 양쪽에 걸리는 압력은 더 이상 같지 않다.",
+      "따뜻한 수증기가 커튼을 바깥으로 미는 정도는 움직이는 공기가 그렇게 하는 것보다 훨씬 약하다.",
+      "그래서 커튼은 안쪽으로, 씻고 있는 사람의 다리 쪽으로 갈 수밖에 없다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "부사 (동사 수식)",
+       "ox": "X",
+       "expl": "동사 pours를 수식하므로 부사 steadily로 고친다.",
+       "fix": "steadily"
+      },
+      {
+       "n": 2,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "의미상 주어인 the falling drops가 끌어내리는 주체이므로 현재분사 Dragging.",
+       "wrong_ex": "Dragged"
+      },
+      {
+       "n": 3,
+       "point": "주어·동사 수 일치 (주어 뒤 수식어구)",
+       "ox": "O",
+       "expl": "주어는 The pressure이므로 단수동사 is. on 이하는 수식어구다.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 4,
+       "point": "대동사",
+       "ox": "O",
+       "expl": "앞의 일반동사 lifts를 받으므로 does.",
+       "wrong_ex": "is"
+      },
+      {
+       "n": 5,
+       "point": "부정사 (형용사적 용법)",
+       "ox": "O",
+       "expl": "앞의 nowhere를 수식하는 형용사적 용법.",
+       "wrong_ex": "going"
+      }
+     ]
+    },
+    {
+     "set": 160,
+     "title": "북극곰의 투명한 털",
+     "passage": [
+      {
+       "t": "A polar bear's hair "
+      },
+      {
+       "t": "seen",
+       "n": 1
+      },
+      {
+       "t": " under a microscope holds no white colour at all. Each hair is a hollow tube, and "
+      },
+      {
+       "t": "its",
+       "n": 2
+      },
+      {
+       "t": " walls throw back every colour of light equally. The animal looks white "
+      },
+      {
+       "t": "because",
+       "n": 3
+      },
+      {
+       "t": " the scattered light reaches the eye from every angle. The old idea that the hairs carry sunlight down to the skin "
+      },
+      {
+       "t": "has disproved",
+       "n": 4
+      },
+      {
+       "t": " more than once. Not until a camera looked through the fur "
+      },
+      {
+       "t": "did anyone notice",
+       "n": 5
+      },
+      {
+       "t": " that the skin under it is black."
+      }
+     ],
+     "tr": [
+      "현미경으로 들여다본 북극곰의 털에는 흰색이 전혀 들어 있지 않다.",
+      "털 하나하나가 속이 빈 관이며, 그 벽이 모든 색의 빛을 고르게 되쏜다.",
+      "흩어진 빛이 모든 각도에서 눈에 들어오기 때문에 그 동물은 희게 보인다.",
+      "털이 햇빛을 피부까지 실어 나른다는 옛 생각은 여러 차례 반증되었다.",
+      "카메라가 털 속을 들여다보고 나서야 비로소 그 아래 피부가 검다는 것을 알아차렸다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동, 후치수식)",
+       "ox": "O",
+       "expl": "털이 관찰되는 대상이므로 과거분사 seen이 coat를 뒤에서 수식한다.",
+       "wrong_ex": "seeing"
+      },
+      {
+       "n": 2,
+       "point": "대명사 수 일치",
+       "ox": "O",
+       "expl": "Each hair를 받으므로 단수 its.",
+       "wrong_ex": "their"
+      },
+      {
+       "n": 3,
+       "point": "접속사 because",
+       "ox": "O",
+       "expl": "뒤에 절이 오므로 접속사 because. because of는 뒤에 명사구가 온다.",
+       "wrong_ex": "because of"
+      },
+      {
+       "n": 4,
+       "point": "현재완료 수동태",
+       "ox": "X",
+       "expl": "뒤에 목적어가 없고 주어가 반증되는 대상이므로 has been disproved로 고친다.",
+       "fix": "has been disproved"
+      },
+      {
+       "n": 5,
+       "point": "Not until 도치",
+       "ox": "O",
+       "expl": "Not until이 이끄는 부사절이 문두에 오면 주절을 도치한다.",
+       "wrong_ex": "anyone noticed"
+      }
+     ]
+    }
+   ],
+   "id": "기본-40",
+   "pdf": true
+  },
+  {
+   "level": "기본",
+   "round": 41,
+   "sets": [
+    {
+     "set": 161,
+     "title": "종이를 일곱 번밖에 못 접는 이유",
+     "passage": [
+      {
+       "t": "Working",
+       "n": 1
+      },
+      {
+       "t": " from the first fold, you double a sheet's thickness with every fold. After seven folds the pile resists "
+      },
+      {
+       "t": "to bend",
+       "n": 2
+      },
+      {
+       "t": " because the outer layers must travel much farther than the inner ones. By then the pile is a hundred and twenty-eight times "
+      },
+      {
+       "t": "as thick as",
+       "n": 3
+      },
+      {
+       "t": " it began. What stops the eighth fold "
+      },
+      {
+       "t": "is",
+       "n": 4
+      },
+      {
+       "t": " not strength but shape. Only with a roll of thin paper as long as a hallway "
+      },
+      {
+       "t": "did a student finally reach",
+       "n": 5
+      },
+      {
+       "t": " twelve."
+      }
+     ],
+     "tr": [
+      "첫 접은 자국부터 따져 나가면, 한 번 접을 때마다 종이의 두께가 두 배가 된다.",
+      "일곱 번 접고 나면 그 더미는 휘기를 거부하는데, 바깥쪽 층이 안쪽 층보다 훨씬 멀리 돌아가야 하기 때문이다.",
+      "그때쯤이면 종이 더미는 처음보다 128배 두껍다.",
+      "여덟 번째 접기를 막는 것은 힘이 아니라 모양이다.",
+      "복도 길이만큼 긴 얇은 종이 두루마리를 쓰고 나서야 비로소 한 학생이 열두 번에 이르렀다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "의미상 주어인 you가 세어 나가는 주체이므로 현재분사 Working.",
+       "wrong_ex": "Worked"
+      },
+      {
+       "n": 2,
+       "point": "동명사 목적어",
+       "ox": "X",
+       "expl": "resist는 목적어로 동명사만 취하므로 resisting으로 고친다.",
+       "fix": "resisting"
+      },
+      {
+       "n": 3,
+       "point": "배수 비교",
+       "ox": "O",
+       "expl": "「배수 + as + 원급 + as」 형태이므로 사이에 원급 thick이 온다.",
+       "wrong_ex": "as thicker as"
+      },
+      {
+       "n": 4,
+       "point": "주어·동사 수 일치 (명사절 주어)",
+       "ox": "O",
+       "expl": "What이 이끄는 명사절 주어는 단수 취급하므로 is.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 5,
+       "point": "Only + 부사구 도치",
+       "ox": "O",
+       "expl": "Only가 이끄는 부사구가 문두에 오면 주어와 동사를 도치한다.",
+       "wrong_ex": "a student fnally reached"
+      }
+     ]
+    },
+    {
+     "set": 162,
+     "title": "양파를 썰면 눈물이 나는 이유",
+     "passage": [
+      {
+       "t": "An onion's defence "
+      },
+      {
+       "t": "is released",
+       "n": 1
+      },
+      {
+       "t": " only when its cells are torn open. The vegetable, "
+      },
+      {
+       "t": "whose",
+       "n": 2
+      },
+      {
+       "t": " flesh keeps an enzyme and its fuel in separate rooms, holds the two apart until a knife arrives. Once the blade "
+      },
+      {
+       "t": "breaks",
+       "n": 3
+      },
+      {
+       "t": " that wall, they meet and a light gas rises toward your face. The gas "
+      },
+      {
+       "t": "dissolving",
+       "n": 4
+      },
+      {
+       "t": " in the water on the eye turns into an acid far too weak to hurt you. A dull knife does not help, nor "
+      },
+      {
+       "t": "does a cold onion give",
+       "n": 5
+      },
+      {
+       "t": " off much of the gas at all."
+      }
+     ],
+     "tr": [
+      "양파의 방어 물질은 세포가 찢겨 열릴 때에만 풀려 나온다.",
+      "그 채소는 살 속에 효소와 그 연료를 따로 떨어진 방에 두고 있어서, 칼이 들어올 때까지 둘을 떼어 놓는다.",
+      "칼날이 그 벽을 깨뜨리면 둘이 만나고, 가벼운 기체가 얼굴 쪽으로 올라온다.",
+      "눈 위의 물에 녹아든 그 기체는 사람을 다치게 하기에는 턱없이 약한 산으로 바뀐다.",
+      "무딘 칼은 도움이 되지 않고, 차가운 양파도 그 기체를 그다지 많이 내뿜지 않는다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "방어 물질이 풀려 나오는 대상이므로 is released.",
+       "wrong_ex": "releases"
+      },
+      {
+       "n": 2,
+       "point": "소유격 관계대명사",
+       "ox": "O",
+       "expl": "뒤에 무관사 명사 fesh가 이어지므로 소유격 whose.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 3,
+       "point": "시간 부사절의 시제",
+       "ox": "O",
+       "expl": "시간을 나타내는 부사절에서는 미래 대신 현재시제를 쓴다.",
+       "wrong_ex": "will break"
+      },
+      {
+       "n": 4,
+       "point": "분사 (수동, 후치수식)",
+       "ox": "X",
+       "expl": "기체가 녹아 있는 대상이므로 과거분사 dissolved로 고친다.",
+       "fix": "dissolved"
+      },
+      {
+       "n": 5,
+       "point": "Nor 도치",
+       "ox": "O",
+       "expl": "부정어 nor가 앞에 오면 주어와 동사를 도치한다.",
+       "wrong_ex": "a cold onion gives"
+      }
+     ]
+    },
+    {
+     "set": 163,
+     "title": "터널 불빛이 주황색인 이유",
+     "passage": [
+      {
+       "t": "The orange light of the lamps in older road tunnels "
+      },
+      {
+       "t": "come",
+       "n": 1
+      },
+      {
+       "t": " from sodium gas. "
+      },
+      {
+       "t": "Burning",
+       "n": 2
+      },
+      {
+       "t": " at a single wavelength, the lamp wastes almost no energy on colours the eye hardly uses. Fog is the condition "
+      },
+      {
+       "t": "in which",
+       "n": 3
+      },
+      {
+       "t": " that single colour helps most, because one wavelength scatters less than mixed light. Engineers "
+      },
+      {
+       "t": "must have known",
+       "n": 4
+      },
+      {
+       "t": " this long before the first tunnel opened. If the tubes "
+      },
+      {
+       "t": "had cost",
+       "n": 5
+      },
+      {
+       "t": " less to replace, orange tunnels would still be a normal sight today."
+      }
+     ],
+     "tr": [
+      "오래된 도로 터널에 달린 등의 주황색 빛은 나트륨 기체에서 나온다.",
+      "단 하나의 파장으로 타기 때문에 그 등은 눈이 거의 쓰지 않는 색에 에너지를 거의 낭비하지 않는다.",
+      "안개는 그 단색이 가장 큰 도움이 되는 조건인데, 하나의 파장이 섞인 빛보다 덜 흩어지기 때문이다.",
+      "기술자들은 첫 터널이 열리기 훨씬 전에 이 점을 틀림없이 알고 있었을 것이다.",
+      "그 관을 갈아 끼우는 비용이 더 적게 들었더라면, 주황색 터널이 오늘날에도 여전히 흔한 풍경일 것이다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "주어·동사 수 일치 (주어 뒤 수식어구)",
+       "ox": "X",
+       "expl": "주어는 The orange glow이므로 단수동사 comes로 고친다. of 이하는 수식어구다.",
+       "fix": "comes"
+      },
+      {
+       "n": 2,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "의미상 주어인 the lamp가 타는 주체이므로 현재분사 Burning.",
+       "wrong_ex": "Burned"
+      },
+      {
+       "n": 3,
+       "point": "전치사 + 관계대명사",
+       "ox": "O",
+       "expl": "뒤에 완전한 절이 오고 condition을 받는 전치사 in이 필요하므로 in which. 전치사 뒤에는 that을 쓸 수 없다.",
+       "wrong_ex": "which / in that"
+      },
+      {
+       "n": 4,
+       "point": "조동사 + have p.p.",
+       "ox": "O",
+       "expl": "과거 일에 대한 강한 추측이므로 must have known.",
+       "wrong_ex": "must know"
+      },
+      {
+       "n": 5,
+       "point": "가정법 시제 (if절)",
+       "ox": "O",
+       "expl": "과거 사실의 반대를 가정하는 if절이므로 had cost. 주절 끝의 today가 혼합 가정법임을 알려 준다.",
+       "wrong_ex": "cost"
+      }
+     ]
+    },
+    {
+     "set": 164,
+     "title": "피아노 조율사의 타협",
+     "passage": [
+      {
+       "t": "What",
+       "n": 1
+      },
+      {
+       "t": " a tuner looks for is not purity but an even spread of error. A pure fifth is pulled very slightly flat "
+      },
+      {
+       "t": "to keep",
+       "n": 2
+      },
+      {
+       "t": " all twelve keys usable. A good tuner listens to the beats, counts them, and "
+      },
+      {
+       "t": "adjusting",
+       "n": 3
+      },
+      {
+       "t": " the pin by a hair. The sound of a modern piano is therefore less pure than "
+      },
+      {
+       "t": "that",
+       "n": 4
+      },
+      {
+       "t": " of an old harpsichord tuned the old way. Never "
+      },
+      {
+       "t": "does a single key come",
+       "n": 5
+      },
+      {
+       "t": " out perfectly in tune, and that is the whole point."
+      }
+     ],
+     "tr": [
+      "조율사가 찾는 것은 순수함이 아니라 오차를 고르게 퍼뜨리는 일이다.",
+      "순정 5도는 열두 조성을 모두 쓸 수 있게 하려고 아주 조금 낮게 당겨 둔다.",
+      "좋은 조율사는 울림을 듣고, 그 횟수를 세고, 핀을 머리카락 한 올만큼 돌린다.",
+      "그래서 현대 피아노의 소리는 옛 방식으로 조율한 오래된 하프시코드의 그것보다 덜 순수하다.",
+      "어느 한 건반도 완벽하게 맞아떨어지는 법이 없는데, 바로 그것이 핵심이다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "관계대명사 what",
+       "ox": "O",
+       "expl": "선행사 없이 절 전체가 주어 역할을 하므로 What.",
+       "wrong_ex": "That"
+      },
+      {
+       "n": 2,
+       "point": "부정사 (목적)",
+       "ox": "O",
+       "expl": "'~하기 위해'를 나타내는 부사적 용법.",
+       "wrong_ex": "for keeping"
+      },
+      {
+       "n": 3,
+       "point": "병렬 구조 (listens– counts–adjusts)",
+       "ox": "X",
+       "expl": "listens, counts와 and로 이어지므로 adjusts로 고친다.",
+       "fix": "adjusts"
+      },
+      {
+       "n": 4,
+       "point": "비교 대상의 일치",
+       "ox": "O",
+       "expl": "앞의 단수명사 The sound를 받으므로 that. 복수를 받을 때가 those다.",
+       "wrong_ex": "those"
+      },
+      {
+       "n": 5,
+       "point": "Never 도치",
+       "ox": "O",
+       "expl": "부정어 Never가 문두에 오면 주어와 동사를 도치한다.",
+       "wrong_ex": "a single key comes"
+      }
+     ]
+    }
+   ],
+   "id": "기본-41",
+   "pdf": true
+  },
+  {
+   "level": "기본",
+   "round": 42,
+   "sets": [
+    {
+     "set": 165,
+     "title": "스스로는 간지럼을 못 태우는 이유",
+     "passage": [
+      {
+       "t": "A touch "
+      },
+      {
+       "t": "delivered",
+       "n": 1
+      },
+      {
+       "t": " by your own hand never feels ticklish. The part of the brain that plans your moves "
+      },
+      {
+       "t": "sends",
+       "n": 2
+      },
+      {
+       "t": " a copy of each order to the sensing areas just before the fingers arrive. Tests with a robot arm suggested that a delay of a fifth of a second "
+      },
+      {
+       "t": "brought",
+       "n": 3
+      },
+      {
+       "t": " the giggles back. "
+      },
+      {
+       "t": "What",
+       "n": 4
+      },
+      {
+       "t": " the brain cuts out is not the touch but the surprise it would normally bring. Only when the guess fails "
+      },
+      {
+       "t": "the skin reports",
+       "n": 5
+      },
+      {
+       "t": " a tickle."
+      }
+     ],
+     "tr": [
+      "자기 손으로 전한 접촉은 결코 간지럽게 느껴지지 않는다.",
+      "움직임을 계획하는 뇌 부위는 손가락이 닿기 직전에 각 명령의 사본을 감각 영역으로 보낸다.",
+      "로봇 팔을 이용한 실험은 5분의 1초의 지연이 웃음을 되돌려 놓았다는 것을 시사했다.",
+      "뇌가 지우는 것은 접촉 그 자체가 아니라 그 접촉이 평소에 가져올 놀라움이다.",
+      "예측이 빗나갈 때에만 피부는 간지럼을 알린다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "touch는 손에 의해 전해지는 대상이므로 과거분사 delivered.",
+       "wrong_ex": "delivering"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (주어 뒤 수식어구)",
+       "ox": "O",
+       "expl": "주어는 The region이고 that절은 수식어구이므로 단수동사 sends.",
+       "wrong_ex": "send"
+      },
+      {
+       "n": 3,
+       "point": "suggest (시사) + 시제 일치",
+       "ox": "O",
+       "expl": "여기서 suggest는 '시사하다'이므로 종속절을 주절 과거에 맞춰 brought.",
+       "wrong_ex": "bring"
+      },
+      {
+       "n": 4,
+       "point": "관계대명사 what",
+       "ox": "O",
+       "expl": "선행사 없이 주어 자리의 명사절을 이끌므로 what.",
+       "wrong_ex": "That"
+      },
+      {
+       "n": 5,
+       "point": "Only + 부사절 도치",
+       "ox": "X",
+       "expl": "Only가 이끄는 부사절이 문두에 오면 주절을 도치한다.",
+       "fix": "does the skin report"
+      }
+     ]
+    },
+    {
+     "set": 166,
+     "title": "얼음이 미끄러운 진짜 이유",
+     "passage": [
+      {
+       "t": "Blamed",
+       "n": 1
+      },
+      {
+       "t": " for a hundred years on the weight of the skater, the slipperiness of ice has a much simpler cause. Until tools grew sharp enough, scientists "
+      },
+      {
+       "t": "have believed",
+       "n": 2
+      },
+      {
+       "t": " that the blade pressed a thin path of water under itself. The molecules in the very top layer of the ice "
+      },
+      {
+       "t": "have",
+       "n": 3
+      },
+      {
+       "t": " nothing above them to hold on to. They form a loose film "
+      },
+      {
+       "t": "in which",
+       "n": 4
+      },
+      {
+       "t": " bonds break and form again all day long, even at twenty degrees below zero. Inside that film the molecules move "
+      },
+      {
+       "t": "as freely as",
+       "n": 5
+      },
+      {
+       "t": " those in a pool of water."
+      }
+     ],
+     "tr": [
+      "백 년 동안 스케이트 타는 사람의 무게 탓으로 돌려졌지만, 얼음의 미끄러움에는 훨씬 단순한 원인이 있다.",
+      "도구가 충분히 정밀해지기 전까지 과학자들은 날이 제 밑에 얇은 물길을 눌러 만든다고 믿어 왔었다.",
+      "얼음 맨 윗층의 분자들은 위쪽에 붙잡을 것이 아무것도 없다.",
+      "그 분자들은 영하 20도에서도 결합이 온종일 끊어졌다 다시 생기는 느슨한 막을 이룬다.",
+      "그 막 안에서 분자들은 물웅덩이 속 분자들만큼이나 자유롭게 움직인다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (수동)",
+       "ox": "O",
+       "expl": "미끄러움은 탓으로 돌려지는 대상이므로 과거분사 Blamed.",
+       "wrong_ex": "Blaming"
+      },
+      {
+       "n": 2,
+       "point": "과거완료",
+       "ox": "X",
+       "expl": "기준 시점(instruments grew)보다 앞선 일이므로 과거완료로 고친다.",
+       "fix": "had believed"
+      },
+      {
+       "n": 3,
+       "point": "주어·동사 수 일치 (주어 뒤 수식어구)",
+       "ox": "O",
+       "expl": "주어는 The molecules이므로 복수동사 have.",
+       "wrong_ex": "has"
+      },
+      {
+       "n": 4,
+       "point": "전치사 + 관계대명사",
+       "ox": "O",
+       "expl": "bonds break in the film이므로 in which. 전치사 뒤에는 that을 쓸 수 없다.",
+       "wrong_ex": "which / in that"
+      },
+      {
+       "n": 5,
+       "point": "원급 비교 (부사)",
+       "ox": "O",
+       "expl": "as ~ as 사이에는 원급이 온다.",
+       "wrong_ex": "as more freely as"
+      }
+     ]
+    },
+    {
+     "set": 167,
+     "title": "수영장 냄새의 정체",
+     "passage": [
+      {
+       "t": "The strong smell of an indoor pool "
+      },
+      {
+       "t": "is produced",
+       "n": 1
+      },
+      {
+       "t": " not by chlorine but by chloramines. Chloramines form when chlorine meets the sweat and skin cells "
+      },
+      {
+       "t": "carried",
+       "n": 2
+      },
+      {
+       "t": " into the water by swimmers. A clean pool keeps "
+      },
+      {
+       "t": "its",
+       "n": 3
+      },
+      {
+       "t": " chloramine level low by adding fresh water every day. Most of the smell in the air above the water "
+      },
+      {
+       "t": "come",
+       "n": 4
+      },
+      {
+       "t": " from these chemicals. It is these chemicals, not the chlorine itself, "
+      },
+      {
+       "t": "that",
+       "n": 5
+      },
+      {
+       "t": " sting the eyes of tired swimmers."
+      }
+     ],
+     "tr": [
+      "실내 수영장의 강한 냄새는 염소가 아니라 클로라민이 만들어 낸다.",
+      "클로라민은 염소가 수영하는 사람들에 의해 물속으로 실려 들어온 땀과 피부 세포를 만날 때 생긴다.",
+      "깨끗한 수영장은 매일 새 물을 보충해 클로라민 농도를 낮게 유지한다.",
+      "물 위 공기 중 냄새의 대부분은 이 화학물질에서 나온다.",
+      "지친 수영객의 눈을 따갑게 하는 것은 염소 자체가 아니라 바로 이 화학물질이다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "냄새는 만들어지는 대상이므로 is produced.",
+       "wrong_ex": "produces"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "땀과 피부 세포는 실려 들어오는 대상이므로 과거분사 carried.",
+       "wrong_ex": "carrying"
+      },
+      {
+       "n": 3,
+       "point": "대명사 수 일치",
+       "ox": "O",
+       "expl": "앞의 A well-run pool을 받으므로 단수 its.",
+       "wrong_ex": "their"
+      },
+      {
+       "n": 4,
+       "point": "부분표현 수일치",
+       "ox": "X",
+       "expl": "「Most of + 단수(불가산) 명사」는 단수 취급하므로 comes로 고 친다.",
+       "fix": "comes"
+      },
+      {
+       "n": 5,
+       "point": "It ~ that 강조구문",
+       "ox": "O",
+       "expl": "these compounds를 강조하는 It ~ that 구문. 관계대명사 what 은 쓸 수 없다.",
+       "wrong_ex": "what"
+      }
+     ]
+    },
+    {
+     "set": 168,
+     "title": "아무도 나서지 않는 군중",
+     "passage": [
+      {
+       "t": "The silence of a crowd "
+      },
+      {
+       "t": "was long blamed",
+       "n": 1
+      },
+      {
+       "t": " on the coldness of city life. Later tests showed that each person who "
+      },
+      {
+       "t": "joins",
+       "n": 2
+      },
+      {
+       "t": " the crowd makes a call for help less likely. People in the crowd are not "
+      },
+      {
+       "t": "confusing",
+       "n": 3
+      },
+      {
+       "t": " about what is happening; they are waiting for someone else to move. "
+      },
+      {
+       "t": "Because",
+       "n": 4
+      },
+      {
+       "t": " the duty spreads across everyone watching, no single person feels it. Classes now teach a caller to name one person, to meet their eyes, and "
+      },
+      {
+       "t": "to ask",
+       "n": 5
+      },
+      {
+       "t": " directly for help."
+      }
+     ],
+     "tr": [
+      "군중의 침묵은 오랫동안 도시 생활의 냉담함 탓으로 돌려졌다.",
+      "이후의 실험들은 군중에 한 사람이 합류할 때마다 도움을 청하는 전화가 걸릴 가능성이 더 낮아진다는 것을 보여 주었다.",
+      "군중 속 사람들은 무슨 일이 벌어지는지 몰라 혼란스러운 것이 아니라, 다른 누군가가 나서기를 기다리고 있는 것이다.",
+      "그 책임이 지켜보는 모든 사람에게 흩어지기 때문에, 어느 한 사람도 그 책임을 느끼지 않는다.",
+      "요즘 수업은 도움을 청하는 사람에게 한 사람을 지목하고, 그 사람과 눈을 맞추고, 곧바로 도움을 요청하라고 가르친다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "침묵은 탓으로 돌려진 대상이므로 was blamed.",
+       "wrong_ex": "long blamed"
+      },
+      {
+       "n": 2,
+       "point": "주격 관계대명사 + 수일치",
+       "ox": "O",
+       "expl": "선행사가 each person이므로 단수동사 joins.",
+       "wrong_ex": "join"
+      },
+      {
+       "n": 3,
+       "point": "감정분사(감정동사)",
+       "ox": "X",
+       "expl": "구경꾼은 혼란을 느끼는 쪽이므로 과거분사 confused로 고친다.",
+       "fix": "confused"
+      },
+      {
+       "n": 4,
+       "point": "접속사 because",
+       "ox": "O",
+       "expl": "뒤에 절이 오므로 접속사를 쓴다. because of는 전치사다.",
+       "wrong_ex": "Because of"
+      },
+      {
+       "n": 5,
+       "point": "병렬 구조",
+       "ox": "O",
+       "expl": "앞의 to name, to meet와 나란한 형태여야 하므로 to ask.",
+       "wrong_ex": "asking"
+      }
+     ]
+    }
+   ],
+   "id": "기본-42",
+   "pdf": true
+  },
+  {
+   "level": "기본",
+   "round": 43,
+   "sets": [
+    {
+     "set": 169,
+     "title": "신문지가 노랗게 변하는 이유",
+     "passage": [
+      {
+       "t": "Newspaper paper is made from wood pulp, which keeps almost all of the wood in the sheet. The lignin that glues the fibres together "
+      },
+      {
+       "t": "breaks",
+       "n": 1
+      },
+      {
+       "t": " by sunlight into yellow chemicals. Book paper, "
+      },
+      {
+       "t": "from which",
+       "n": 2
+      },
+      {
+       "t": " the lignin has been washed out, stays white for hundreds of years. "
+      },
+      {
+       "t": "Stored",
+       "n": 3
+      },
+      {
+       "t": " in a dark box, a newspaper turns yellow far more slowly than one left in the sun. A librarian can tell at a glance "
+      },
+      {
+       "t": "how old a sheet is",
+       "n": 4
+      },
+      {
+       "t": ", and that is the price of paper made "
+      },
+      {
+       "t": "to be read",
+       "n": 5
+      },
+      {
+       "t": " once."
+      }
+     ],
+     "tr": [
+      "신문지는 나무의 거의 전부를 종이 안에 남겨 두는 목재 펄프로 만든다.",
+      "섬유를 붙여 주는 리그닌은 햇빛에 의해 노란 화학물질로 분해된다.",
+      "리그닌을 씻어 낸 책 종이는 수백 년 동안 하얗게 남는다.",
+      "어두운 상자에 보관하면 신문은 햇볕에 둔 것보다 훨씬 느리게 누렇게 변한다.",
+      "사서는 종이가 얼마나 오래되었는지 한눈에 알 수 있는데, 그것이 한 번 읽히도록 만들어진 종이가 치르는 대가다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "X",
+       "expl": "뒤에 by sunlight가 있고 리그닌은 분해되는 대상이므로 is broken 으로 고친다.",
+       "fix": "is broken"
+      },
+      {
+       "n": 2,
+       "point": "전치사 + 관계대명사",
+       "ox": "O",
+       "expl": "리그닌이 책 종이에서 씻겨 나간 것이므로 from which. 전치사 뒤에는 that을 쓸 수 없다.",
+       "wrong_ex": "which / from that"
+      },
+      {
+       "n": 3,
+       "point": "분사구문 (수동)",
+       "ox": "O",
+       "expl": "신문은 보관되는 대상이므로 과거분사 Stored.",
+       "wrong_ex": "Storing"
+      },
+      {
+       "n": 4,
+       "point": "간접의문문 어순",
+       "ox": "O",
+       "expl": "의문사절이 목적어이므로 「의문사 + 주어 + 동사」 어순.",
+       "wrong_ex": "how old is a sheet"
+      },
+      {
+       "n": 5,
+       "point": "부정사의 수동형",
+       "ox": "O",
+       "expl": "종이는 읽히는 대상이므로 to be read.",
+       "wrong_ex": "to read"
+      }
+     ]
+    },
+    {
+     "set": 170,
+     "title": "기린의 목과 혈압",
+     "passage": [
+      {
+       "t": "A giraffe's heart pushes blood up two metres of neck at twice the pressure a human heart needs. The arteries in its lower legs "
+      },
+      {
+       "t": "are wrapped",
+       "n": 1
+      },
+      {
+       "t": " in tight skin that works like a pilot's special suit. A net of fine blood vessels under the skull "
+      },
+      {
+       "t": "soaks up",
+       "n": 2
+      },
+      {
+       "t": " the rush that a lowered head sends. "
+      },
+      {
+       "t": "Bending",
+       "n": 3
+      },
+      {
+       "t": " down to drink, the animal leans on that net, "
+      },
+      {
+       "t": "which",
+       "n": 4
+      },
+      {
+       "t": " empties again as the neck comes up. Not until the head is fully raised "
+      },
+      {
+       "t": "the pressure in the brain returns",
+       "n": 5
+      },
+      {
+       "t": " to normal."
+      }
+     ],
+     "tr": [
+      "기린의 심장은 사람 심장에 필요한 압력의 두 배로 2미터 길이의 목 위로 피를 밀어 올린다.",
+      "아랫다리의 동맥은 조종사의 특수복처럼 작동하는 팽팽한 피부에 감싸여 있다.",
+      "두개골 아래쪽의 가는 혈관 그물망이 고개를 숙일 때 몰려오는 압력을 빨아들인다.",
+      "물을 마시려고 고개를 숙일 때 기린은 그 그물망에 기대는데, 그 그물망은 목이 올라오면 다시 비워진다.",
+      "고개가 완전히 들린 뒤에야 뇌 속 압력이 정상으로 돌아온다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "동맥은 감싸이는 대상이므로 are wrapped.",
+       "wrong_ex": "wrap"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (주어 뒤 수식어구)",
+       "ox": "O",
+       "expl": "주어는 A web이고 of 이하는 수식어구이므로 단수동사 soaks up.",
+       "wrong_ex": "soak up"
+      },
+      {
+       "n": 3,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "기린이 몸을 숙이는 주체이므로 능동의 Bending.",
+       "wrong_ex": "Bent"
+      },
+      {
+       "n": 4,
+       "point": "계속적 용법 which",
+       "ox": "O",
+       "expl": "앞의 that web을 보충 설명하는 which. that은 계속적 용법에 쓸수 없다.",
+       "wrong_ex": "that"
+      },
+      {
+       "n": 5,
+       "point": "Not until 도치",
+       "ox": "X",
+       "expl": "Not until이 이끄는 부사절이 문두에 오면 주절을 도치한다.",
+       "fix": "does the pressure in the brain return"
+      }
+     ]
+    },
+    {
+     "set": 171,
+     "title": "북극에서 흔들리는 나침반",
+     "passage": [
+      {
+       "t": "Drawn",
+       "n": 1
+      },
+      {
+       "t": " by the hot liquid core of the planet, a compass needle never points exactly to the true North Pole. The spot "
+      },
+      {
+       "t": "where",
+       "n": 2
+      },
+      {
+       "t": " explorers once put a flag on the ice now lies hundreds of kilometres away. What the needle follows "
+      },
+      {
+       "t": "are",
+       "n": 3
+      },
+      {
+       "t": " not a fixed point but a moving patch of liquid iron. Mapmakers "
+      },
+      {
+       "t": "must have redrawn",
+       "n": 4
+      },
+      {
+       "t": " the northern maps five times since 1990. So quickly "
+      },
+      {
+       "t": "has the pole moved",
+       "n": 5
+      },
+      {
+       "t": " that the old maps are now useless."
+      }
+     ],
+     "tr": [
+      "행성의 뜨거운 액체 핵에 이끌려, 나침반 바늘은 결코 진짜 북극을 정확히 가리키지 않는다.",
+      "탐험가들이 한때 얼음 위에 깃발을 꽂았던 그 지점은 이제 수백 킬로미터 떨어진 곳에 있다.",
+      "바늘이 따라가는 것은 고정된 한 점이 아니라 움직이는 액체 철 덩어리다.",
+      "지도 제작자들은 1990년 이후로 북쪽 지도를 다섯 번은 다시 그렸음이 틀림없다.",
+      "극이 너무나 빠르게 움직여서 옛 지도는 이제 쓸모가 없다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (수동)",
+       "ox": "O",
+       "expl": "바늘은 이끌리는 대상이므로 과거분사 Drawn.",
+       "wrong_ex": "Drawing"
+      },
+      {
+       "n": 2,
+       "point": "관계부사 where",
+       "ox": "O",
+       "expl": "선행사가 장소이고 뒤에 완전한 절이 오므로 where.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 3,
+       "point": "주어·동사 수 일치 (명사절 주어)",
+       "ox": "X",
+       "expl": "What이 이끄는 명사절 주어는 단수 취급하므로 is로 고친다.",
+       "fix": "is"
+      },
+      {
+       "n": 4,
+       "point": "조동사 + 완료시제",
+       "ox": "O",
+       "expl": "과거의 일에 대한 강한 추측이므로 must have p.p.",
+       "wrong_ex": "must redraw"
+      },
+      {
+       "n": 5,
+       "point": "So + 부사 도치",
+       "ox": "O",
+       "expl": "So + 부사가 문두에 오면 주어와 조동사를 도치한다.",
+       "wrong_ex": "the pole has moved"
+      }
+     ]
+    },
+    {
+     "set": 172,
+     "title": "고층 건물 옥상의 물탱크",
+     "passage": [
+      {
+       "t": "The steel drum "
+      },
+      {
+       "t": "bolted",
+       "n": 1
+      },
+      {
+       "t": " to a New York roof is not a leftover from the last century. Above six floors the city's water pressure fails, and "
+      },
+      {
+       "t": "there seems to be",
+       "n": 2
+      },
+      {
+       "t": " thirteen thousand of these tanks over Manhattan. "
+      },
+      {
+       "t": "What",
+       "n": 3
+      },
+      {
+       "t": " keeps the taps running on the top floor is gravity, not a pump. "
+      },
+      {
+       "t": "Although",
+       "n": 4
+      },
+      {
+       "t": " the drum looks old, it costs far less than a pump that runs all day. Workers still climb the ladders, tighten the steel bands, and "
+      },
+      {
+       "t": "replace",
+       "n": 5
+      },
+      {
+       "t": " the wooden boards by hand."
+      }
+     ],
+     "tr": [
+      "뉴욕의 옥상에 볼트로 고정된 강철 드럼은 지난 세기의 잔재가 아니다.",
+      "6층 위로는 도시의 수압이 닿지 못해서, 맨해튼 하늘 위에는 이런 물탱크가 1만 3천 개쯤 있는 것으로 보인다.",
+      "꼭대기 층의 수도꼭지가 계속 나오게 하는 것은 펌프가 아니라 중력이다.",
+      "그 드럼은 낡아 보이지만, 온종일 돌아가는 펌프보다 비용이 훨씬 적게 든다.",
+      "작업자들은 여전히 사다리를 오르고, 강철 테를 조이고, 나무 널을 손으로 갈아 끼운다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "드럼은 볼트로 고정되는 대상이므로 과거분사 bolted.",
+       "wrong_ex": "bolting"
+      },
+      {
+       "n": 2,
+       "point": "There seem to be 수일치",
+       "ox": "X",
+       "expl": "뒤의 thirteen thousand가 복수이므로 there seem to be로 고친다.",
+       "fix": "there seem to be"
+      },
+      {
+       "n": 3,
+       "point": "관계대명사 what",
+       "ox": "O",
+       "expl": "선행사 없이 주어 자리의 명사절을 이끌므로 what.",
+       "wrong_ex": "That"
+      },
+      {
+       "n": 4,
+       "point": "접속사 although",
+       "ox": "O",
+       "expl": "뒤에 절이 오므로 접속사를 쓴다. Despite는 전치사다.",
+       "wrong_ex": "Despite"
+      },
+      {
+       "n": 5,
+       "point": "병렬 구조",
+       "ox": "O",
+       "expl": "앞의 climb, tighten과 나란한 형태여야 하므로 replace.",
+       "wrong_ex": "replacing"
+      }
+     ]
+    }
+   ],
+   "id": "기본-43",
+   "pdf": true
+  },
+  {
+   "level": "기본",
+   "round": 44,
+   "sets": [
+    {
+     "set": 173,
+     "title": "마지막 계단에서 헛디디는 이유",
+     "passage": [
+      {
+       "t": "Climbed",
+       "n": 1
+      },
+      {
+       "t": " a stairway they know well, most people build a picture of step height in the brain. Once that picture is set, the pattern keeps going without "
+      },
+      {
+       "t": "being checked",
+       "n": 2
+      },
+      {
+       "t": " against the steps ahead. The leg pushes the foot down to the exact height "
+      },
+      {
+       "t": "at which",
+       "n": 3
+      },
+      {
+       "t": " the next step should be. Climbers then find the foot "
+      },
+      {
+       "t": "hanging",
+       "n": 4
+      },
+      {
+       "t": " in empty air for a very short moment. No longer "
+      },
+      {
+       "t": "does the eye guide",
+       "n": 5
+      },
+      {
+       "t": " each step, and that small gap between habit and real life is what makes the body shake."
+      }
+     ],
+     "tr": [
+      "잘 아는 계단을 오를 때 대부분의 사람은 머릿속에 계단 높이에 대한 그림을 만든다.",
+      "그 그림이 한번 정해지면, 그 패턴은 앞쪽 계단과 대조해 점검되지 않은 채 계속 돌아간다.",
+      "다리는 다음 계단이 있어야 할 바로 그 높이까지 발을 밀어 내린다.",
+      "그래서 오르는 사람은 발이 아주 짧은 순간 허공에 떠 있는 것을 느낀다.",
+      "더 이상 눈이 걸음마다를 이끌지 않으며, 습관과 실제 사이의 그 작은 틈이 몸을 흔들리게 만든다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "X",
+       "expl": "의미상 주어인 most people이 계단을 오르는 주체이므로 현재분사 Climbing으로 고친다.",
+       "fix": "Climbing"
+      },
+      {
+       "n": 2,
+       "point": "동명사의 수동",
+       "ox": "O",
+       "expl": "점검되는 쪽은 the pattern이므로 전치사 without 뒤에 동명사의 수동형 being checked를 쓴다.",
+       "wrong_ex": "checking"
+      },
+      {
+       "n": 3,
+       "point": "전치사 + 관계대명사",
+       "ox": "O",
+       "expl": "뒤에 완전한 절이 오고 height를 받는 전치사 at이 필요하므로 at which. 전치사 뒤에는 that을 쓸 수 없다.",
+       "wrong_ex": "which / at that"
+      },
+      {
+       "n": 4,
+       "point": "목적격보어 분사 (능동)",
+       "ox": "O",
+       "expl": "find + 목적어 + 분사. 발이 떠 있는 주체이므로 현재분사 hanging.",
+       "wrong_ex": "hung"
+      },
+      {
+       "n": 5,
+       "point": "No longer 도치",
+       "ox": "O",
+       "expl": "부정어구 No longer가 문두에 오면 주어와 동사를 도치한다.",
+       "wrong_ex": "the eye guides"
+      }
+     ]
+    },
+    {
+     "set": 174,
+     "title": "음료 캔 바닥이 오목한 이유",
+     "passage": [
+      {
+       "t": "The bottom of a metal drink can "
+      },
+      {
+       "t": "is stamped",
+       "n": 1
+      },
+      {
+       "t": " into a shallow dome before the top is closed. The physics behind those thin walls "
+      },
+      {
+       "t": "is",
+       "n": 2
+      },
+      {
+       "t": " simple, because a curve holds pressure better than a flat sheet does. Metal "
+      },
+      {
+       "t": "rolled",
+       "n": 3
+      },
+      {
+       "t": " very thin would swell and rock on the shelf if the bottom stayed flat. The dome, "
+      },
+      {
+       "t": "that",
+       "n": 4
+      },
+      {
+       "t": " engineers borrowed from the Roman arch, costs the factory no extra metal. One curve saves metal, holds the gas inside, and "
+      },
+      {
+       "t": "keeps",
+       "n": 5
+      },
+      {
+       "t": " every can standing level in a box."
+      }
+     ],
+     "tr": [
+      "금속 음료 캔의 바닥은 윗면이 닫히기 전에 얕은 돔 모양으로 찍힌다.",
+      "그 얇은 벽 뒤의 물리는 간단한데, 곡면이 평평한 판보다 압력을 더 잘 견디기 때문이다.",
+      "아주 얇게 압연된 금속은 바닥이 평평하다면 부풀어 올라 선반 위에서 흔들릴 것이다.",
+      "기술자들이 로마의 아치에서 빌려 온 그 돔은 공장에 금속을 더 쓰게 하지 않는다.",
+      "곡면 하나가 금속을 아끼고, 기체를 가두고, 모든 캔을 상자 안에 수평으로 세워 둔다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "바닥이 찍히는 대상이므로 is stamped.",
+       "wrong_ex": "stamps"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (학문명)",
+       "ox": "O",
+       "expl": "physics처럼 -s로 끝나는 학문명은 단수 취급한다. 주어는 The physics이고 behind 이하는 수식어구다.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 3,
+       "point": "분사 (수동, 후치수식)",
+       "ox": "O",
+       "expl": "금속이 압연되는 대상이므로 과거분사 rolled가 Metal을 뒤에서 수식한다.",
+       "wrong_ex": "rolling"
+      },
+      {
+       "n": 4,
+       "point": "계속적 용법 관계대명사",
+       "ox": "X",
+       "expl": "콤마 뒤 계속적 용법에는 that을 쓸 수 없으므로 which로 고친다.",
+       "fix": "which"
+      },
+      {
+       "n": 5,
+       "point": "병렬 구조 (saves– holds–keeps)",
+       "ox": "O",
+       "expl": "saves, holds와 and로 이어지는 본동사이므로 keeps.",
+       "wrong_ex": "keeping"
+      }
+     ]
+    },
+    {
+     "set": 175,
+     "title": "박물관이 어두운 이유",
+     "passage": [
+      {
+       "t": "Watercolour paints are too weak "
+      },
+      {
+       "t": "to be left",
+       "n": 1
+      },
+      {
+       "t": " under a bright lamp for more than a few hours. A variety of plant dyes "
+      },
+      {
+       "t": "fades",
+       "n": 2
+      },
+      {
+       "t": " at different speeds, so one picture can lose a single colour and keep the rest. Museums keep their weakest paper works in a room "
+      },
+      {
+       "t": "where",
+       "n": 3
+      },
+      {
+       "t": " the light never rises above candle level. A colour that has gone "
+      },
+      {
+       "t": "cannot be brought",
+       "n": 4
+      },
+      {
+       "t": " back by any later work. Seldom "
+      },
+      {
+       "t": "does a museum trade",
+       "n": 5
+      },
+      {
+       "t": " a bright room for a faded picture."
+      }
+     ],
+     "tr": [
+      "수채 물감은 너무 약해서 밝은 조명 아래에 몇 시간 넘게 놓아둘 수 없다.",
+      "여러 식물성 염료는 저마다 다른 속도로 바래기 때문에, 한 그림이 색 하나만 잃고 나머지는 그대로 간직하기도 한다.",
+      "박물관은 가장 약한 종이 작품을 빛이 촛불 밝기를 결코 넘지 않는 방에 둔다.",
+      "한번 날아간 색은 나중의 어떤 작업으로도 되돌릴 수 없다.",
+      "박물관이 밝은 전시실을 얻자고 바랜 그림을 내주는 일은 좀처럼 없다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "부정사의 수동형",
+       "ox": "O",
+       "expl": "안료가 놓이는 대상이므로 too ~ to 뒤에 to be left.",
+       "wrong_ex": "to leave"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (a variety of)",
+       "ox": "X",
+       "expl": "「a variety of + 복수명사」는 복수 취급하므로 fade로 고친다. 단수가 되는 것은 The variety of다.",
+       "fix": "fade"
+      },
+      {
+       "n": 3,
+       "point": "관계부사 where",
+       "ox": "O",
+       "expl": "뒤에 완전한 절이 오고 선행사가 장소이므로 where.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 4,
+       "point": "조동사 + 수동태",
+       "ox": "O",
+       "expl": "색이 되돌려지는 대상이므로 cannot be brought back.",
+       "wrong_ex": "cannot bring"
+      },
+      {
+       "n": 5,
+       "point": "Seldom 도치",
+       "ox": "O",
+       "expl": "준부정어 Seldom이 문두에 오면 주어와 동사를 도치한다.",
+       "wrong_ex": "a museum trades"
+      }
+     ]
+    },
+    {
+     "set": 176,
+     "title": "밤에만 잡히는 먼 라디오",
+     "passage": [
+      {
+       "t": "By day most AM radio signals "
+      },
+      {
+       "t": "are absorbed",
+       "n": 1
+      },
+      {
+       "t": " by the lowest layer of the sky. "
+      },
+      {
+       "t": "Freed",
+       "n": 2
+      },
+      {
+       "t": " from that layer after sunset, the same waves rise to a mirror sixty kilometres higher and bounce back to the ground. Six hundred kilometres "
+      },
+      {
+       "t": "are",
+       "n": 3
+      },
+      {
+       "t": " nothing for a signal that travels this way. Radio stations once cut their power at dusk "
+      },
+      {
+       "t": "to stop",
+       "n": 4
+      },
+      {
+       "t": " far-off stations from covering each other. Long before anyone could explain the effect, listeners "
+      },
+      {
+       "t": "had learned",
+       "n": 5
+      },
+      {
+       "t": " to turn the dial after midnight."
+      }
+     ],
+     "tr": [
+      "낮에는 AM 라디오 신호 대부분이 하늘의 가장 낮은 층에 흡수된다.",
+      "해가 진 뒤 그 층에서 풀려난 같은 전파는 60킬로미터 더 높은 거울까지 올라갔다가 지면으로 되돌아온다.",
+      "이렇게 가는 신호에게 600킬로미터는 아무것도 아니다.",
+      "라디오 방송국들은 멀리 있는 방송국끼리 서로를 덮어 버리지 않도록 해질 무렵 출력을 낮추곤 했다.",
+      "누구도 그 현상을 설명하지 못하던 때보다 훨씬 전에, 청취자들은 자정이 지나면 다이얼을 돌려 보는 법을 이미 익혀 두었다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "신호가 흡수되는 대상이므로 are absorbed.",
+       "wrong_ex": "absorb"
+      },
+      {
+       "n": 2,
+       "point": "분사구문 (수동)",
+       "ox": "O",
+       "expl": "전파가 풀려나는 대상이므로 과거분사 Freed.",
+       "wrong_ex": "Freeing"
+      },
+      {
+       "n": 3,
+       "point": "주어·동사 수 일치 (거리 표현)",
+       "ox": "X",
+       "expl": "거리·시간·금액은 한 덩어리로 보아 단수 취급하므로 is로 고친다.",
+       "fix": "is"
+      },
+      {
+       "n": 4,
+       "point": "부정사 (목적)",
+       "ox": "O",
+       "expl": "'~하기 위해'를 나타내는 부사적 용법.",
+       "wrong_ex": "for stopping"
+      },
+      {
+       "n": 5,
+       "point": "과거완료",
+       "ox": "O",
+       "expl": "설명이 가능해진 시점보다 앞선 일이므로 had learned.",
+       "wrong_ex": "have learned"
+      }
+     ]
+    }
+   ],
+   "id": "기본-44",
+   "pdf": true
+  },
+  {
+   "level": "기본",
+   "round": 45,
+   "sets": [
+    {
+     "set": 177,
+     "title": "놀이터에서 사라진 시소",
+     "passage": [
+      {
+       "t": "Playgrounds "
+      },
+      {
+       "t": "built",
+       "n": 1
+      },
+      {
+       "t": " in the 1970s almost always had a seesaw at one end. Safety rules written after many injury claims "
+      },
+      {
+       "t": "made",
+       "n": 2
+      },
+      {
+       "t": " the old plank almost impossible to put in. Unlike a slide, a seesaw also asks two children "
+      },
+      {
+       "t": "to agree",
+       "n": 3
+      },
+      {
+       "t": " on a rhythm before anything happens. Several cities "
+      },
+      {
+       "t": "have since reinstalled",
+       "n": 4
+      },
+      {
+       "t": " safer spring versions, and teachers say there are fewer fights in the yard. A seesaw "
+      },
+      {
+       "t": "would be",
+       "n": 5
+      },
+      {
+       "t": " the one thing on the playground that made children work together, and that is what those cities miss."
+      }
+     ],
+     "tr": [
+      "1970년대에 지어진 놀이터에는 거의 언제나 한쪽 끝에 시소가 있었다.",
+      "부상 배상 청구가 많아진 뒤에 만들어진 안전 규정은 그 낡은 널빤지를 설치하는 일을 거의 불가능하게 만들었다.",
+      "미끄럼틀과 달리 시소는 또한 아이 둘에게 무슨 일이 일어나기 전에 먼저 박자를 맞추자고 합의할 것을 요구한다.",
+      "몇몇 도시는 그 뒤로 더 안전한 용수철 형태를 다시 설치했고, 교사들은 운동장에서 다툼이 줄었다고 말한다.",
+      "시소는 놀이터에서 아이들을 함께 움직이게 만드는 유일한 기구였고, 그 도시들이 아쉬워하는 것이 바로 그 점이다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동, 후치수식)",
+       "ox": "O",
+       "expl": "놀이터가 지어지는 대상이므로 과거분사 built가 Playgrounds를 뒤에서 수식한다.",
+       "wrong_ex": "building"
+      },
+      {
+       "n": 2,
+       "point": "문장의 본동사 (과거)",
+       "ox": "O",
+       "expl": "주어 Safety codes 뒤에 수식어구가 길게 끼어 있고 뒤에 목적어가 있으므로 본동사 made.",
+       "wrong_ex": "making"
+      },
+      {
+       "n": 3,
+       "point": "목적격보어 to부정사 (ask)",
+       "ox": "O",
+       "expl": "ask는 목적격보어로 to부정사를 취한다.",
+       "wrong_ex": "agreeing"
+      },
+      {
+       "n": 4,
+       "point": "현재완료 (능동)",
+       "ox": "O",
+       "expl": "뒤에 목적어가 있으므로 능동의 have reinstalled.",
+       "wrong_ex": "have been reinstalled"
+      },
+      {
+       "n": 5,
+       "point": "과거의 습관·상태 used to",
+       "ox": "X",
+       "expl": "과거에 지속된 상태에는 would를 쓸 수 없으므로 used to be로 고 친다.",
+       "fix": "used to be"
+      }
+     ]
+    },
+    {
+     "set": 178,
+     "title": "밤에 피는 흰 꽃",
+     "passage": [
+      {
+       "t": "Just after sunset the smell of a night-flowering vine "
+      },
+      {
+       "t": "is releasing",
+       "n": 1
+      },
+      {
+       "t": " in slow waves. Moths "
+      },
+      {
+       "t": "hunting",
+       "n": 2
+      },
+      {
+       "t": " in near darkness read brightness, not colour, and they find the plant by smell. That is why white petals, "
+      },
+      {
+       "t": "which",
+       "n": 3
+      },
+      {
+       "t": " throw back almost all the moonlight that reaches them, do better than red ones. A plant with daytime visitors "
+      },
+      {
+       "t": "spends",
+       "n": 4
+      },
+      {
+       "t": " its money on colour instead and has almost no smell. Only on the sense its visitor really uses "
+      },
+      {
+       "t": "does a flower spend",
+       "n": 5
+      },
+      {
+       "t": " anything at all."
+      }
+     ],
+     "tr": [
+      "해가 진 직후 밤에 피는 덩굴의 냄새가 느린 물결처럼 뿜어져 나오고 있다.",
+      "거의 깜깜한 어둠 속에서 사냥하는 나방은 색이 아니라 밝기를 읽으며, 냄새로 그 식물을 찾아낸다.",
+      "그래서 자기에게 닿는 달빛을 거의 다 되쏘는 흰 꽃잎이 붉은 꽃잎보다 낫다.",
+      "낮에 찾아오는 손님을 둔 식물은 대신 색에 돈을 쓰고 냄새는 거의 나지 않는다.",
+      "꽃은 오직 자기 손님이 정말로 쓰는 감각에만 무언가를 쓴다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "진행형 수동태",
+       "ox": "X",
+       "expl": "향은 뿜어져 나오는 대상이므로 is being released로 고친다.",
+       "fix": "is being released"
+      },
+      {
+       "n": 2,
+       "point": "분사 (능동, 후치수식)",
+       "ox": "O",
+       "expl": "나방이 사냥하는 주체이므로 현재분사 hunting.",
+       "wrong_ex": "hunted"
+      },
+      {
+       "n": 3,
+       "point": "계속적 용법 관계대명사",
+       "ox": "O",
+       "expl": "콤마 뒤에서 white petals를 보충 설명하므로 which. that은 계속적 용법에 쓸 수 없다.",
+       "wrong_ex": "that"
+      },
+      {
+       "n": 4,
+       "point": "주어·동사 수 일치 (주어 뒤 수식어구)",
+       "ox": "O",
+       "expl": "주어는 A plant이므로 단수동사 spends. with 이하는 수식어구다.",
+       "wrong_ex": "spend"
+      },
+      {
+       "n": 5,
+       "point": "Only + 부사구 도치",
+       "ox": "O",
+       "expl": "Only가 이끄는 부사구가 문두에 오면 주어와 동사를 도치한다.",
+       "wrong_ex": "a fower spends"
+      }
+     ]
+    },
+    {
+     "set": 179,
+     "title": "가로등에 모이는 나방",
+     "passage": [
+      {
+       "t": "For millions of years the brightest light source above a moth "
+      },
+      {
+       "t": "had been",
+       "n": 1
+      },
+      {
+       "t": " the open sky. A street lamp offers a much nearer and smaller "
+      },
+      {
+       "t": "one",
+       "n": 2
+      },
+      {
+       "t": ", three metres above the road. High-speed film shows that the insect "
+      },
+      {
+       "t": "is not pulled",
+       "n": 3
+      },
+      {
+       "t": " toward the bulb at all. Instead the bulb becomes a centre around "
+      },
+      {
+       "t": "that",
+       "n": 4
+      },
+      {
+       "t": " the whole insect turns, because a moth always tilts its back toward the brightest light. The moth is not drawn in, not burned, but simply "
+      },
+      {
+       "t": "held",
+       "n": 5
+      },
+      {
+       "t": " in a circle it cannot leave."
+      }
+     ],
+     "tr": [
+      "수백만 년 동안 나방의 머리 위에서 가장 밝은 광원은 탁 트인 하늘이었다.",
+      "가로등은 훨씬 가깝고 훨씬 작은 광원을 도로 위 3미터 높이에 내건다.",
+      "고속 촬영 영상은 그 곤충이 전구 쪽으로 끌려가는 것이 전혀 아님을 보여 준다.",
+      "오히려 전구는 곤충 전체가 그것을 중심으로 도는 가운데점이 되는데, 나방은 늘 자기 등을 가장 밝은 빛 쪽으로 기울이기 때문이다.",
+      "나방은 끌려 들어간 것도, 타 버린 것도 아니고, 그저 빠져나갈 수 없는 원 안에 붙들려 있는 것이다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "과거완료",
+       "ox": "O",
+       "expl": "가로등이 등장한 시점보다 앞선 일이므로 had been.",
+       "wrong_ex": "has been"
+      },
+      {
+       "n": 2,
+       "point": "부정대명사 one (동종 대용)",
+       "ox": "O",
+       "expl": "앞의 light source와 같은 종류의 다른 것을 가리키므로 one. it은 바로 그 하늘 자체를 가리킨다.",
+       "wrong_ex": "it"
+      },
+      {
+       "n": 3,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "곤충이 끌려가는 대상이므로 is not pulled.",
+       "wrong_ex": "does not pull"
+      },
+      {
+       "n": 4,
+       "point": "전치사 + 관계대명사",
+       "ox": "X",
+       "expl": "전치사 뒤에는 that을 쓸 수 없으므로 which로 고친다. around which 뒤에는 완전한 절이 온다.",
+       "fix": "which"
+      },
+      {
+       "n": 5,
+       "point": "병렬 구조 (drawn– burned–held)",
+       "ox": "O",
+       "expl": "not A, not B, but C로 이어지는 과거분사 병렬이므로 held.",
+       "wrong_ex": "holding"
+      }
+     ]
+    },
+    {
+     "set": 180,
+     "title": "트랙의 출발선이 어긋난 이유",
+     "passage": [
+      {
+       "t": "The starting blocks in lane eight "
+      },
+      {
+       "t": "are placed",
+       "n": 1
+      },
+      {
+       "t": " almost nine metres ahead of "
+      },
+      {
+       "t": "those",
+       "n": 2
+      },
+      {
+       "t": " in lane one. The two straight parts are exactly the same length in every lane, so nothing is gained there. What makes the lanes different "
+      },
+      {
+       "t": "is",
+       "n": 3
+      },
+      {
+       "t": " the curve, where the outer runner always runs on a wider circle. Officials need only one measurement of the inside line "
+      },
+      {
+       "t": "to work out",
+       "n": 4
+      },
+      {
+       "t": " the start gap for all eight lanes. If the start lines "
+      },
+      {
+       "t": "would be",
+       "n": 5
+      },
+      {
+       "t": " level, the runner in lane eight would run an extra fifty metres over five laps."
+      }
+     ],
+     "tr": [
+      "8레인의 출발 블록은 1레인의 그것보다 거의 9미터 앞에 놓인다.",
+      "두 직선 구간은 모든 레인에서 길이가 정확히 같아서, 거기서 얻는 것은 없다.",
+      "레인을 다르게 만드는 것은 곡선 구간인데, 거기서는 바깥쪽 주자가 늘 더 큰 원을 돈다.",
+      "경기 운영진은 안쪽 선을 한 번만 재면 여덟 레인 전부의 출발 간격을 계산할 수 있다.",
+      "출발선이 나란하다면 8레인 주자는 다섯 바퀴 동안 50미터를 더 뛰게 될 것이다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "출발 블록이 놓이는 대상이므로 are placed.",
+       "wrong_ex": "place"
+      },
+      {
+       "n": 2,
+       "point": "비교 대상의 일치",
+       "ox": "O",
+       "expl": "앞의 복수명사 The blocks를 받으므로 those. 단수를 받을 때가 that이다.",
+       "wrong_ex": "that"
+      },
+      {
+       "n": 3,
+       "point": "주어·동사 수 일치 (명사절 주어)",
+       "ox": "O",
+       "expl": "What이 이끄는 명사절 주어는 단수 취급하므로 is.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 4,
+       "point": "부정사 (목적)",
+       "ox": "O",
+       "expl": "'~하기 위해'를 나타내는 부사적 용법.",
+       "wrong_ex": "for working out"
+      },
+      {
+       "n": 5,
+       "point": "가정법 시제 (if절)",
+       "ox": "X",
+       "expl": "현재 사실의 반대를 가정하는 if절에는 would를 쓸 수 없으므로 were로 고친다.",
+       "fix": "were"
+      }
+     ]
+    }
+   ],
+   "id": "기본-45",
+   "pdf": true
+  },
+  {
    "level": "실력",
    "round": 1,
    "sets": [
@@ -21758,6 +27185,5439 @@ window.GRAM = {
     }
    ],
    "id": "실력-30",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 31,
+   "sets": [
+    {
+     "set": 121,
+     "title": "관중석을 도는 파도",
+     "passage": [
+      {
+       "t": "Those who "
+      },
+      {
+       "t": "sits",
+       "n": 1
+      },
+      {
+       "t": " highest in the stands are usually the ones who start it. Researchers have measured how fast "
+      },
+      {
+       "t": "it travels",
+       "n": 2
+      },
+      {
+       "t": ": about twelve seats a second. A wave "
+      },
+      {
+       "t": "started",
+       "n": 3
+      },
+      {
+       "t": " by twenty people can circle a whole stadium in under a minute. Broadcasters like to have the crowd "
+      },
+      {
+       "t": "moving",
+       "n": 4
+      },
+      {
+       "t": " whenever the camera pans across the stands. "
+      },
+      {
+       "t": "Such is",
+       "n": 5
+      },
+      {
+       "t": " the pull of the crowd that even quiet fans rise at the right moment."
+      }
+     ],
+     "tr": [
+      "파도타기는 보통 관중석 맨 위쪽에 앉은 사람들이 시작한다.",
+      "연구자들은 그것이 얼마나 빨리 번지는지 측정했는데, 1초에 열두 좌석 정도였다.",
+      "스무 명이 시작한 파도는 1분도 안 되어 경기장을 한 바퀴 돈다.",
+      "중계진은 카메라가 관중석을 훑을 때 관중이 움직이고 있기를 바란다.",
+      "군중이 끌어당기는 힘이 워낙 커서 조용한 관중도 제때 자리에서 일어선다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "지시대명사 those + 수일치",
+       "ox": "X",
+       "expl": "Those who ~는 복수이므로 sit으로 고친다.",
+       "fix": "sit"
+      },
+      {
+       "n": 2,
+       "point": "간접의문문 어순",
+       "ox": "O",
+       "expl": "measured의 목적어가 되는 의문사절이므로 「의문사 + 주어 + 동사」 어순.",
+       "wrong_ex": "does it travel"
+      },
+      {
+       "n": 3,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "wave가 시작되는 대상이므로 과거분사 started.",
+       "wrong_ex": "starting"
+      },
+      {
+       "n": 4,
+       "point": "have + 목적어 + 현재분사",
+       "ox": "O",
+       "expl": "목적어 the crowd가 움직이는 주체이고 동작이 진행 중이므로 moving.",
+       "wrong_ex": "moved"
+      },
+      {
+       "n": 5,
+       "point": "Such + be동사 도치",
+       "ox": "O",
+       "expl": "Such가 문두에 오면 「Such + be동사 + 주어」로 도치한다. 주어는 the pull(단수).",
+       "wrong_ex": "Such are"
+      }
+     ]
+    },
+    {
+     "set": 122,
+     "title": "활주로의 매",
+     "passage": [
+      {
+       "t": "Many airports now hire falconers "
+      },
+      {
+       "t": "to keep",
+       "n": 1
+      },
+      {
+       "t": " gulls away from the runways where jets take off every ninety seconds. A hawk circling above the grass makes the gulls "
+      },
+      {
+       "t": "leave",
+       "n": 2
+      },
+      {
+       "t": " on their own. Some airports object to "
+      },
+      {
+       "t": "use",
+       "n": 3
+      },
+      {
+       "t": " poison, which kills far more birds than it saves and reaches the foxes that eat them. No gull "
+      },
+      {
+       "t": "has been seen",
+       "n": 4
+      },
+      {
+       "t": " near that runway since the falcons arrived. "
+      },
+      {
+       "t": "However careful",
+       "n": 5
+      },
+      {
+       "t": " the pilots are, a single bird can still end a flight."
+      }
+     ],
+     "tr": [
+      "많은 공항이 이제 90초마다 제트기가 이륙하는 활주로에서 갈매기를 쫓기 위해 매부리를 고용한다.",
+      "매 한 마리가 잔디 위를 맴돌면 갈매기들은 알아서 떠난다.",
+      "어떤 공항은 독극물을 쓰는 데 반대하는데, 그것은 구하는 새보다 훨씬 많은 새를 죽이고 그 새를 먹는 여우에게까지 퍼진다.",
+      "매가 온 뒤로 그 활주로 근처에서 갈매기는 한 마리도 목격되지 않았다.",
+      "조종사들이 아무리 조심해도 새 한 마리가 비행을 끝낼 수 있다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "부정사 (목적)",
+       "ox": "O",
+       "expl": "'~하기 위해'를 나타내는 부사적 용법.",
+       "wrong_ex": "keeping"
+      },
+      {
+       "n": 2,
+       "point": "사역동사 make + 원형부정사",
+       "ox": "O",
+       "expl": "make의 목적격보어 자리이므로 동사원형.",
+       "wrong_ex": "to leave"
+      },
+      {
+       "n": 3,
+       "point": "전치사 to + 동명사",
+       "ox": "X",
+       "expl": "object to의 to는 전치사이므로 using으로 고친다.",
+       "fix": "using"
+      },
+      {
+       "n": 4,
+       "point": "현재완료 수동태",
+       "ox": "O",
+       "expl": "gull이 목격되는 대상이므로 has been seen.",
+       "wrong_ex": "has seen"
+      },
+      {
+       "n": 5,
+       "point": "However + 형용사어순",
+       "ox": "O",
+       "expl": "「However + 형용사 + 주어 + 동사」. are의 보어 자리이므로 형용사 careful.",
+       "wrong_ex": "However carefully"
+      }
+     ]
+    },
+    {
+     "set": 123,
+     "title": "주인을 잃은 가방",
+     "passage": [
+      {
+       "t": "A suitcase "
+      },
+      {
+       "t": "left",
+       "n": 1
+      },
+      {
+       "t": " unclaimed for ninety days is sold, unopened, at an auction in a small Alabama town. Airlines apologise for "
+      },
+      {
+       "t": "not have told",
+       "n": 2
+      },
+      {
+       "t": " the owners sooner. The warehouse "
+      },
+      {
+       "t": "where",
+       "n": 3
+      },
+      {
+       "t": " the lost bags are opened and sorted fills most of that town's main street. Few travellers ever claim them in person, though insurers sometimes "
+      },
+      {
+       "t": "do",
+       "n": 4
+      },
+      {
+       "t": ". "
+      },
+      {
+       "t": "Had the tag held",
+       "n": 5
+      },
+      {
+       "t": " for one more flight, the suitcase would have flown home with its owner."
+      }
+     ],
+     "tr": [
+      "90일 동안 주인이 찾아가지 않은 가방은 열리지 않은 채 앨라배마의 작은 마을 경매장에서 팔린다.",
+      "항공사들은 주인에게 더 일찍 알리지 못한 것을 사과한다.",
+      "잃어버린 가방들을 열어 분류하는 그 창고는 그 마을 중심가의 대부분을 차지한다.",
+      "직접 찾으러 오는 여행객은 거의 없지만, 보험사는 가끔 찾아간다.",
+      "짐표가 한 번의 비행만 더 버텼더라면 그 가방은 주인과 함께 집으로 날아갔을 것이다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "suitcase가 남겨진 대상이므로 과거분사 left.",
+       "wrong_ex": "leaving"
+      },
+      {
+       "n": 2,
+       "point": "동명사의 완료형",
+       "ox": "X",
+       "expl": "전치사 for 뒤이고 사과보다 앞선 일이므로 not having told로 고친다.",
+       "fix": "not having told"
+      },
+      {
+       "n": 3,
+       "point": "관계부사 where",
+       "ox": "O",
+       "expl": "뒤에 완전한 절이 오고 선행사가 장소이므로 where.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 4,
+       "point": "대동사",
+       "ox": "O",
+       "expl": "앞의 claim them을 대신 받으므로 do.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 5,
+       "point": "가정법 도치 (Had)",
+       "ox": "O",
+       "expl": "If the tag had held에서 If가 생략되어 Had가 앞으로 나온 형태.",
+       "wrong_ex": "Had the tag been held"
+      }
+     ]
+    },
+    {
+     "set": 124,
+     "title": "세상 끝의 우체국",
+     "passage": [
+      {
+       "t": "The post office at the bottom of the world "
+      },
+      {
+       "t": "employs",
+       "n": 1
+      },
+      {
+       "t": " four people each southern summer, and all four sort the mail by hand. The staff, "
+      },
+      {
+       "t": "whose",
+       "n": 2
+      },
+      {
+       "t": " main duty is counting penguins, also run the gift shop. Letters wait for months before they "
+      },
+      {
+       "t": "are carried",
+       "n": 3
+      },
+      {
+       "t": " home on the next supply ship. "
+      },
+      {
+       "t": "Cold as",
+       "n": 4
+      },
+      {
+       "t": " the work sounds, thousands apply for the job every single year. Tourists find the daily queue of penguins "
+      },
+      {
+       "t": "amused",
+       "n": 5
+      },
+      {
+       "t": " rather than tiring."
+      }
+     ],
+     "tr": [
+      "세상의 맨 아래에 있는 그 우체국은 남반구의 여름마다 네 사람을 고용하고, 그 네 사람이 우편물을 손으로 분류한다.",
+      "주된 업무가 펭귄을 세는 일인 그 직원들은 기념품 가게도 함께 운영한다.",
+      "편지들은 몇 달을 기다린 뒤에야 다음 보급선에 실려 집으로 간다.",
+      "그 일이 춥게 들리기는 하지만, 해마다 수천 명이 그 자리에 지원한다.",
+      "관광객들은 매일 이어지는 펭귄 행렬이 지겹기보다 재미있다고 느낀다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "주어·동사 수 일치",
+       "ox": "O",
+       "expl": "주어는 The post office(단수)이고 at ~ world는 수식어구이므로 employs.",
+       "wrong_ex": "employ"
+      },
+      {
+       "n": 2,
+       "point": "소유격 관계대명사",
+       "ox": "O",
+       "expl": "뒤에 무관사 명사 main duty가 오므로 whose.",
+       "wrong_ex": "who"
+      },
+      {
+       "n": 3,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "letters가 실려 가는 대상이므로 are carried.",
+       "wrong_ex": "carry"
+      },
+      {
+       "n": 4,
+       "point": "양보 도치 (형용사 + as)",
+       "ox": "O",
+       "expl": "「형용사 + as + 주어 + 동사」로 '비록 ~이지만'. sounds의 보어이므로 형용사.",
+       "wrong_ex": "Coldly as"
+      },
+      {
+       "n": 5,
+       "point": "감정분사",
+       "ox": "X",
+       "expl": "행렬이 재미를 주는 쪽이므로 amusing으로 고친다.",
+       "fix": "amusing"
+      }
+     ]
+    }
+   ],
+   "id": "실력-31",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 32,
+   "sets": [
+    {
+     "set": 125,
+     "title": "지하철에서 생긴 종",
+     "passage": [
+      {
+       "t": "The London Underground is one of the few places that "
+      },
+      {
+       "t": "have",
+       "n": 1
+      },
+      {
+       "t": " produced a new species. Mosquitoes that went down with the first tunnels "
+      },
+      {
+       "t": "have lived",
+       "n": 2
+      },
+      {
+       "t": " below the city ever since. "
+      },
+      {
+       "t": "Cut off",
+       "n": 3
+      },
+      {
+       "t": " from the birds above, they turned to rats and to passengers. They "
+      },
+      {
+       "t": "need not to wait",
+       "n": 4
+      },
+      {
+       "t": " for summer, because the tunnels stay warm all year. It is now impossible "
+      },
+      {
+       "t": "to cross",
+       "n": 5
+      },
+      {
+       "t": " them with their relatives on the surface."
+      }
+     ],
+     "tr": [
+      "런던 지하철은 새로운 종이 생겨난 몇 안 되는 장소 중 하나다.",
+      "첫 터널과 함께 내려간 모기들은 그 뒤로 줄곧 도시 아래에서 살아왔다.",
+      "위쪽의 새들과 단절된 채, 그들은 쥐와 승객에게로 돌아섰다.",
+      "터널이 일 년 내내 따뜻하기 때문에 그들은 여름을 기다릴 필요가 없다.",
+      "이제는 그들을 지상의 친척들과 교배시키는 것이 불가능하다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "주어·동사 수 일치 (관계사절)",
+       "ox": "O",
+       "expl": "선행사가 the few places(복수)이므로 have.",
+       "wrong_ex": "has"
+      },
+      {
+       "n": 2,
+       "point": "현재완료",
+       "ox": "O",
+       "expl": "과거부터 지금까지 이어지는 일이고 live는 목적어를 갖지 않는 자동사이므로 have lived.",
+       "wrong_ex": "have been lived"
+      },
+      {
+       "n": 3,
+       "point": "분사구문 (수동)",
+       "ox": "O",
+       "expl": "모기가 단절된 대상이므로 과거분사 Cut of.",
+       "wrong_ex": "Cutting of"
+      },
+      {
+       "n": 4,
+       "point": "조동사 need",
+       "ox": "X",
+       "expl": "need가 조동사로 쓰여 부정문을 이루므로 need not wait으로 고 친다.",
+       "fix": "need not wait"
+      },
+      {
+       "n": 5,
+       "point": "가주어 it",
+       "ox": "O",
+       "expl": "It이 가주어, to cross 이하가 진주어.",
+       "wrong_ex": "crossing"
+      }
+     ]
+    },
+    {
+     "set": 126,
+     "title": "플라밍고가 분홍인 이유",
+     "passage": [
+      {
+       "t": "A flamingo chick "
+      },
+      {
+       "t": "is born",
+       "n": 1
+      },
+      {
+       "t": " grey and keeps that colour for two years. "
+      },
+      {
+       "t": "That",
+       "n": 2
+      },
+      {
+       "t": " gives the feathers their pink is a pigment in the algae it swallows. The salt lakes "
+      },
+      {
+       "t": "in which",
+       "n": 3
+      },
+      {
+       "t": " the birds feed would burn human skin within minutes. A wild flock is "
+      },
+      {
+       "t": "far pinker",
+       "n": 4
+      },
+      {
+       "t": " than any flock in a zoo, where keepers add the pigment to the food. Standing on one leg, a flamingo "
+      },
+      {
+       "t": "loses",
+       "n": 5
+      },
+      {
+       "t": " less heat to the cold water."
+      }
+     ],
+     "tr": [
+      "플라밍고 새끼는 회색으로 태어나 2년 동안 그 색을 유지한다.",
+      "깃털에 분홍색을 주는 것은 그들이 삼키는 조류 속의 색소다.",
+      "그 새들이 먹이를 찾는 소금 호수는 몇 분 만에 사람의 피부를 태울 것이다.",
+      "야생 무리는 동물원의 어떤 무리보다 훨씬 분홍빛인데, 동물원에서는 사육사가 먹이에 그 색소를 넣는다.",
+      "한 다리로 서 있으면 플라밍고는 차가운 물에 빼앗기는 열이 더 적다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태 (be born)",
+       "ox": "O",
+       "expl": "태어나는 일은 수동형으로 쓴다.",
+       "wrong_ex": "bears"
+      },
+      {
+       "n": 2,
+       "point": "관계대명사 what",
+       "ox": "X",
+       "expl": "선행사가 없고 절 전체가 주어 자리이므로 What으로 고친다.",
+       "fix": "What"
+      },
+      {
+       "n": 3,
+       "point": "전치사 + 관계대명사",
+       "ox": "O",
+       "expl": "feed in the lakes에서 전치사 in이 앞으로 나온 형태. 전치사 뒤에 는 that을 쓸 수 없다.",
+       "wrong_ex": "in that"
+      },
+      {
+       "n": 4,
+       "point": "비교급 강조",
+       "ox": "O",
+       "expl": "비교급을 강조하는 far. very는 비교급을 강조하지 못한다.",
+       "wrong_ex": "very pinker"
+      },
+      {
+       "n": 5,
+       "point": "본동사",
+       "ox": "O",
+       "expl": "분사구문 뒤에 오는 주절의 본동사 자리이므로 loses.",
+       "wrong_ex": "losing"
+      }
+     ]
+    },
+    {
+     "set": 127,
+     "title": "빗방울의 최고 속도",
+     "passage": [
+      {
+       "t": "If the air did not push back, a falling drop "
+      },
+      {
+       "t": "would reach",
+       "n": 1
+      },
+      {
+       "t": " the speed of a bullet. The force of the air rising around a drop "
+      },
+      {
+       "t": "balances",
+       "n": 2
+      },
+      {
+       "t": " its weight within a few seconds. "
+      },
+      {
+       "t": "Flattening",
+       "n": 3
+      },
+      {
+       "t": " as it falls, a large drop looks nothing like the teardrop we draw. That is "
+      },
+      {
+       "t": "why",
+       "n": 4
+      },
+      {
+       "t": " a storm soaks you instead of hurting you. Physicists have long enjoyed "
+      },
+      {
+       "t": "to measure",
+       "n": 5
+      },
+      {
+       "t": " the exact limit, which turns out to be about thirty kilometres an hour."
+      }
+     ],
+     "tr": [
+      "공기가 밀어내지 않는다면 떨어지는 물방울은 총알의 속도에 이를 것이다.",
+      "물방울 주위로 올라오는 공기의 힘이 몇 초 안에 그 무게와 균형을 이룬다.",
+      "떨어지면서 납작해지기 때문에 큰 물방울은 우리가 그리는 눈물 모양과 전혀 닮지 않았다.",
+      "그래서 폭우는 사람을 다치게 하는 대신 적시기만 한다.",
+      "물리학자들은 그 정확한 한계를 측정하는 일을 오래 즐겨 왔는데, 시속 약 30킬로미터로 밝혀졌다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "가정법 과거 (주절 조동사)",
+       "ox": "O",
+       "expl": "현재 사실의 반대를 가정하므로 「would + 동사원형」.",
+       "wrong_ex": "would have reached"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치",
+       "ox": "O",
+       "expl": "주어는 The force(단수)이고 of ~ drop은 수식어구이므로 balances.",
+       "wrong_ex": "balance"
+      },
+      {
+       "n": 3,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "물방울이 납작해지는 주체이므로 능동의 Flattening.",
+       "wrong_ex": "Flattened"
+      },
+      {
+       "n": 4,
+       "point": "관계부사 why",
+       "ox": "O",
+       "expl": "That is 뒤에서 이유를 이끄는 관계부사. 선행사 the reason이 생략된 형태.",
+       "wrong_ex": "because"
+      },
+      {
+       "n": 5,
+       "point": "동명사 목적어",
+       "ox": "X",
+       "expl": "enjoy는 동명사를 목적어로 취하므로 measuring으로 고친다.",
+       "fix": "measuring"
+      }
+     ]
+    },
+    {
+     "set": 128,
+     "title": "자전거를 삼키는 탑",
+     "passage": [
+      {
+       "t": "A tower "
+      },
+      {
+       "t": "buried",
+       "n": 1
+      },
+      {
+       "t": " under a Tokyo square swallows a bicycle in eight seconds. A robot arm that "
+      },
+      {
+       "t": "grips",
+       "n": 2
+      },
+      {
+       "t": " the front wheel lowers it into a shaft eleven metres deep. The arm works "
+      },
+      {
+       "t": "quick",
+       "n": 3
+      },
+      {
+       "t": " enough to clear a queue of fifty riders before the first train. The shaft is sealed "
+      },
+      {
+       "t": "so that",
+       "n": 4
+      },
+      {
+       "t": " rain and thieves never reach the bikes parked below. A second tower "
+      },
+      {
+       "t": "is being dug",
+       "n": 5
+      },
+      {
+       "t": " beside the station this winter."
+      }
+     ],
+     "tr": [
+      "도쿄의 한 광장 아래 묻힌 탑은 자전거 한 대를 8초 만에 삼킨다.",
+      "앞바퀴를 붙잡는 로봇 팔이 그것을 11미터 깊이의 수직 통로로 내린다.",
+      "그 팔은 첫 전철이 오기 전에 쉰 명의 줄을 처리할 만큼 빠르게 움직인다.",
+      "그 통로는 비와 도둑이 아래에 세워진 자전거에 닿지 못하도록 밀폐되어 있다.",
+      "올겨울 역 옆에서 두 번째 탑이 파이고 있다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "tower가 묻힌 대상이므로 과거분사 buried.",
+       "wrong_ex": "burying"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (관계사절)",
+       "ox": "O",
+       "expl": "선행사가 A robot arm(단수)이므로 grips.",
+       "wrong_ex": "grip"
+      },
+      {
+       "n": 3,
+       "point": "부사",
+       "ox": "X",
+       "expl": "동사 works를 수식하므로 quickly로 고친다.",
+       "fix": "quickly"
+      },
+      {
+       "n": 4,
+       "point": "접속사 so that",
+       "ox": "O",
+       "expl": "'~하도록'의 목적을 나타내는 접속사. 뒤에 절이 온다.",
+       "wrong_ex": "so as"
+      },
+      {
+       "n": 5,
+       "point": "진행형 수동태",
+       "ox": "O",
+       "expl": "탑이 파이는 대상이고 지금 진행 중이므로 is being dug.",
+       "wrong_ex": "is digging"
+      }
+     ]
+    }
+   ],
+   "id": "실력-32",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 33,
+   "sets": [
+    {
+     "set": 129,
+     "title": "경기 사이에 얼음을 깎는 이유",
+     "passage": [
+      {
+       "t": "Many a skater "
+      },
+      {
+       "t": "have",
+       "n": 1
+      },
+      {
+       "t": " wondered why the ice is scraped between periods. A machine called a Zamboni shaves off the top layer, "
+      },
+      {
+       "t": "spreading",
+       "n": 2
+      },
+      {
+       "t": " hot water behind it as it goes. Hot water freezes "
+      },
+      {
+       "t": "more smoothly",
+       "n": 3
+      },
+      {
+       "t": " than cold water does, because it holds less air. A "
+      },
+      {
+       "t": "ten-minute",
+       "n": 4
+      },
+      {
+       "t": " break is long enough for the new surface to set hard. Rinks "
+      },
+      {
+       "t": "have used",
+       "n": 5
+      },
+      {
+       "t": " the same design since a California inventor built the first one in 1949."
+      }
+     ],
+     "tr": [
+      "많은 스케이터가 왜 피리어드 사이에 얼음을 긁어내는지 궁금해했다.",
+      "잠보니라고 불리는 기계가 맨 윗층을 깎아 내면서 지나간 자리에 뜨거운 물을 뿌린다.",
+      "뜨거운 물은 공기를 덜 머금고 있어서 찬물보다 더 매끄럽게 언다.",
+      "10분의 휴식이면 새 표면이 단단하게 굳기에 충분하다.",
+      "1949년 캘리포니아의 한 발명가가 첫 기계를 만든 이후로 링크들은 같은 설계를 써 왔다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "Many a + 단수 수일치",
+       "ox": "X",
+       "expl": "「Many a + 단수명사」는 뜻이 복수여도 단수 취급하므로 has로 고친다.",
+       "fix": "has"
+      },
+      {
+       "n": 2,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "기계가 물을 뿌리는 주체이므로 능동의 spreading.",
+       "wrong_ex": "spread"
+      },
+      {
+       "n": 3,
+       "point": "부사의 비교급",
+       "ox": "O",
+       "expl": "동사 freezes를 수식하므로 부사의 비교급 more smoothly.",
+       "wrong_ex": "more smooth"
+      },
+      {
+       "n": 4,
+       "point": "복합형용사 (수사 + 단위)",
+       "ox": "O",
+       "expl": "명사를 앞에서 수식하는 복합형용사에서는 단위를 단수로 쓴다.",
+       "wrong_ex": "ten-minutes"
+      },
+      {
+       "n": 5,
+       "point": "현재완료",
+       "ox": "O",
+       "expl": "과거부터 지금까지 이어지는 일이고 뒤에 목적어가 있으므로 능동의 have used.",
+       "wrong_ex": "have been used"
+      }
+     ]
+    },
+    {
+     "set": 130,
+     "title": "세상의 바나나가 모두 같은 이유",
+     "passage": [
+      {
+       "t": "Almost every banana in a European shop "
+      },
+      {
+       "t": "is",
+       "n": 1
+      },
+      {
+       "t": " a Cavendish, a single clone grown everywhere. The plants are "
+      },
+      {
+       "t": "grown",
+       "n": 2
+      },
+      {
+       "t": " from cuttings, so each tree is a copy of the last. "
+      },
+      {
+       "t": "Since",
+       "n": 3
+      },
+      {
+       "t": " every plant is identical, one fungus can reach all of them at once. The industry cannot protect "
+      },
+      {
+       "t": "them",
+       "n": 4
+      },
+      {
+       "t": " against the disease now spreading through Asia. If the fungus reaches South America, supermarkets "
+      },
+      {
+       "t": "will have",
+       "n": 5
+      },
+      {
+       "t": " to sell a different banana."
+      }
+     ],
+     "tr": [
+      "유럽 상점의 거의 모든 바나나는 캐번디시인데, 어디서나 재배되는 단일 클론이다.",
+      "그 나무들은 꺾꽂이로 길러지기 때문에 모든 나무가 앞선 나무의 복제본이다.",
+      "모든 나무가 똑같기 때문에 곰팡이 하나가 그것들 전부에 한꺼번에 닿을 수 있다.",
+      "업계는 지금 아시아를 휩쓸고 있는 그 병으로부터 스스로를 지키지 못한다.",
+      "그 곰팡이가 남아메리카에 닿으면 슈퍼마켓은 다른 바나나를 팔아야 할 것이다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "주어·동사 수 일치 (every)",
+       "ox": "O",
+       "expl": "「every + 단수명사」는 단수 취급한다.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "식물이 길러지는 대상이므로 are grown.",
+       "wrong_ex": "growing"
+      },
+      {
+       "n": 3,
+       "point": "접속사 since (이유)",
+       "ox": "O",
+       "expl": "뒤에 절이 오므로 접속사. because of는 구를 이끈다.",
+       "wrong_ex": "Because of"
+      },
+      {
+       "n": 4,
+       "point": "재귀대명사",
+       "ox": "X",
+       "expl": "보호하는 주체와 보호받는 대상이 모두 The industry이므로 itself 로 고친다.",
+       "fix": "itself"
+      },
+      {
+       "n": 5,
+       "point": "조건절과 주절의 시제",
+       "ox": "O",
+       "expl": "조건 부사절에서는 현재가 미래를 대신하고, 주절에는 will을 쓴다.",
+       "wrong_ex": "would have"
+      }
+     ]
+    },
+    {
+     "set": 131,
+     "title": "벤치에 붙은 이름표",
+     "passage": [
+      {
+       "t": "Councils "
+      },
+      {
+       "t": "have been selling",
+       "n": 1
+      },
+      {
+       "t": " bench plaques in public parks since the 1970s, and the waiting lists keep growing. The bench "
+      },
+      {
+       "t": "where",
+       "n": 2
+      },
+      {
+       "t": " one family chose faces the water at the end of the pier. A plaque "
+      },
+      {
+       "t": "screwed",
+       "n": 3
+      },
+      {
+       "t": " to the back of the slats lasts about twenty years in salt air. Some benches carry one name, "
+      },
+      {
+       "t": "others",
+       "n": 4
+      },
+      {
+       "t": " carry three generations of the same family. Many families "
+      },
+      {
+       "t": "must have waited",
+       "n": 5
+      },
+      {
+       "t": " years for a seat on the seafront."
+      }
+     ],
+     "tr": [
+      "지방의회는 1970년대부터 공원 벤치의 명패를 팔아 왔고, 대기자 명단은 계속 늘고 있다.",
+      "한 가족이 고른 그 벤치는 부두 끝에서 바다를 바라본다.",
+      "등받이 널에 나사로 고정된 명패는 소금기 있는 공기 속에서 약 20년을 간다.",
+      "어떤 벤치에는 이름이 하나 적혀 있고, 어떤 벤치에는 한 가족의 삼 대가 적혀 있다.",
+      "많은 가족이 바닷가 자리를 얻으려고 몇 년을 기다렸음이 틀림없다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "현재완료진행",
+       "ox": "O",
+       "expl": "1970년대부터 지금까지 계속되는 일이므로 have been selling.",
+       "wrong_ex": "have been sold"
+      },
+      {
+       "n": 2,
+       "point": "관계부사 / 관계대명사",
+       "ox": "X",
+       "expl": "chose의 목적어가 빠진 불완전한 절이므로 that(which)으로 고친다.",
+       "fix": "that"
+      },
+      {
+       "n": 3,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "명패가 고정된 대상이므로 과거분사 screwed.",
+       "wrong_ex": "screwing"
+      },
+      {
+       "n": 4,
+       "point": "부정대명사 others",
+       "ox": "O",
+       "expl": "「Some ~, others ~」로 정해지지 않은 나머지 일부를 가리킨다.",
+       "wrong_ex": "another"
+      },
+      {
+       "n": 5,
+       "point": "조동사 + 완료시제",
+       "ox": "O",
+       "expl": "과거의 일에 대한 강한 추측이므로 「must have + p.p.」.",
+       "wrong_ex": "must wait"
+      }
+     ]
+    },
+    {
+     "set": 132,
+     "title": "바다에 내리는 눈",
+     "passage": [
+      {
+       "t": "Falling",
+       "n": 1
+      },
+      {
+       "t": " slowly through the dark, marine snow carries food to the deepest animals. What looks like snow "
+      },
+      {
+       "t": "is",
+       "n": 2
+      },
+      {
+       "t": " mostly dead plankton, shells and waste from the sunlit water above. Scientists lower traps "
+      },
+      {
+       "t": "to catch",
+       "n": 3
+      },
+      {
+       "t": " the flakes before they settle on the sea floor. "
+      },
+      {
+       "t": "While",
+       "n": 4
+      },
+      {
+       "t": " a storm can stir the surface for days, the snowfall below never stops. This quiet rain feeds more creatures than "
+      },
+      {
+       "t": "any other food sources",
+       "n": 5
+      },
+      {
+       "t": " in the deep ocean."
+      }
+     ],
+     "tr": [
+      "어둠 속을 천천히 떨어지며 바다눈은 가장 깊은 곳의 동물들에게 먹이를 나른다.",
+      "눈처럼 보이는 것은 대부분 죽은 플랑크톤과 껍데기, 그리고 햇빛이 닿는 위쪽 바다에서 나온 찌꺼기다.",
+      "과학자들은 그 조각들이 해저에 내려앉기 전에 붙잡으려고 덫을 내린다.",
+      "폭풍이 며칠 동안 수면을 휘저을 수는 있어도, 그 아래에 내리는 눈은 결코 그치지 않는다.",
+      "이 조용한 비는 깊은 바다의 다른 어떤 먹이원보다 더 많은 생물을 먹여 살린다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "바다눈이 떨어지는 주체이므로 능동의 Falling.",
+       "wrong_ex": "Fallen"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (명사절 주어)",
+       "ox": "O",
+       "expl": "What이 이끄는 명사절이 주어이므로 단수 취급.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 3,
+       "point": "부정사 (목적)",
+       "ox": "O",
+       "expl": "'~하기 위해'를 나타내는 부사적 용법.",
+       "wrong_ex": "catching"
+      },
+      {
+       "n": 4,
+       "point": "접속사 while",
+       "ox": "O",
+       "expl": "뒤에 절이 오고 대조를 나타내는 접속사. during은 전치사다.",
+       "wrong_ex": "During"
+      },
+      {
+       "n": 5,
+       "point": "비교급 + than any other",
+       "ox": "X",
+       "expl": "「than any other + 단수명사」이므로 any other food source 로 고친다.",
+       "fix": "any other food source"
+      }
+     ]
+    }
+   ],
+   "id": "실력-33",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 34,
+   "sets": [
+    {
+     "set": 133,
+     "title": "지폐 속의 금속 띠",
+     "passage": [
+      {
+       "t": "A thin metal strip "
+      },
+      {
+       "t": "woven",
+       "n": 1
+      },
+      {
+       "t": " into the paper glows green under an ultraviolet lamp. The number of fake notes found each year "
+      },
+      {
+       "t": "has fallen",
+       "n": 2
+      },
+      {
+       "t": " by half since the strip appeared. "
+      },
+      {
+       "t": "Despite",
+       "n": 3
+      },
+      {
+       "t": " the strip is thinner than a hair, it survives a washing machine and a hot iron. It is designed "
+      },
+      {
+       "t": "to be read",
+       "n": 4
+      },
+      {
+       "t": " by a cash machine rather than by a tired cashier. Without it, forgers "
+      },
+      {
+       "t": "would have copied",
+       "n": 5
+      },
+      {
+       "t": " the design within a season."
+      }
+     ],
+     "tr": [
+      "종이에 짜 넣은 얇은 금속 띠는 자외선 램프 아래에서 초록빛을 낸다.",
+      "그 띠가 등장한 이후로 해마다 발견되는 위조지폐의 수가 절반으로 줄었다.",
+      "그 띠는 머리카락보다 얇지만 세탁기와 뜨거운 다리미를 견뎌 낸다.",
+      "그것은 지친 계산원이 아니라 현금인출기가 읽도록 설계되었다.",
+      "그것이 없었다면 위조범들은 한 철 만에 그 디자인을 베꼈을 것이다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "띠가 짜 넣어진 대상이므로 과거분사 woven.",
+       "wrong_ex": "weaving"
+      },
+      {
+       "n": 2,
+       "point": "The number of 수일치",
+       "ox": "O",
+       "expl": "「the number of + 복수명사」는 '~의 수'로 단수 취급한다.",
+       "wrong_ex": "have fallen"
+      },
+      {
+       "n": 3,
+       "point": "접속사 / 전치사",
+       "ox": "X",
+       "expl": "뒤에 절이 오므로 전치사 Despite가 아니라 접속사 Although로 고 친다.",
+       "fix": "Although"
+      },
+      {
+       "n": 4,
+       "point": "부정사의 수동형",
+       "ox": "O",
+       "expl": "띠가 읽히는 대상이므로 to be read.",
+       "wrong_ex": "to read"
+      },
+      {
+       "n": 5,
+       "point": "조동사 + 완료시제",
+       "ox": "O",
+       "expl": "Without은 가정법을 이끌고 과거 사실의 반대이므로 「would have + p.p.」.",
+       "wrong_ex": "would copy"
+      }
+     ]
+    },
+    {
+     "set": 134,
+     "title": "코끼리가 점프하지 못하는 이유",
+     "passage": [
+      {
+       "t": "A cat leaves the ground when it runs, and so "
+      },
+      {
+       "t": "are",
+       "n": 1
+      },
+      {
+       "t": " most other four-legged animals. An elephant never does: its legs are "
+      },
+      {
+       "t": "built",
+       "n": 2
+      },
+      {
+       "t": " like columns and its knees cannot fold far enough. Most of its weight "
+      },
+      {
+       "t": "rests",
+       "n": 3
+      },
+      {
+       "t": " on bone rather than on muscle and tendon. A six-tonne body even avoids "
+      },
+      {
+       "t": "running",
+       "n": 4
+      },
+      {
+       "t": " in the strict sense, because one foot always stays on the ground. "
+      },
+      {
+       "t": "Nor can",
+       "n": 5
+      },
+      {
+       "t": " a rhino jump, and for exactly the same reason."
+      }
+     ],
+     "tr": [
+      "고양이는 달릴 때 땅에서 발을 떼고, 다른 네발짐승 대부분도 그렇다.",
+      "코끼리는 결코 그러지 못한다. 다리가 기둥처럼 만들어져 있어 무릎이 충분히 접히지 않기 때문이다.",
+      "몸무게의 대부분은 근육과 힘줄이 아니라 뼈에 실린다.",
+      "6톤짜리 몸은 엄밀한 의미의 달리기조차 피하는데, 한쪽 발은 늘 땅에 붙어 있기 때문이다.",
+      "코뿔소도 점프하지 못하는데, 정확히 같은 이유에서다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "so + 대동사 도치",
+       "ox": "X",
+       "expl": "앞의 leaves를 대신 받는 자리이므로 so do most로 고친다.",
+       "fix": "so do"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "다리가 만들어진 대상이므로 과거분사 built.",
+       "wrong_ex": "building"
+      },
+      {
+       "n": 3,
+       "point": "부분표현 수일치",
+       "ox": "O",
+       "expl": "「Most of + 단수명사(weight)」이므로 단수 동사 rests.",
+       "wrong_ex": "rest"
+      },
+      {
+       "n": 4,
+       "point": "동명사 목적어",
+       "ox": "O",
+       "expl": "avoid는 동명사를 목적어로 취한다.",
+       "wrong_ex": "to run"
+      },
+      {
+       "n": 5,
+       "point": "Nor 도치",
+       "ox": "O",
+       "expl": "부정의 Nor가 문두에 오면 조동사와 주어를 도치한다.",
+       "wrong_ex": "Nor a rhino can"
+      }
+     ]
+    },
+    {
+     "set": 135,
+     "title": "노래하는 모래언덕",
+     "passage": [
+      {
+       "t": "Sliding",
+       "n": 1
+      },
+      {
+       "t": " down a steep face, dry sand can boom like a cello heard through a wall. A dune "
+      },
+      {
+       "t": "whose",
+       "n": 2
+      },
+      {
+       "t": " grains are all about the same size sings the clearest note. Travellers "
+      },
+      {
+       "t": "have described",
+       "n": 3
+      },
+      {
+       "t": " the sound since the ninth century, and some of them blamed spirits. The dune stays silent "
+      },
+      {
+       "t": "unless",
+       "n": 4
+      },
+      {
+       "t": " the surface is completely dry. It is the grain size "
+      },
+      {
+       "t": "what",
+       "n": 5
+      },
+      {
+       "t": " decides the pitch, not the height of the dune."
+      }
+     ],
+     "tr": [
+      "가파른 면을 미끄러져 내려갈 때 마른 모래는 벽 너머로 들리는 첼로처럼 울린다.",
+      "알갱이 크기가 모두 비슷한 모래언덕이 가장 맑은 음을 낸다.",
+      "9세기부터 여행자들이 그 소리를 기록해 왔고, 그중 일부는 정령 탓으로 돌렸다.",
+      "표면이 완전히 마르지 않으면 모래언덕은 소리를 내지 않는다.",
+      "음높이를 결정하는 것은 모래언덕의 높이가 아니라 알갱이 크기다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "모래가 미끄러져 내려가는 주체이므로 능동의 Sliding.",
+       "wrong_ex": "Slid"
+      },
+      {
+       "n": 2,
+       "point": "소유격 관계대명사",
+       "ox": "O",
+       "expl": "뒤에 무관사 명사 grains가 오므로 whose.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 3,
+       "point": "현재완료",
+       "ox": "O",
+       "expl": "9세기부터 지금까지 이어지는 일이고 뒤에 목적어가 있으므로 능동.",
+       "wrong_ex": "have been described"
+      },
+      {
+       "n": 4,
+       "point": "접속사 unless",
+       "ox": "O",
+       "expl": "'~하지 않는 한'. 뒤에 절이 온다.",
+       "wrong_ex": "without"
+      },
+      {
+       "n": 5,
+       "point": "It ~ that 강조구문",
+       "ox": "X",
+       "expl": "강조구문의 연결어는 that이므로 what을 that으로 고친다.",
+       "fix": "that"
+      }
+     ]
+    },
+    {
+     "set": 136,
+     "title": "최초의 횡단보도",
+     "passage": [
+      {
+       "t": "The first zebra crossing "
+      },
+      {
+       "t": "was painted",
+       "n": 1
+      },
+      {
+       "t": " in the town of Slough in 1951. Nobody knew how "
+      },
+      {
+       "t": "should drivers behave",
+       "n": 2
+      },
+      {
+       "t": " at the new black and white lines, and the first week brought three near misses. The council painted the stripes, installed a flashing beacon and "
+      },
+      {
+       "t": "told",
+       "n": 3
+      },
+      {
+       "t": " the newspapers nothing. 1951 was the year "
+      },
+      {
+       "t": "when",
+       "n": 4
+      },
+      {
+       "t": " Britain decided that walkers came first. "
+      },
+      {
+       "t": "There are",
+       "n": 5
+      },
+      {
+       "t": " now about seven thousand of them in London alone."
+      }
+     ],
+     "tr": [
+      "최초의 얼룩말 횡단보도는 1951년 슬라우라는 마을에 그려졌다.",
+      "새로 생긴 흑백 줄무늬에서 운전자가 어떻게 행동해야 하는지 아무도 몰랐고, 첫 주에만 아슬아슬한 사고가 세 번 있었다.",
+      "의회는 줄무늬를 칠하고 점멸등을 세웠을 뿐 신문에는 아무 말도 하지 않았다.",
+      "1951년은 영국이 보행자가 먼저라고 결정한 해였다.",
+      "지금은 런던에만 약 7천 개가 있다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태 (과거)",
+       "ox": "O",
+       "expl": "횡단보도가 그려진 대상이므로 was painted.",
+       "wrong_ex": "painted"
+      },
+      {
+       "n": 2,
+       "point": "간접의문문 어순",
+       "ox": "X",
+       "expl": "knew의 목적어가 되는 의문사절이므로 「의문사 + 주어 + 동사」 어순으로 고친다.",
+       "fix": "drivers should behave"
+      },
+      {
+       "n": 3,
+       "point": "병렬 구조",
+       "ox": "O",
+       "expl": "painted, installed와 and로 이어지므로 과거시제 told.",
+       "wrong_ex": "telling"
+      },
+      {
+       "n": 4,
+       "point": "관계부사 when",
+       "ox": "O",
+       "expl": "선행사가 the year이고 뒤에 완전한 절이 오므로 when.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 5,
+       "point": "There + be 수일치",
+       "ox": "O",
+       "expl": "뒤의 주어가 복수(seven thousand)이므로 There are.",
+       "wrong_ex": "There is"
+      }
+     ]
+    }
+   ],
+   "id": "실력-34",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 35,
+   "sets": [
+    {
+     "set": 137,
+     "title": "자판기가 가짜 동전을 걸러내는 법",
+     "passage": [
+      {
+       "t": "A coin "
+      },
+      {
+       "t": "dropped",
+       "n": 1
+      },
+      {
+       "t": " into the slot rolls past three sensors in less than a second. What the machine measures "
+      },
+      {
+       "t": "is",
+       "n": 2
+      },
+      {
+       "t": " weight, thickness and the way the metal answers a magnet. The sensors decide "
+      },
+      {
+       "t": "whether",
+       "n": 3
+      },
+      {
+       "t": " the coin is genuine before it reaches the tray. It is almost impossible "
+      },
+      {
+       "t": "of a forger",
+       "n": 4
+      },
+      {
+       "t": " to match all three readings at once. The newest machines reject even the cleverest fake "
+      },
+      {
+       "t": "ever made",
+       "n": 5
+      },
+      {
+       "t": " in a back-street workshop."
+      }
+     ],
+     "tr": [
+      "투입구에 떨어진 동전은 1초도 안 되어 세 개의 센서를 지나 굴러간다.",
+      "기계가 재는 것은 무게와 두께, 그리고 금속이 자석에 반응하는 방식이다.",
+      "센서들은 동전이 받침대에 닿기 전에 그것이 진짜인지를 판단한다.",
+      "위조범이 세 가지 수치를 한꺼번에 맞추기란 거의 불가능하다.",
+      "최신 기계는 뒷골목 공방에서 만들어진 가장 정교한 가짜조차 거부한다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "동전이 떨어뜨려진 대상이므로 과거분사 dropped.",
+       "wrong_ex": "dropping"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (명사절 주어)",
+       "ox": "O",
+       "expl": "What이 이끄는 명사절이 주어이므로 단수 취급.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 3,
+       "point": "명사절 접속사 whether",
+       "ox": "O",
+       "expl": "decide의 목적어로 '~인지'를 뜻하는 명사절을 이끈다.",
+       "wrong_ex": "that"
+      },
+      {
+       "n": 4,
+       "point": "부정사의 의미상 주어",
+       "ox": "X",
+       "expl": "성질을 나타내는 형용사가 아니므로 for a forger로 고친다.",
+       "fix": "for a forger"
+      },
+      {
+       "n": 5,
+       "point": "최상급 + 분사",
+       "ox": "O",
+       "expl": "fake를 뒤에서 수식하는 과거분사. '지금까지 만들어진 중 가장 ~ 한'.",
+       "wrong_ex": "ever making"
+      }
+     ]
+    },
+    {
+     "set": 138,
+     "title": "눈 온 날이 조용한 이유",
+     "passage": [
+      {
+       "t": "The air "
+      },
+      {
+       "t": "remains quietly",
+       "n": 1
+      },
+      {
+       "t": " for hours after a heavy snowfall, as if the street had been padded. Falling flakes trap air between them, "
+      },
+      {
+       "t": "leaving",
+       "n": 2
+      },
+      {
+       "t": " a layer full of tiny holes, each one a trap. The holes swallow sound waves, "
+      },
+      {
+       "t": "which",
+       "n": 3
+      },
+      {
+       "t": " would otherwise bounce off hard ground. "
+      },
+      {
+       "t": "The deeper",
+       "n": 4
+      },
+      {
+       "t": " the snow lies, the softer the traffic sounds. By morning the surface "
+      },
+      {
+       "t": "has been pressed",
+       "n": 5
+      },
+      {
+       "t": " flat by tyres, and the quiet is gone."
+      }
+     ],
+     "tr": [
+      "폭설이 내린 뒤 몇 시간 동안 공기는 고요한데, 마치 거리에 솜을 덧댄 것 같다.",
+      "떨어지는 눈송이들은 그 사이에 공기를 가두어, 구멍 하나하나가 덫인 층을 남긴다.",
+      "그 구멍들이 음파를 삼키는데, 그러지 않았다면 음파는 단단한 바닥에 부딪혀 되튀었을 것이다.",
+      "눈이 깊이 쌓일수록 차 소리는 더 부드러워진다.",
+      "아침이 되면 표면은 타이어에 눌려 평평해지고, 그 고요함은 사라진다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "보어 자리의 형용사",
+       "ox": "X",
+       "expl": "remain의 보어 자리이므로 형용사 quiet로 고친다.",
+       "fix": "quiet"
+      },
+      {
+       "n": 2,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "눈송이들이 남기는 주체이므로 능동의 leaving.",
+       "wrong_ex": "left"
+      },
+      {
+       "n": 3,
+       "point": "계속적 용법 관계대명사",
+       "ox": "O",
+       "expl": "앞의 sound waves를 보충 설명하는 which. that은 계속적 용법에 쓸 수 없다.",
+       "wrong_ex": "that"
+      },
+      {
+       "n": 4,
+       "point": "the 비교급, the 비교급",
+       "ox": "O",
+       "expl": "'~할수록 더 …하다'. 비교급 앞에 the를 쓴다.",
+       "wrong_ex": "Deeper"
+      },
+      {
+       "n": 5,
+       "point": "현재완료 수동태",
+       "ox": "O",
+       "expl": "표면이 눌리는 대상이므로 has been pressed.",
+       "wrong_ex": "has pressed"
+      }
+     ]
+    },
+    {
+     "set": 139,
+     "title": "기내식이 싱거운 이유",
+     "passage": [
+      {
+       "t": "The air in a cabin at cruising height "
+      },
+      {
+       "t": "holds",
+       "n": 1
+      },
+      {
+       "t": " less moisture than the air above a desert. A nose "
+      },
+      {
+       "t": "dried",
+       "n": 2
+      },
+      {
+       "t": " by that air loses about a third of its sense of smell. Chefs therefore add more salt, extra acid and "
+      },
+      {
+       "t": "using",
+       "n": 3
+      },
+      {
+       "t": " stronger herbs than they would on the ground. "
+      },
+      {
+       "t": "It is",
+       "n": 4
+      },
+      {
+       "t": " the dryness, not the altitude itself, that dulls the tongue. Only in the air "
+      },
+      {
+       "t": "does tomato juice taste",
+       "n": 5
+      },
+      {
+       "t": " right to many passengers."
+      }
+     ],
+     "tr": [
+      "순항 고도의 기내 공기는 사막 위의 공기보다 수분을 덜 머금고 있다.",
+      "그 공기에 마른 코는 후각의 약 3분의 1을 잃는다.",
+      "그래서 요리사들은 지상에서보다 소금을 더 넣고 산미를 더하며 향이 강한 허브를 쓴다.",
+      "혀를 둔하게 만드는 것은 고도 자체가 아니라 건조함이다.",
+      "많은 승객에게 토마토 주스는 비행 중에만 제맛이 난다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "주어·동사 수 일치",
+       "ox": "O",
+       "expl": "주어는 The air(단수)이고 in ~ height는 수식어구이므로 holds.",
+       "wrong_ex": "hold"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "코가 말려지는 대상이므로 과거분사 dried.",
+       "wrong_ex": "drying"
+      },
+      {
+       "n": 3,
+       "point": "병렬 구조",
+       "ox": "X",
+       "expl": "add의 목적어가 and로 이어지는 구조이므로 use stronger herbs 로 고친다.",
+       "fix": "use"
+      },
+      {
+       "n": 4,
+       "point": "It ~ that 강조구문",
+       "ox": "O",
+       "expl": "the dryness를 강조하는 「It is ~ that」 구문.",
+       "wrong_ex": "There is"
+      },
+      {
+       "n": 5,
+       "point": "Only + 부사구 도치",
+       "ox": "O",
+       "expl": "Only가 이끄는 부사구가 문두에 오면 조동사와 주어를 도치한다.",
+       "wrong_ex": "tomato juice tastes"
+      }
+     ]
+    },
+    {
+     "set": 140,
+     "title": "고양이가 떨어져도 서는 법",
+     "passage": [
+      {
+       "t": ""
+      },
+      {
+       "t": "Turning",
+       "n": 1
+      },
+      {
+       "t": " its front half one way and its back half the other, a cat rights itself in half a second. The reflex "
+      },
+      {
+       "t": "that",
+       "n": 2
+      },
+      {
+       "t": " vets call the righting response appears at about four weeks old. A fall from the fifth floor is often "
+      },
+      {
+       "t": "less dangerous",
+       "n": 3
+      },
+      {
+       "t": " than a fall from the second. If the drop "
+      },
+      {
+       "t": "had been",
+       "n": 4
+      },
+      {
+       "t": " shorter, the animal would have landed stiff- legged instead of spread out. A cat's bones are also lighter than "
+      },
+      {
+       "t": "a dog",
+       "n": 5
+      },
+      {
+       "t": ", which helps on landing."
+      }
+     ],
+     "tr": [
+      "앞쪽 몸을 한 방향으로, 뒤쪽 몸을 반대 방향으로 비틀며 고양이는 0.5초 만에 자세를 바로잡는다.",
+      "수의사들이 '바로잡기 반사'라고 부르는 그 반사는 생후 4주쯤에 나타난다.",
+      "5층에서의 추락이 2층에서의 추락보다 덜 위험한 경우가 많다.",
+      "떨어지는 거리가 더 짧았다면 그 동물은 몸을 펴지 못한 채 다리를 뻣뻣하게 펴고 착지했을 것이다.",
+      "고양이의 뼈는 개의 뼈보다 가볍기도 한데, 이것이 착지에 도움이 된다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "고양이가 비트는 주체이므로 능동의 Turning.",
+       "wrong_ex": "Turned"
+      },
+      {
+       "n": 2,
+       "point": "목적격 관계대명사",
+       "ox": "O",
+       "expl": "call의 목적어가 빠진 자리이고 선행사가 있으므로 that.",
+       "wrong_ex": "what"
+      },
+      {
+       "n": 3,
+       "point": "비교급",
+       "ox": "O",
+       "expl": "'덜 ~한'을 나타내는 less + 원급 + than.",
+       "wrong_ex": "least dangerous"
+      },
+      {
+       "n": 4,
+       "point": "가정법 시제 (if절)",
+       "ox": "O",
+       "expl": "과거 사실의 반대를 가정하므로 if절에 had been.",
+       "wrong_ex": "was"
+      },
+      {
+       "n": 5,
+       "point": "비교 대상의 일치",
+       "ox": "X",
+       "expl": "고양이의 뼈와 비교되는 것은 개의 뼈이므로 those of a dog로 고 친다.",
+       "fix": "those of a dog"
+      }
+     ]
+    }
+   ],
+   "id": "실력-35",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 36,
+   "sets": [
+    {
+     "set": 141,
+     "title": "메뉴판이 지갑을 여는 방법",
+     "passage": [
+      {
+       "t": "With the prices "
+      },
+      {
+       "t": "arranging",
+       "n": 1
+      },
+      {
+       "t": " in a neat column, diners read straight down the list and pick the cheapest dish. The size of the numbers on a menu "
+      },
+      {
+       "t": "changes",
+       "n": 2
+      },
+      {
+       "t": " what people are willing to spend. Restaurants spend months on "
+      },
+      {
+       "t": "deciding",
+       "n": 3
+      },
+      {
+       "t": " where the expensive dishes should sit. "
+      },
+      {
+       "t": "Not only does",
+       "n": 4
+      },
+      {
+       "t": " a boxed dish sell better, but it also lifts the bill at the next table. A dish "
+      },
+      {
+       "t": "framed",
+       "n": 5
+      },
+      {
+       "t": " in its own box can outsell the same dish buried in a list."
+      }
+     ],
+     "tr": [
+      "가격이 가지런한 세로줄로 배열되어 있으면 손님들은 목록을 쭉 내려 읽고 가장 싼 요리를 고른다.",
+      "메뉴판 숫자의 크기는 사람들이 기꺼이 쓰려는 금액을 바꾼다.",
+      "식당들은 비싼 요리를 어디에 놓을지 정하는 데 몇 달을 쓴다.",
+      "상자로 둘러싼 요리는 더 잘 팔릴 뿐 아니라 옆 테이블의 계산서까지 끌어올린다.",
+      "자기만의 상자 안에 들어간 요리는 목록에 묻힌 같은 요리보다 더 많이 팔릴 수 있다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "with + 목적어 + 분사",
+       "ox": "X",
+       "expl": "가격이 배열되는 대상이므로 arranged로 고친다.",
+       "fix": "arranged"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치",
+       "ox": "O",
+       "expl": "주어는 The size(단수)이고 of ~ menu는 수식어구이므로 changes.",
+       "wrong_ex": "change"
+      },
+      {
+       "n": 3,
+       "point": "전치사 + 동명사",
+       "ox": "O",
+       "expl": "on은 전치사이므로 뒤에 동명사가 온다.",
+       "wrong_ex": "to decide"
+      },
+      {
+       "n": 4,
+       "point": "Not only 도치",
+       "ox": "O",
+       "expl": "부정어구 Not only가 문두에 오면 조동사와 주어를 도치한다.",
+       "wrong_ex": "Not only a boxed dish does"
+      },
+      {
+       "n": 5,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "요리가 상자에 둘러싸인 대상이므로 과거분사 framed.",
+       "wrong_ex": "framing"
+      }
+     ]
+    },
+    {
+     "set": 142,
+     "title": "수술복이 초록색인 이유",
+     "passage": [
+      {
+       "t": "Staring",
+       "n": 1
+      },
+      {
+       "t": " at red tissue for an hour, a surgeon begins to see green ghosts on every white surface. The illusion "
+      },
+      {
+       "t": "is happened",
+       "n": 2
+      },
+      {
+       "t": " only after the eye has been flooded with one colour. A green gown makes the ghost image "
+      },
+      {
+       "t": "invisible",
+       "n": 3
+      },
+      {
+       "t": ", because green and red cancel each other. Surgeons "
+      },
+      {
+       "t": "switched",
+       "n": 4
+      },
+      {
+       "t": " from white to green in the 1910s for exactly this reason. If the gowns were white, every operation "
+      },
+      {
+       "t": "would leave",
+       "n": 5
+      },
+      {
+       "t": " pale shadows floating across the room."
+      }
+     ],
+     "tr": [
+      "붉은 조직을 한 시간 들여다보면 외과의는 하얀 표면마다 초록색 잔상이 보이기 시작한다.",
+      "그 착시는 눈이 한 가지 색으로 가득 찬 뒤에야 일어난다.",
+      "초록색 가운은 그 잔상을 보이지 않게 만드는데, 초록과 빨강이 서로를 상쇄하기 때문이다.",
+      "외과의들은 바로 이 이유로 1910년대에 흰색에서 초록색으로 바꾸었다.",
+      "가운이 흰색이라면 수술마다 희미한 그림자가 방 안을 떠다닐 것이다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "외과의가 들여다보는 주체이므로 능동의 Staring.",
+       "wrong_ex": "Stared"
+      },
+      {
+       "n": 2,
+       "point": "자동사의 수동태 불가",
+       "ox": "X",
+       "expl": "happen은 목적어를 갖지 않는 자동사이므로 happens로 고친다.",
+       "fix": "happens"
+      },
+      {
+       "n": 3,
+       "point": "목적격보어 (형용사)",
+       "ox": "O",
+       "expl": "makes의 목적격보어 자리이므로 형용사 invisible.",
+       "wrong_ex": "invisibly"
+      },
+      {
+       "n": 4,
+       "point": "과거시제",
+       "ox": "O",
+       "expl": "in the 1910s라는 과거 시점이 있으므로 과거시제로 쓴다.",
+       "wrong_ex": "have switched"
+      },
+      {
+       "n": 5,
+       "point": "가정법 과거 (주절 조동사)",
+       "ox": "O",
+       "expl": "현재 사실의 반대를 가정하므로 「would + 동사원형」.",
+       "wrong_ex": "would have left"
+      }
+     ]
+    },
+    {
+     "set": 143,
+     "title": "겨울에 짧아지는 다리",
+     "passage": [
+      {
+       "t": "A steel bridge "
+      },
+      {
+       "t": "is built",
+       "n": 1
+      },
+      {
+       "t": " with a gap at each end, and engineers call those gaps expansion joints. "
+      },
+      {
+       "t": "As",
+       "n": 2
+      },
+      {
+       "t": " the temperature falls, the whole deck shrinks by a few centimetres. A kilometre of steel is about thirty centimetres "
+      },
+      {
+       "t": "shorter",
+       "n": 3
+      },
+      {
+       "t": " in January than in July. Each of the joints "
+      },
+      {
+       "t": "are",
+       "n": 4
+      },
+      {
+       "t": " checked twice a year, once in the cold and once in the heat. "
+      },
+      {
+       "t": "It takes",
+       "n": 5
+      },
+      {
+       "t": " a long bridge about an hour to settle after the sun goes down."
+      }
+     ],
+     "tr": [
+      "강철 다리는 양 끝에 틈을 두고 지어지며, 기술자들은 그 틈을 신축 이음이라고 부른다.",
+      "기온이 떨어짐에 따라 상판 전체가 몇 센티미터 줄어든다.",
+      "1킬로미터짜리 강철은 7월보다 1월에 약 30센티미터 더 짧다.",
+      "이음새는 각각 일 년에 두 번, 추울 때 한 번 더울 때 한 번 점검된다.",
+      "긴 다리가 해가 진 뒤 안정되기까지는 약 한 시간이 걸린다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "다리가 지어지는 대상이므로 is built.",
+       "wrong_ex": "builds"
+      },
+      {
+       "n": 2,
+       "point": "접속사 as",
+       "ox": "O",
+       "expl": "'~함에 따라'를 뜻하며 뒤에 절이 온다.",
+       "wrong_ex": "With"
+      },
+      {
+       "n": 3,
+       "point": "비교급",
+       "ox": "O",
+       "expl": "than과 짝을 이루므로 비교급 shorter.",
+       "wrong_ex": "shortest"
+      },
+      {
+       "n": 4,
+       "point": "Each of + 단수동사",
+       "ox": "X",
+       "expl": "「Each of + 복수명사」는 단수 취급하므로 is로 고친다.",
+       "fix": "is"
+      },
+      {
+       "n": 5,
+       "point": "It takes + 시간 + to 부정사",
+       "ox": "O",
+       "expl": "'~하는 데 …가 걸리다'. It이 가주어다.",
+       "wrong_ex": "It is taken"
+      }
+     ]
+    },
+    {
+     "set": 144,
+     "title": "전선에 앉은 새",
+     "passage": [
+      {
+       "t": "A bird that "
+      },
+      {
+       "t": "sits",
+       "n": 1
+      },
+      {
+       "t": " on a single wire never completes a circuit, so no current passes through it. Its feet are "
+      },
+      {
+       "t": "placed",
+       "n": 2
+      },
+      {
+       "t": " so close together that almost no voltage separates them. The fact "
+      },
+      {
+       "t": "what",
+       "n": 3
+      },
+      {
+       "t": " both feet sit at the same voltage is what keeps the bird alive. A squirrel that touched a transformer and a pole at once "
+      },
+      {
+       "t": "must have bridged",
+       "n": 4
+      },
+      {
+       "t": " two very different voltages. "
+      },
+      {
+       "t": "Never does a bird feel",
+       "n": 5
+      },
+      {
+       "t": " the current unless a wing brushes a second line."
+      }
+     ],
+     "tr": [
+      "전선 한 가닥에 앉은 새는 회로를 완성하지 않기 때문에 전류가 몸을 지나가지 않는다.",
+      "두 발이 아주 가까이 놓여 있어서 그 사이에는 전압 차가 거의 없다.",
+      "두 발이 같은 전압에 있다는 사실이 바로 새를 살려 두는 것이다.",
+      "변압기와 기둥을 동시에 건드린 다람쥐는 아주 다른 두 전압을 이어 버린 것이 틀림없다.",
+      "날개가 두 번째 선에 닿지 않는 한 새는 결코 전류를 느끼지 않는다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "주격 관계대명사 + 수일치",
+       "ox": "O",
+       "expl": "선행사가 A bird(단수)이므로 sits.",
+       "wrong_ex": "sit"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "두 발이 놓이는 대상이므로 과거분사 placed.",
+       "wrong_ex": "placing"
+      },
+      {
+       "n": 3,
+       "point": "동격의 that",
+       "ox": "X",
+       "expl": "The fact의 내용을 설명하는 동격절이므로 that으로 고친다.",
+       "fix": "that"
+      },
+      {
+       "n": 4,
+       "point": "조동사 + 완료시제",
+       "ox": "O",
+       "expl": "과거의 일에 대한 강한 추측이므로 「must have + p.p.」.",
+       "wrong_ex": "must bridge"
+      },
+      {
+       "n": 5,
+       "point": "Never 도치",
+       "ox": "O",
+       "expl": "부정어 Never가 문두에 오면 조동사와 주어를 도치한다.",
+       "wrong_ex": "Never a bird feels"
+      }
+     ]
+    }
+   ],
+   "id": "실력-36",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 37,
+   "sets": [
+    {
+     "set": 145,
+     "title": "커피 얼룩이 고리로 남는 이유",
+     "passage": [
+      {
+       "t": "Drying",
+       "n": 1
+      },
+      {
+       "t": " from the edge inwards, a coffee drop leaves a dark ring instead of an even stain. The edge is the one place "
+      },
+      {
+       "t": "where",
+       "n": 2
+      },
+      {
+       "t": " the liquid cannot pull back, because it sticks to the table. Tiny particles are "
+      },
+      {
+       "t": "dragged",
+       "n": 3
+      },
+      {
+       "t": " outwards by the flow that replaces the water lost there. A drop of ink dries "
+      },
+      {
+       "t": "as evenly as",
+       "n": 4
+      },
+      {
+       "t": " a drop of water does, which puzzled physicists for years. They solved it by mixing two shapes of particle, one round and "
+      },
+      {
+       "t": "another",
+       "n": 5
+      },
+      {
+       "t": " long."
+      }
+     ],
+     "tr": [
+      "가장자리에서 안쪽으로 마르기 때문에 커피 방울은 고른 얼룩 대신 짙은 고리를 남긴다.",
+      "가장자리는 액체가 물러설 수 없는 유일한 자리인데, 그곳이 탁자에 달라붙어 있기 때문이다.",
+      "그곳에서 사라진 물을 메우는 흐름이 작은 입자들을 바깥으로 끌고 간다.",
+      "잉크 방울은 물방울만큼이나 고르게 마르는데, 이것이 여러 해 동안 물리학자들을 괴롭혔다.",
+      "그들은 둥근 입자와 긴 입자, 두 가지 모양을 섞어 그 문제를 풀었다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "커피 방울이 마르는 주체이므로 능동의 Drying.",
+       "wrong_ex": "Dried"
+      },
+      {
+       "n": 2,
+       "point": "관계부사 where",
+       "ox": "O",
+       "expl": "선행사가 장소(the one place)이고 뒤에 완전한 절이 온다.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 3,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "입자가 끌려가는 대상이므로 are dragged.",
+       "wrong_ex": "dragging"
+      },
+      {
+       "n": 4,
+       "point": "원급 비교 (부사)",
+       "ox": "O",
+       "expl": "동사 dries를 수식하므로 부사의 원급 as evenly as.",
+       "wrong_ex": "as even as"
+      },
+      {
+       "n": 5,
+       "point": "부정대명사 the other",
+       "ox": "X",
+       "expl": "둘 중 나머지 하나를 가리키므로 the other로 고친다.",
+       "fix": "the other"
+      }
+     ]
+    },
+    {
+     "set": 146,
+     "title": "지문이 없는 사람들",
+     "passage": [
+      {
+       "t": "A rare gene "
+      },
+      {
+       "t": "is left",
+       "n": 1
+      },
+      {
+       "t": " about five hundred people worldwide without a single fingerprint. The condition, "
+      },
+      {
+       "t": "known",
+       "n": 2
+      },
+      {
+       "t": " as adermatoglyphia, was described only in 2007, long after the first case appeared in Swiss records. Families "
+      },
+      {
+       "t": "whose",
+       "n": 3
+      },
+      {
+       "t": " members lack the ridges are often held for hours at borders. Passports were stamped by hand "
+      },
+      {
+       "t": "until",
+       "n": 4
+      },
+      {
+       "t": " machines began reading skin instead of paper. "
+      },
+      {
+       "t": "The affected",
+       "n": 5
+      },
+      {
+       "t": " pass the trait to about half of their children, and nothing else about them is unusual."
+      }
+     ],
+     "tr": [
+      "희귀한 유전자 하나 때문에 전 세계 약 500명에게는 지문이 하나도 없다.",
+      "무피부문증이라고 알려진 그 증상은 첫 사례가 스위스 기록에 나타난 지 한참 뒤인 2007년에야 처음 기술되었다.",
+      "구성원에게 지문 융선이 없는 가족들은 국경에서 몇 시간씩 붙들리곤 한다.",
+      "기계가 종이 대신 피부를 읽기 시작할 때까지 여권은 손으로 도장을 찍었다.",
+      "그 증상을 가진 사람들은 자녀의 약 절반에게 그 형질을 물려주며, 그 밖에는 특별한 점이 없다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "능동태 / 수동태",
+       "ox": "X",
+       "expl": "뒤에 목적어(about five hundred people)가 있으므로 능동의 leaves로 고친다.",
+       "fix": "leaves"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "그 증상이 '~라고 알려진' 것이므로 과거분사 known.",
+       "wrong_ex": "knowing"
+      },
+      {
+       "n": 3,
+       "point": "소유격 관계대명사",
+       "ox": "O",
+       "expl": "뒤에 무관사 명사 members가 오므로 whose.",
+       "wrong_ex": "who"
+      },
+      {
+       "n": 4,
+       "point": "접속사 until",
+       "ox": "O",
+       "expl": "'~할 때까지'를 뜻하며 뒤에 절이 온다. during은 전치사다.",
+       "wrong_ex": "during"
+      },
+      {
+       "n": 5,
+       "point": "the + 분사",
+       "ox": "O",
+       "expl": "「the + 분사」는 '~한 사람들'을 뜻하며 복수 취급한다.",
+       "wrong_ex": "The afecteds"
+      }
+     ]
+    },
+    {
+     "set": 147,
+     "title": "위치를 숨긴 나무",
+     "passage": [
+      {
+       "t": "The location of the oldest pine "
+      },
+      {
+       "t": "has been kept",
+       "n": 1
+      },
+      {
+       "t": " secret since a student cut down its rival in 1964. The ring count "
+      },
+      {
+       "t": "that",
+       "n": 2
+      },
+      {
+       "t": " scientists trust comes from a single core sample, not from the stump. Nearly every visitor to the grove "
+      },
+      {
+       "t": "walks",
+       "n": 3
+      },
+      {
+       "t": " past the tree without knowing which one it is. "
+      },
+      {
+       "t": "Comparing",
+       "n": 4
+      },
+      {
+       "t": " with the bristlecones around it, the tree looks ordinary and rather small. A visitor who carved a date into the bark "
+      },
+      {
+       "t": "may have shortened",
+       "n": 5
+      },
+      {
+       "t": " its life by a century."
+      }
+     ],
+     "tr": [
+      "가장 오래된 소나무의 위치는 1964년 한 학생이 그 경쟁 나무를 베어 버린 뒤로 비밀에 부쳐져 왔다.",
+      "과학자들이 신뢰하는 나이테 수는 그루터기가 아니라 하나의 코어 시료에서 나온 것이다.",
+      "그 숲을 찾는 거의 모든 방문객은 어느 것이 그 나무인지 모른 채 그 앞을 지나간다.",
+      "주위의 브리슬콘 소나무들과 비교하면 그 나무는 평범하고 오히려 작아 보인다.",
+      "껍질에 날짜를 새긴 어떤 방문객은 그 나무의 수명을 백 년쯤 줄였을지도 모른다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "현재완료 수동태",
+       "ox": "O",
+       "expl": "위치가 지켜지는 대상이고 1964년부터 지금까지 이어지므로 has been kept.",
+       "wrong_ex": "has kept"
+      },
+      {
+       "n": 2,
+       "point": "목적격 관계대명사",
+       "ox": "O",
+       "expl": "trust의 목적어가 빠진 자리이고 선행사가 있으므로 that.",
+       "wrong_ex": "what"
+      },
+      {
+       "n": 3,
+       "point": "주어·동사 수 일치 (every)",
+       "ox": "O",
+       "expl": "「every + 단수명사」는 단수 취급한다.",
+       "wrong_ex": "walk"
+      },
+      {
+       "n": 4,
+       "point": "분사구문 (수동)",
+       "ox": "X",
+       "expl": "나무가 비교되는 대상이므로 Compared로 고친다.",
+       "fix": "Compared"
+      },
+      {
+       "n": 5,
+       "point": "조동사 + 완료시제",
+       "ox": "O",
+       "expl": "과거의 일에 대한 추측이므로 「may have + p.p.」.",
+       "wrong_ex": "may shorten"
+      }
+     ]
+    },
+    {
+     "set": 148,
+     "title": "고속도로 점선의 길이",
+     "passage": [
+      {
+       "t": "The white dashes "
+      },
+      {
+       "t": "painted",
+       "n": 1
+      },
+      {
+       "t": " down the middle of a motorway are three metres long. A number of studies "
+      },
+      {
+       "t": "has shown",
+       "n": 2
+      },
+      {
+       "t": " that drivers guess barely half that length. Looking down a straight road at speed, a driver "
+      },
+      {
+       "t": "judges",
+       "n": 3
+      },
+      {
+       "t": " distance mostly by the gaps between them. The gap between two dashes is three times "
+      },
+      {
+       "t": "as long as",
+       "n": 4
+      },
+      {
+       "t": " the dash itself. "
+      },
+      {
+       "t": "Were the dashes",
+       "n": 5
+      },
+      {
+       "t": " shorter, drivers would misjudge their own speed even more badly."
+      }
+     ],
+     "tr": [
+      "고속도로 한가운데 그려진 흰 점선은 길이가 3미터다.",
+      "여러 연구는 운전자들이 그 길이의 절반쯤으로 짐작한다는 것을 보여 주었다.",
+      "곧은 도로를 빠른 속도로 내려다보며 운전자는 주로 그 사이의 간격으로 거리를 가늠한다.",
+      "점선 두 개 사이의 간격은 점선 자체의 세 배 길이다.",
+      "점선이 더 짧다면 운전자들은 자기 속도를 훨씬 더 심하게 잘못 판단할 것이다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "점선이 그려진 대상이므로 과거분사 painted.",
+       "wrong_ex": "painting"
+      },
+      {
+       "n": 2,
+       "point": "A number of + 복수동사",
+       "ox": "X",
+       "expl": "「a number of + 복수명사」는 '많은 ~'으로 복수 취급하므로 have shown으로 고친다.",
+       "fix": "have shown"
+      },
+      {
+       "n": 3,
+       "point": "본동사",
+       "ox": "O",
+       "expl": "분사구문 뒤에 오는 주절의 본동사 자리이므로 judges.",
+       "wrong_ex": "judging"
+      },
+      {
+       "n": 4,
+       "point": "배수 비교",
+       "ox": "O",
+       "expl": "「배수사 + as + 원급 + as」 형태.",
+       "wrong_ex": "as longer as"
+      },
+      {
+       "n": 5,
+       "point": "가정법 도치",
+       "ox": "O",
+       "expl": "If the dashes were shorter에서 If가 생략되어 Were가 앞으로 나온 형태.",
+       "wrong_ex": "Was the dashes"
+      }
+     ]
+    }
+   ],
+   "id": "실력-37",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 38,
+   "sets": [
+    {
+     "set": 149,
+     "title": "비둘기가 고개를 끄덕이는 이유",
+     "passage": [
+      {
+       "t": "Walking",
+       "n": 1
+      },
+      {
+       "t": " across a square, a pigeon seems to nod with every step. What the bird actually does "
+      },
+      {
+       "t": "is",
+       "n": 2
+      },
+      {
+       "t": " hold its head still while the body catches up. Scientists let the birds "
+      },
+      {
+       "t": "to walk",
+       "n": 3
+      },
+      {
+       "t": " on a treadmill, and the nodding stopped at once, though the legs kept moving. The eye needs a steady image, "
+      },
+      {
+       "t": "for which",
+       "n": 4
+      },
+      {
+       "t": " the neck does all the work. "
+      },
+      {
+       "t": "Keeping",
+       "n": 5
+      },
+      {
+       "t": " the head still, not nodding, is what a pigeon is really doing."
+      }
+     ],
+     "tr": [
+      "광장을 걸을 때 비둘기는 걸음마다 고개를 끄덕이는 것처럼 보인다.",
+      "그 새가 실제로 하는 일은 몸이 따라오는 동안 머리를 가만히 두는 것이다.",
+      "과학자들이 비둘기를 러닝머신 위에서 걷게 하자, 다리는 계속 움직였는데도 끄덕임은 곧바로 멈췄다.",
+      "눈은 흔들리지 않는 상을 필요로 하는데, 그 일을 목이 전부 해낸다.",
+      "비둘기가 실제로 하고 있는 것은 끄덕이는 것이 아니라 머리를 고정하는 것이다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "비둘기가 걷는 주체이므로 능동의 Walking.",
+       "wrong_ex": "Walked"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (명사절 주어)",
+       "ox": "O",
+       "expl": "What이 이끄는 명사절이 주어이므로 단수 취급.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 3,
+       "point": "사역동사 let + 원형부정사",
+       "ox": "X",
+       "expl": "let의 목적격보어 자리이므로 walk로 고친다.",
+       "fix": "walk"
+      },
+      {
+       "n": 4,
+       "point": "전치사 + 관계대명사",
+       "ox": "O",
+       "expl": "does the work for the image에서 전치사 for가 앞으로 나온 형태. 전치사 뒤에는 that을 쓸 수 없다.",
+       "wrong_ex": "for that"
+      },
+      {
+       "n": 5,
+       "point": "동명사 주어",
+       "ox": "O",
+       "expl": "문장의 주어 자리이므로 동명사 Keeping.",
+       "wrong_ex": "Kept"
+      }
+     ]
+    },
+    {
+     "set": 150,
+     "title": "오래된 필름의 식초 냄새",
+     "passage": [
+      {
+       "t": "A reel of old film is not worth "
+      },
+      {
+       "t": "to save",
+       "n": 1
+      },
+      {
+       "t": " once it begins to smell of vinegar. The acid "
+      },
+      {
+       "t": "trapped",
+       "n": 2
+      },
+      {
+       "t": " inside the sealed can attacks the plastic from within. "
+      },
+      {
+       "t": "Once",
+       "n": 3
+      },
+      {
+       "t": " one reel turns, the vapour spreads to its neighbours on the shelf. About a third of the world's film archives "
+      },
+      {
+       "t": "are",
+       "n": 4
+      },
+      {
+       "t": " already past saving. Only by freezing the reels "
+      },
+      {
+       "t": "can an archive",
+       "n": 5
+      },
+      {
+       "t": " stop the clock, and freezers cost money every year."
+      }
+     ],
+     "tr": [
+      "오래된 필름 릴은 일단 식초 냄새가 나기 시작하면 살릴 가치가 없다.",
+      "밀봉된 통 안에 갇힌 산이 안쪽에서부터 플라스틱을 공격한다.",
+      "릴 하나가 변질되면 그 증기가 선반 위 옆 릴들로 퍼진다.",
+      "세계 필름 아카이브의 약 3분의 1은 이미 되살릴 수 있는 시점을 지났다.",
+      "릴을 얼리는 방법으로만 아카이브는 시계를 멈출 수 있는데, 냉동고에는 해마다 돈이 든다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "be worth + 동명사",
+       "ox": "X",
+       "expl": "worth 뒤에는 동명사가 오므로 saving으로 고친다.",
+       "fix": "saving"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "산이 갇힌 대상이므로 과거분사 trapped.",
+       "wrong_ex": "trapping"
+      },
+      {
+       "n": 3,
+       "point": "접속사 once",
+       "ox": "O",
+       "expl": "'일단 ~하면'을 뜻하며 뒤에 절이 온다.",
+       "wrong_ex": "Despite"
+      },
+      {
+       "n": 4,
+       "point": "부분표현 수일치",
+       "ox": "O",
+       "expl": "「a third of + 복수명사」이므로 복수 동사 are.",
+       "wrong_ex": "is"
+      },
+      {
+       "n": 5,
+       "point": "Only + 부사구 도치",
+       "ox": "O",
+       "expl": "Only가 이끄는 부사구가 문두에 오면 조동사와 주어를 도치한다.",
+       "wrong_ex": "an archive can"
+      }
+     ]
+    },
+    {
+     "set": 151,
+     "title": "심장박동 사이에 쏘는 화살",
+     "passage": [
+      {
+       "t": "Coaches "
+      },
+      {
+       "t": "have been teaching",
+       "n": 1
+      },
+      {
+       "t": " the trick to their best archers since the 1970s. An archer releases the arrow "
+      },
+      {
+       "t": "among",
+       "n": 2
+      },
+      {
+       "t": " two heartbeats, in the half-second when the chest is still. The pause "
+      },
+      {
+       "t": "when",
+       "n": 3
+      },
+      {
+       "t": " the pulse fades is all the shooter needs. A heartbeat moves the bow by a distance "
+      },
+      {
+       "t": "small enough",
+       "n": 4
+      },
+      {
+       "t": " to be invisible and big enough to cost a point. "
+      },
+      {
+       "t": "It is not until",
+       "n": 5
+      },
+      {
+       "t": " the pulse has passed that the fingers open."
+      }
+     ],
+     "tr": [
+      "코치들은 1970년대부터 최고의 궁수들에게 그 요령을 가르쳐 왔다.",
+      "궁수는 두 번의 심장박동 사이, 가슴이 멈추는 0.5초에 화살을 놓는다.",
+      "맥박이 잦아드는 그 짧은 틈이면 선수에게는 충분하다.",
+      "심장박동은 눈에 보이지 않을 만큼 작지만 1점을 잃기에는 충분한 거리만큼 활을 움직인다.",
+      "맥박이 지나가고 나서야 비로소 손가락이 펴진다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "현재완료진행",
+       "ox": "O",
+       "expl": "1970년대부터 지금까지 이어지는 일이므로 have been teaching.",
+       "wrong_ex": "have been taught"
+      },
+      {
+       "n": 2,
+       "point": "전치사 between",
+       "ox": "X",
+       "expl": "둘 사이를 뜻하므로 between으로 고친다. among은 셋 이상이다.",
+       "fix": "between"
+      },
+      {
+       "n": 3,
+       "point": "관계부사 when",
+       "ox": "O",
+       "expl": "선행사가 시간(The pause)이고 뒤에 완전한 절이 온다.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 4,
+       "point": "형용사 + enough 어순",
+       "ox": "O",
+       "expl": "enough가 형용사를 수식할 때는 형용사 뒤에 온다.",
+       "wrong_ex": "enough small"
+      },
+      {
+       "n": 5,
+       "point": "It is not until ~ that",
+       "ox": "O",
+       "expl": "'~하고 나서야 비로소 …하다'를 나타내는 강조 구문.",
+       "wrong_ex": "It is only until"
+      }
+     ]
+    },
+    {
+     "set": 152,
+     "title": "산불 뒤에 가장 먼저 오는 것",
+     "passage": [
+      {
+       "t": "Ground "
+      },
+      {
+       "t": "burned",
+       "n": 1
+      },
+      {
+       "t": " to ash in August is green again by June. The seeds "
+      },
+      {
+       "t": "that",
+       "n": 2
+      },
+      {
+       "t": " the fire cracks open have waited in the soil for decades. Morels "
+      },
+      {
+       "t": "are found",
+       "n": 3
+      },
+      {
+       "t": " within weeks, often exactly where the fire burned hottest. The first year after a fire brings more flowers than "
+      },
+      {
+       "t": "any other year",
+       "n": 4
+      },
+      {
+       "t": " in the whole cycle. Neither of the two pines on the ridge "
+      },
+      {
+       "t": "survive",
+       "n": 5
+      },
+      {
+       "t": " a crown fire, but both leave seeds behind."
+      }
+     ],
+     "tr": [
+      "8월에 재가 되도록 탄 땅은 6월이면 다시 푸르다.",
+      "불이 깨뜨려 연 그 씨앗들은 수십 년을 흙 속에서 기다려 왔다.",
+      "곰보버섯은 몇 주 안에 발견되는데, 흔히 불이 가장 뜨거웠던 바로 그 자리에서 나온다.",
+      "산불 뒤 첫해는 그 순환의 다른 어떤 해보다 많은 꽃을 피운다.",
+      "능선의 두 소나무 가운데 어느 쪽도 수관화에서 살아남지 못하지만, 둘 다 씨앗은 남긴다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "땅이 타 버린 대상이므로 과거분사 burned.",
+       "wrong_ex": "burning"
+      },
+      {
+       "n": 2,
+       "point": "목적격 관계대명사",
+       "ox": "O",
+       "expl": "cracks open의 목적어가 빠진 자리이고 선행사가 있으므로 that.",
+       "wrong_ex": "what"
+      },
+      {
+       "n": 3,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "버섯이 발견되는 대상이므로 are found.",
+       "wrong_ex": "find"
+      },
+      {
+       "n": 4,
+       "point": "비교급 + than any other",
+       "ox": "O",
+       "expl": "「than any other + 단수명사」 형태.",
+       "wrong_ex": "any other years"
+      },
+      {
+       "n": 5,
+       "point": "Neither of + 단수동사",
+       "ox": "X",
+       "expl": "「Neither of + 복수명사」는 단수 취급하므로 survives로 고친다.",
+       "fix": "survives"
+      }
+     ]
+    }
+   ],
+   "id": "실력-38",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 39,
+   "sets": [
+    {
+     "set": 153,
+     "title": "고래의 귀지로 읽는 나이",
+     "passage": [
+      {
+       "t": "A plug "
+      },
+      {
+       "t": "pulled",
+       "n": 1
+      },
+      {
+       "t": " from a blue whale's ear can be twenty-five centimetres long. Each dark band in the wax "
+      },
+      {
+       "t": "marks",
+       "n": 2
+      },
+      {
+       "t": " one season of feeding, just like a tree ring. Most of the plugs in museums "
+      },
+      {
+       "t": "were collected",
+       "n": 3
+      },
+      {
+       "t": " by whalers a hundred years ago. Hormones in the layers show "
+      },
+      {
+       "t": "what",
+       "n": 4
+      },
+      {
+       "t": " the animals were under stress during the war years. If the whalers "
+      },
+      {
+       "t": "had thrown",
+       "n": 5
+      },
+      {
+       "t": " the plugs away, a century of ocean data would be gone."
+      }
+     ],
+     "tr": [
+      "흰긴수염고래의 귀에서 뽑아낸 마개는 길이가 25센티미터에 이르기도 한다.",
+      "귀지 속 어두운 띠 하나하나는 나이테처럼 한 번의 섭식 계절을 표시한다.",
+      "박물관에 있는 마개 대부분은 백 년 전 포경업자들이 모은 것이다.",
+      "층 속의 호르몬은 전쟁 시기에 그 동물들이 스트레스를 받고 있었다는 것을 보여 준다.",
+      "포경업자들이 그 마개를 버렸더라면 백 년치 해양 자료가 사라졌을 것이다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "마개가 뽑히는 대상이므로 과거분사 pulled.",
+       "wrong_ex": "pulling"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (Each)",
+       "ox": "O",
+       "expl": "「Each + 단수명사」는 단수 취급한다.",
+       "wrong_ex": "mark"
+      },
+      {
+       "n": 3,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "마개가 모아진 대상이므로 were collected.",
+       "wrong_ex": "collected"
+      },
+      {
+       "n": 4,
+       "point": "명사절 접속사 that",
+       "ox": "X",
+       "expl": "뒤에 완전한 절이 오므로 관계대명사 what이 아니라 that으로 고친다.",
+       "fix": "that"
+      },
+      {
+       "n": 5,
+       "point": "가정법 시제 (if절)",
+       "ox": "O",
+       "expl": "과거 사실의 반대를 가정하므로 if절에 had thrown.",
+       "wrong_ex": "threw"
+      }
+     ]
+    },
+    {
+     "set": 154,
+     "title": "착륙 전 바퀴가 돌지 않는 이유",
+     "passage": [
+      {
+       "t": "Although",
+       "n": 1
+      },
+      {
+       "t": " the wheels look still, they meet the runway at 250 kilometres an hour. The rubber "
+      },
+      {
+       "t": "torn",
+       "n": 2
+      },
+      {
+       "t": " from the tyres in that first second paints the first metres of the strip black. The weight of the aircraft and the speed of the landing "
+      },
+      {
+       "t": "makes",
+       "n": 3
+      },
+      {
+       "t": " the rubber boil. Engineers once thought about "
+      },
+      {
+       "t": "spinning",
+       "n": 4
+      },
+      {
+       "t": " the wheels up before touchdown, but the extra weight killed the idea. Only after the skid ends "
+      },
+      {
+       "t": "does the brake take",
+       "n": 5
+      },
+      {
+       "t": " hold."
+      }
+     ],
+     "tr": [
+      "바퀴는 멈춰 있는 것처럼 보이지만, 시속 250킬로미터로 활주로를 만난다.",
+      "그 첫 1초에 타이어에서 뜯겨 나간 고무가 활주로 앞쪽 몇 미터를 검게 칠한다.",
+      "항공기의 무게와 착륙 속도가 그 고무를 끓게 만든다.",
+      "기술자들은 한때 착지 전에 바퀴를 미리 돌려 두는 방안을 고민했지만, 늘어나는 무게 때문에 접었다.",
+      "미끄러짐이 끝난 뒤에야 브레이크가 듣기 시작한다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "접속사 Although",
+       "ox": "O",
+       "expl": "뒤에 절이 오므로 접속사. Despite는 전치사다.",
+       "wrong_ex": "Despite"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "고무가 뜯겨 나간 대상이므로 과거분사 torn.",
+       "wrong_ex": "tearing"
+      },
+      {
+       "n": 3,
+       "point": "주어·동사 수 일치 (A and B)",
+       "ox": "X",
+       "expl": "and로 이어진 복수 주어이므로 make로 고친다.",
+       "fix": "make"
+      },
+      {
+       "n": 4,
+       "point": "전치사 + 동명사",
+       "ox": "O",
+       "expl": "about은 전치사이므로 뒤에 동명사가 온다.",
+       "wrong_ex": "to spin"
+      },
+      {
+       "n": 5,
+       "point": "Only + 부사절 도치",
+       "ox": "O",
+       "expl": "Only가 이끄는 부사절이 문두에 오면 주절을 도치한다.",
+       "wrong_ex": "the brake takes"
+      }
+     ]
+    },
+    {
+     "set": 155,
+     "title": "1초를 더하는 날",
+     "passage": [
+      {
+       "t": ""
+      },
+      {
+       "t": "Add",
+       "n": 1
+      },
+      {
+       "t": " one second to the last day of June keeps the world's clocks honest. The earth wobbles as it spins, "
+      },
+      {
+       "t": "losing",
+       "n": 2
+      },
+      {
+       "t": " a few thousandths of a second each day. The extra second lands at midnight UTC, "
+      },
+      {
+       "t": "which",
+       "n": 3
+      },
+      {
+       "t": " falls in the middle of a trading day in Asia. Over a century the gap grows to about a minute, "
+      },
+      {
+       "t": "far less",
+       "n": 4
+      },
+      {
+       "t": " than most people expect. After 2035 the leap second "
+      },
+      {
+       "t": "will be dropped",
+       "n": 5
+      },
+      {
+       "t": " altogether."
+      }
+     ],
+     "tr": [
+      "6월의 마지막 날에 1초를 더하는 것이 세계의 시계를 정직하게 유지한다.",
+      "지구는 자전하면서 흔들려 하루에 몇 천분의 1초씩을 잃는다.",
+      "그 1초는 협정세계시 자정에 더해지는데, 그 시각은 아시아에서는 거래 시간 한가운데에 걸린다.",
+      "한 세기 동안 그 차이는 약 1분까지 벌어지는데, 대부분의 사람들이 생각하는 것보다 훨씬 적다.",
+      "2035년 이후에는 윤초가 아예 폐지될 것이다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "동명사 주어",
+       "ox": "X",
+       "expl": "문장의 주어 자리이므로 Adding으로 고친다.",
+       "fix": "Adding"
+      },
+      {
+       "n": 2,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "지구가 잃는 주체이므로 능동의 losing.",
+       "wrong_ex": "lost"
+      },
+      {
+       "n": 3,
+       "point": "계속적 용법 관계대명사",
+       "ox": "O",
+       "expl": "앞의 midnight UTC를 보충 설명하는 which. that은 계속적 용법에 쓸 수 없다.",
+       "wrong_ex": "that"
+      },
+      {
+       "n": 4,
+       "point": "비교급 강조",
+       "ox": "O",
+       "expl": "비교급 less를 강조하는 far. very는 비교급을 강조하지 못한다.",
+       "wrong_ex": "very less"
+      },
+      {
+       "n": 5,
+       "point": "미래 수동태",
+       "ox": "O",
+       "expl": "윤초가 폐지되는 대상이므로 will be dropped.",
+       "wrong_ex": "will drop"
+      }
+     ]
+    },
+    {
+     "set": 156,
+     "title": "걸음을 세는 사막 개미",
+     "passage": [
+      {
+       "t": "The only landmark "
+      },
+      {
+       "t": "that",
+       "n": 1
+      },
+      {
+       "t": " the open desert offers is the sun itself, and even that moves across the sky. Researchers regard the ant "
+      },
+      {
+       "t": "to be",
+       "n": 2
+      },
+      {
+       "t": " a walking pedometer that counts its own steps. "
+      },
+      {
+       "t": "Glued",
+       "n": 3
+      },
+      {
+       "t": " onto stilts, the ants marched straight past the nest and kept going. If their legs "
+      },
+      {
+       "t": "were",
+       "n": 4
+      },
+      {
+       "t": " shorter, the count would stop short of home. "
+      },
+      {
+       "t": "The longer",
+       "n": 5
+      },
+      {
+       "t": " the legs, the farther an ant walks before it turns around."
+      }
+     ],
+     "tr": [
+      "탁 트인 사막이 주는 유일한 표지는 태양 그 자체인데, 그 태양마저 하늘을 가로질러 움직인다.",
+      "연구자들은 그 개미를 자기 걸음을 세는 걸어 다니는 만보기로 여긴다.",
+      "죽마에 붙여 놓자 개미들은 둥지를 그대로 지나쳐 계속 걸어갔다.",
+      "다리가 더 짧다면 그 셈은 집에 못 미치는 곳에서 끝날 것이다.",
+      "다리가 길수록 개미는 방향을 돌리기 전에 더 멀리 걷는다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "관계대명사 that",
+       "ox": "O",
+       "expl": "선행사에 The only가 붙어 있으므로 that을 쓴다.",
+       "wrong_ex": "what"
+      },
+      {
+       "n": 2,
+       "point": "목적격보어 as",
+       "ox": "X",
+       "expl": "「regard A as B」 형태이므로 as로 고친다.",
+       "fix": "as"
+      },
+      {
+       "n": 3,
+       "point": "분사구문 (수동)",
+       "ox": "O",
+       "expl": "개미가 붙여진 대상이므로 과거분사 Glued.",
+       "wrong_ex": "Gluing"
+      },
+      {
+       "n": 4,
+       "point": "가정법 시제 (if절)",
+       "ox": "O",
+       "expl": "현재 사실의 반대를 가정하므로 if절에 과거동사 were.",
+       "wrong_ex": "had been"
+      },
+      {
+       "n": 5,
+       "point": "the 비교급, the 비교급",
+       "ox": "O",
+       "expl": "'~할수록 더 …하다'. 비교급 앞에 the를 쓴다.",
+       "wrong_ex": "Longer"
+      }
+     ]
+    }
+   ],
+   "id": "실력-39",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 40,
+   "sets": [
+    {
+     "set": 157,
+     "title": "기차 선로 사이의 자갈",
+     "passage": [
+      {
+       "t": "Stone "
+      },
+      {
+       "t": "crushed",
+       "n": 1
+      },
+      {
+       "t": " into sharp angles does a job that smooth river pebbles cannot. The layer of such stones under a railway sleeper "
+      },
+      {
+       "t": "spreads",
+       "n": 2
+      },
+      {
+       "t": " the weight of a train across soft ground. Without that layer, a passing locomotive "
+      },
+      {
+       "t": "would press",
+       "n": 3
+      },
+      {
+       "t": " the sleepers straight down into the soil. Rain also drains away through the bed "
+      },
+      {
+       "t": "on which",
+       "n": 4
+      },
+      {
+       "t": " the rails finally rest. The gravel that crews pack between and under the sleepers "
+      },
+      {
+       "t": "making",
+       "n": 5
+      },
+      {
+       "t": " the whole track quiet enough to live beside."
+      }
+     ],
+     "tr": [
+      "날카로운 각으로 부순 돌은 매끈한 강자갈이 못 하는 일을 한다.",
+      "철도 침목 아래에 깔린 그런 돌의 층은 기차의 무게를 무른 땅 전체로 퍼뜨린다.",
+      "그 층이 없다면 지나가는 기관차가 침목을 흙 속으로 곧장 눌러 박을 것이다.",
+      "빗물 역시 레일이 최종적으로 얹히는 그 바닥을 통해 빠져나간다.",
+      "작업자들이 침목 사이와 아래에 다져 넣는 자갈이 선로 전체를 그 옆에서 살 수 있을 만큼 조용하게 만든다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동, 후치수식)",
+       "ox": "O",
+       "expl": "돌이 부서지는 대상이므로 과거분사 crushed가 Stone을 뒤에서 수식한다.",
+       "wrong_ex": "crushing"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (주어 뒤 수식어구)",
+       "ox": "O",
+       "expl": "주어는 The layer이므로 단수동사 spreads. of such stones 이하는 수식어구다.",
+       "wrong_ex": "spread"
+      },
+      {
+       "n": 3,
+       "point": "가정법 과거 (주절 조동사)",
+       "ox": "O",
+       "expl": "Without that layer가 if절을 대신한다. 현재 사실의 반대이므로 주절은 would + 동사원형.",
+       "wrong_ex": "would have pressed"
+      },
+      {
+       "n": 4,
+       "point": "전치사 + 관계대명사",
+       "ox": "O",
+       "expl": "뒤에 완전한 절이 오고 bed를 받는 전치사 on이 필요하므로 on which. 전치사 뒤에는 that을 쓸 수 없다.",
+       "wrong_ex": "which / on that"
+      },
+      {
+       "n": 5,
+       "point": "문장의 본동사",
+       "ox": "X",
+       "expl": "주어 The gravel 뒤에 관계사절이 길게 끼어 있을 뿐 본동사가 없으므로 makes로 고친다.",
+       "fix": "makes"
+      }
+     ]
+    },
+    {
+     "set": 158,
+     "title": "사라지는 소방서 미끄럼봉",
+     "passage": [
+      {
+       "t": "The brass pole "
+      },
+      {
+       "t": "was taken out",
+       "n": 1
+      },
+      {
+       "t": " of most new fire stations after a study of ankle injuries. Crews had also complained about "
+      },
+      {
+       "t": "climbing",
+       "n": 2
+      },
+      {
+       "t": " back up the thing at the end of every call. A modern station has its crews "
+      },
+      {
+       "t": "to sleep",
+       "n": 3
+      },
+      {
+       "t": " at ground level, so there is nothing to slide down. The few halls "
+      },
+      {
+       "t": "where",
+       "n": 4
+      },
+      {
+       "t": " a pole survives keep a thick mat bolted to the floor beneath it. Rarely "
+      },
+      {
+       "t": "does a new design put",
+       "n": 5
+      },
+      {
+       "t": " the beds above the engines at all."
+      }
+     ],
+     "tr": [
+      "놋쇠 미끄럼봉은 발목 부상에 관한 연구가 나온 뒤 새로 짓는 소방서 대부분에서 치워졌다.",
+      "대원들 역시 출동이 끝날 때마다 그것을 다시 기어 올라가는 일에 대해 불평해 왔다.",
+      "요즘 소방서는 대원들을 1층에서 자게 하므로 타고 내려올 것이 아예 없다.",
+      "미끄럼봉이 남아 있는 몇 안 되는 공간은 그 아래 바닥에 두꺼운 매트를 볼트로 고정해 둔다.",
+      "새 설계가 잠자리를 소방차 위층에 두는 일은 좀처럼 없다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "미끄럼봉이 치워지는 대상이므로 was taken out.",
+       "wrong_ex": "took out"
+      },
+      {
+       "n": 2,
+       "point": "전치사 + 동명사",
+       "ox": "O",
+       "expl": "about은 전치사이므로 뒤에 동명사가 온다.",
+       "wrong_ex": "to climb"
+      },
+      {
+       "n": 3,
+       "point": "사역동사 have + 원형",
+       "ox": "X",
+       "expl": "사역동사 have의 목적격보어는 동사원형이므로 sleep으로 고친다.",
+       "fix": "sleep"
+      },
+      {
+       "n": 4,
+       "point": "관계부사 where",
+       "ox": "O",
+       "expl": "뒤에 완전한 절이 오고 선행사가 장소이므로 where.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 5,
+       "point": "Rarely 도치",
+       "ox": "O",
+       "expl": "준부정어 Rarely가 문두에 오면 주어와 동사를 도치한다.",
+       "wrong_ex": "a new design puts"
+      }
+     ]
+    },
+    {
+     "set": 159,
+     "title": "샤워 커튼이 안으로 빨려드는 이유",
+     "passage": [
+      {
+       "t": "A shower head pours hot water "
+      },
+      {
+       "t": "steady",
+       "n": 1
+      },
+      {
+       "t": " into a column of cold bathroom air. "
+      },
+      {
+       "t": "Dragging",
+       "n": 2
+      },
+      {
+       "t": " the nearby air downward, the falling drops leave a thin pocket of low pressure behind them. The pressure on the two sides of the thin plastic sheet "
+      },
+      {
+       "t": "is",
+       "n": 3
+      },
+      {
+       "t": " no longer equal. Warm steam lifts the curtain outward far less than the moving air "
+      },
+      {
+       "t": "does",
+       "n": 4
+      },
+      {
+       "t": ". The curtain therefore has nowhere "
+      },
+      {
+       "t": "to go",
+       "n": 5
+      },
+      {
+       "t": " but inward, against the legs of whoever is washing."
+      }
+     ],
+     "tr": [
+      "샤워기는 차가운 욕실 공기 기둥 속으로 뜨거운 물을 꾸준히 쏟아붓는다.",
+      "주변 공기를 아래로 끌어내리면서, 떨어지는 물방울은 뒤에 얇은 저압의 주머니를 남긴다.",
+      "얇은 비닐 한 장의 양쪽에 걸리는 압력은 더 이상 같지 않다.",
+      "따뜻한 수증기가 커튼을 바깥으로 밀어 올리는 정도는 움직이는 공기가 그렇게 하는 것보다 훨씬 약하다.",
+      "그래서 커튼은 안쪽으로, 씻고 있는 사람의 다리 쪽으로 갈 수밖에 없다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "부사 (동사 수식)",
+       "ox": "X",
+       "expl": "동사 pours를 수식하므로 부사 steadily로 고친다.",
+       "fix": "steadily"
+      },
+      {
+       "n": 2,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "의미상 주어인 the falling drops가 끌어내리는 주체이므로 현재분사 Dragging.",
+       "wrong_ex": "Dragged"
+      },
+      {
+       "n": 3,
+       "point": "주어·동사 수 일치 (주어 뒤 수식어구)",
+       "ox": "O",
+       "expl": "주어는 The pressure이므로 단수동사 is. on 이하는 수식어구다.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 4,
+       "point": "대동사",
+       "ox": "O",
+       "expl": "앞의 일반동사 lifts를 받으므로 does.",
+       "wrong_ex": "is"
+      },
+      {
+       "n": 5,
+       "point": "부정사 (형용사적 용법)",
+       "ox": "O",
+       "expl": "앞의 nowhere를 수식하는 형용사적 용법.",
+       "wrong_ex": "going"
+      }
+     ]
+    },
+    {
+     "set": 160,
+     "title": "북극곰의 투명한 털",
+     "passage": [
+      {
+       "t": "A polar bear's coat "
+      },
+      {
+       "t": "seen",
+       "n": 1
+      },
+      {
+       "t": " under a microscope holds no white pigment at all. Each hair is a hollow tube, and "
+      },
+      {
+       "t": "its",
+       "n": 2
+      },
+      {
+       "t": " walls scatter every colour of light equally. The animal looks white "
+      },
+      {
+       "t": "because",
+       "n": 3
+      },
+      {
+       "t": " the scattered light reaches the eye from every angle. The old idea that the hairs pipe sunlight down to the skin "
+      },
+      {
+       "t": "has disproved",
+       "n": 4
+      },
+      {
+       "t": " more than once. Not until a camera looked through the fur "
+      },
+      {
+       "t": "did anyone notice",
+       "n": 5
+      },
+      {
+       "t": " that the skin beneath is black."
+      }
+     ],
+     "tr": [
+      "현미경으로 들여다본 북극곰의 털에는 흰 색소가 전혀 들어 있지 않다.",
+      "털 하나하나가 속이 빈 관이며, 그 벽이 모든 색의 빛을 고르게 흩뿌린다.",
+      "흩어진 빛이 모든 각도에서 눈에 들어오기 때문에 그 동물은 희게 보인다.",
+      "털이 햇빛을 피부까지 실어 나른다는 옛 생각은 여러 차례 반증되었다.",
+      "카메라가 털 속을 들여다보고 나서야 비로소 그 아래 피부가 검다는 것을 알아차렸다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동, 후치수식)",
+       "ox": "O",
+       "expl": "털이 관찰되는 대상이므로 과거분사 seen이 coat를 뒤에서 수식한다.",
+       "wrong_ex": "seeing"
+      },
+      {
+       "n": 2,
+       "point": "대명사 수 일치",
+       "ox": "O",
+       "expl": "Each hair를 받으므로 단수 its.",
+       "wrong_ex": "their"
+      },
+      {
+       "n": 3,
+       "point": "접속사 because",
+       "ox": "O",
+       "expl": "뒤에 절이 오므로 접속사 because. because of는 뒤에 명사구가 온다.",
+       "wrong_ex": "because of"
+      },
+      {
+       "n": 4,
+       "point": "현재완료 수동태",
+       "ox": "X",
+       "expl": "뒤에 목적어가 없고 주어가 반증되는 대상이므로 has been disproved로 고친다.",
+       "fix": "has been disproved"
+      },
+      {
+       "n": 5,
+       "point": "Not until 도치",
+       "ox": "O",
+       "expl": "Not until이 이끄는 부사절이 문두에 오면 주절을 도치한다.",
+       "wrong_ex": "anyone noticed"
+      }
+     ]
+    }
+   ],
+   "id": "실력-40",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 41,
+   "sets": [
+    {
+     "set": 161,
+     "title": "종이를 일곱 번밖에 못 접는 이유",
+     "passage": [
+      {
+       "t": ""
+      },
+      {
+       "t": "Working",
+       "n": 1
+      },
+      {
+       "t": " from the first crease, you double a sheet's thickness with every fold. After seven folds the stack resists "
+      },
+      {
+       "t": "to bend",
+       "n": 2
+      },
+      {
+       "t": " because the outer layers must travel much farther than the inner ones. By then the pile is a hundred and twenty-eight times "
+      },
+      {
+       "t": "as thick as",
+       "n": 3
+      },
+      {
+       "t": " it began. What stops the eighth fold "
+      },
+      {
+       "t": "is",
+       "n": 4
+      },
+      {
+       "t": " not strength but geometry. Only with a roll of tissue paper the length of a corridor "
+      },
+      {
+       "t": "did a student finally reach",
+       "n": 5
+      },
+      {
+       "t": " twelve."
+      }
+     ],
+     "tr": [
+      "첫 접은 자국부터 따져 나가면, 한 번 접을 때마다 종이의 두께가 두 배가 된다.",
+      "일곱 번 접고 나면 그 뭉치는 휘기를 거부하는데, 바깥쪽 층이 안쪽 층보다 훨씬 멀리 돌아가야 하기 때문이다.",
+      "그때쯤이면 종이 더미는 처음보다 128배 두껍다.",
+      "여덟 번째 접기를 막는 것은 힘이 아니라 기하다.",
+      "복도 길이만 한 화장지 두루마리를 쓰고 나서야 비로소 한 학생이 열두 번에 이르렀다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "의미상 주어인 you가 세어 나가는 주체이므로 현재분사 Working.",
+       "wrong_ex": "Worked"
+      },
+      {
+       "n": 2,
+       "point": "동명사 목적어",
+       "ox": "X",
+       "expl": "resist는 목적어로 동명사만 취하므로 resisting으로 고친다.",
+       "fix": "resisting"
+      },
+      {
+       "n": 3,
+       "point": "배수 비교",
+       "ox": "O",
+       "expl": "「배수 + as + 원급 + as」 형태이므로 사이에 원급 thick이 온다.",
+       "wrong_ex": "as thicker as"
+      },
+      {
+       "n": 4,
+       "point": "주어·동사 수 일치 (명사절 주어)",
+       "ox": "O",
+       "expl": "What이 이끄는 명사절 주어는 단수 취급하므로 is.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 5,
+       "point": "Only + 부사구 도치",
+       "ox": "O",
+       "expl": "Only가 이끄는 부사구가 문두에 오면 주어와 동사를 도치한다.",
+       "wrong_ex": "a student fnally reached"
+      }
+     ]
+    },
+    {
+     "set": 162,
+     "title": "양파를 썰면 눈물이 나는 이유",
+     "passage": [
+      {
+       "t": "An onion's defence "
+      },
+      {
+       "t": "is released",
+       "n": 1
+      },
+      {
+       "t": " only when its cells are torn open. The vegetable, "
+      },
+      {
+       "t": "whose",
+       "n": 2
+      },
+      {
+       "t": " flesh keeps an enzyme and its fuel in separate compartments, holds the two apart until a knife arrives. Once the blade "
+      },
+      {
+       "t": "breaks",
+       "n": 3
+      },
+      {
+       "t": " that wall, they meet and a light gas rises toward your face. The gas "
+      },
+      {
+       "t": "dissolving",
+       "n": 4
+      },
+      {
+       "t": " in the film of water on the eye turns into an acid far too weak to harm you. A blunt knife does not help, nor "
+      },
+      {
+       "t": "does a cold onion give",
+       "n": 5
+      },
+      {
+       "t": " off much of the gas at all."
+      }
+     ],
+     "tr": [
+      "양파의 방어 물질은 세포가 찢겨 열릴 때에만 풀려 나온다.",
+      "그 채소는 살 속에 효소와 그 연료를 따로 떨어진 칸에 두고 있어서, 칼이 들어올 때까지 둘을 떼어 놓는다.",
+      "칼날이 그 벽을 깨뜨리면 둘이 만나고, 가벼운 기체가 얼굴 쪽으로 올라온다.",
+      "눈 위의 물막에 녹아든 그 기체는 사람을 해치기에는 턱없이 약한 산으로 바뀐다.",
+      "무딘 칼은 도움이 되지 않고, 차가운 양파도 그 기체를 그다지 많이 내뿜지 않는다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "방어 물질이 풀려 나오는 대상이므로 is released.",
+       "wrong_ex": "releases"
+      },
+      {
+       "n": 2,
+       "point": "소유격 관계대명사",
+       "ox": "O",
+       "expl": "뒤에 무관사 명사 fesh가 이어지므로 소유격 whose.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 3,
+       "point": "시간 부사절의 시제",
+       "ox": "O",
+       "expl": "시간을 나타내는 부사절에서는 미래 대신 현재시제를 쓴다.",
+       "wrong_ex": "will break"
+      },
+      {
+       "n": 4,
+       "point": "분사 (수동, 후치수식)",
+       "ox": "X",
+       "expl": "기체가 녹아 있는 대상이므로 과거분사 dissolved로 고친다.",
+       "fix": "dissolved"
+      },
+      {
+       "n": 5,
+       "point": "Nor 도치",
+       "ox": "O",
+       "expl": "부정어 nor가 앞에 오면 주어와 동사를 도치한다.",
+       "wrong_ex": "a cold onion gives"
+      }
+     ]
+    },
+    {
+     "set": 163,
+     "title": "터널 불빛이 주황색인 이유",
+     "passage": [
+      {
+       "t": "The orange glow of the lamps in older road tunnels "
+      },
+      {
+       "t": "come",
+       "n": 1
+      },
+      {
+       "t": " from sodium vapour. "
+      },
+      {
+       "t": "Burning",
+       "n": 2
+      },
+      {
+       "t": " at a single wavelength, the lamp wastes almost none of its energy on colours the eye barely uses. Fog is the condition "
+      },
+      {
+       "t": "in which",
+       "n": 3
+      },
+      {
+       "t": " that single colour helps most, because one wavelength scatters less than a mixture. Engineers "
+      },
+      {
+       "t": "must have known",
+       "n": 4
+      },
+      {
+       "t": " this long before the first tunnel opened. If the tubes "
+      },
+      {
+       "t": "had cost",
+       "n": 5
+      },
+      {
+       "t": " less to replace, orange tunnels would still be the normal sight today."
+      }
+     ],
+     "tr": [
+      "오래된 도로 터널에 달린 등의 주황색 불빛은 나트륨 증기에서 나온다.",
+      "단 하나의 파장으로 타기 때문에 그 등은 눈이 거의 쓰지 않는 색에 에너지를 거의 낭비하지 않는다.",
+      "안개는 그 단색이 가장 큰 도움이 되는 조건인데, 하나의 파장이 섞인 빛보다 덜 흩어지기 때문이다.",
+      "기술자들은 첫 터널이 열리기 훨씬 전에 이 점을 틀림없이 알고 있었을 것이다.",
+      "그 관을 갈아 끼우는 비용이 더 적게 들었더라면, 주황색 터널이 오늘날에도 여전히 흔한 풍경일 것이다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "주어·동사 수 일치 (주어 뒤 수식어구)",
+       "ox": "X",
+       "expl": "주어는 The orange glow이므로 단수동사 comes로 고친다. of 이하는 수식어구다.",
+       "fix": "comes"
+      },
+      {
+       "n": 2,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "의미상 주어인 the lamp가 타는 주체이므로 현재분사 Burning.",
+       "wrong_ex": "Burned"
+      },
+      {
+       "n": 3,
+       "point": "전치사 + 관계대명사",
+       "ox": "O",
+       "expl": "뒤에 완전한 절이 오고 condition을 받는 전치사 in이 필요하므로 in which. 전치사 뒤에는 that을 쓸 수 없다.",
+       "wrong_ex": "which / in that"
+      },
+      {
+       "n": 4,
+       "point": "조동사 + have p.p.",
+       "ox": "O",
+       "expl": "과거 일에 대한 강한 추측이므로 must have known.",
+       "wrong_ex": "must know"
+      },
+      {
+       "n": 5,
+       "point": "가정법 시제 (if절)",
+       "ox": "O",
+       "expl": "과거 사실의 반대를 가정하는 if절이므로 had cost. 주절 끝의 today가 혼합 가정법임을 알려 준다.",
+       "wrong_ex": "cost"
+      }
+     ]
+    },
+    {
+     "set": 164,
+     "title": "피아노 조율사의 타협",
+     "passage": [
+      {
+       "t": "What",
+       "n": 1
+      },
+      {
+       "t": " a tuner chases is not purity but an even spread of error. A pure fifth is stretched very slightly flat "
+      },
+      {
+       "t": "to keep",
+       "n": 2
+      },
+      {
+       "t": " all twelve keys usable. A good tuner listens to the beats, counts them, and "
+      },
+      {
+       "t": "adjusting",
+       "n": 3
+      },
+      {
+       "t": " the pin by a hair. The sound of a modern piano is therefore less pure than "
+      },
+      {
+       "t": "that",
+       "n": 4
+      },
+      {
+       "t": " of a harpsichord tuned the old way. Never "
+      },
+      {
+       "t": "does a single key come",
+       "n": 5
+      },
+      {
+       "t": " out perfectly in tune, and that is the whole point."
+      }
+     ],
+     "tr": [
+      "조율사가 좇는 것은 순수함이 아니라 오차를 고르게 퍼뜨리는 일이다.",
+      "순정 5도는 열두 조성을 모두 쓸 수 있게 하려고 아주 조금 낮게 늘려 둔다.",
+      "좋은 조율사는 울림을 듣고, 그 횟수를 세고, 핀을 머리카락 한 올만큼 돌린다.",
+      "그래서 현대 피아노의 소리는 옛 방식으로 조율한 하프시코드의 그것보다 덜 순수하다.",
+      "어느 한 건반도 완벽하게 맞아떨어지는 법이 없는데, 바로 그것이 핵심이다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "관계대명사 what",
+       "ox": "O",
+       "expl": "선행사 없이 절 전체가 주어 역할을 하므로 What.",
+       "wrong_ex": "That"
+      },
+      {
+       "n": 2,
+       "point": "부정사 (목적)",
+       "ox": "O",
+       "expl": "'~하기 위해'를 나타내는 부사적 용법.",
+       "wrong_ex": "for keeping"
+      },
+      {
+       "n": 3,
+       "point": "병렬 구조 (listens– counts–adjusts)",
+       "ox": "X",
+       "expl": "listens, counts와 and로 이어지므로 adjusts로 고친다.",
+       "fix": "adjusts"
+      },
+      {
+       "n": 4,
+       "point": "비교 대상의 일치",
+       "ox": "O",
+       "expl": "앞의 단수명사 The sound를 받으므로 that. 복수를 받을 때가 those다.",
+       "wrong_ex": "those"
+      },
+      {
+       "n": 5,
+       "point": "Never 도치",
+       "ox": "O",
+       "expl": "부정어 Never가 문두에 오면 주어와 동사를 도치한다.",
+       "wrong_ex": "a single key comes"
+      }
+     ]
+    }
+   ],
+   "id": "실력-41",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 42,
+   "sets": [
+    {
+     "set": 165,
+     "title": "스스로는 간지럼을 못 태우는 이유",
+     "passage": [
+      {
+       "t": "A touch "
+      },
+      {
+       "t": "delivered",
+       "n": 1
+      },
+      {
+       "t": " by your own hand never feels ticklish. The region of the brain that plans your movements "
+      },
+      {
+       "t": "sends",
+       "n": 2
+      },
+      {
+       "t": " a copy of each command to the sensory areas a moment before the fingers arrive. Experiments with a robot arm suggested that a delay of a fifth of a second "
+      },
+      {
+       "t": "brought",
+       "n": 3
+      },
+      {
+       "t": " the giggles back. "
+      },
+      {
+       "t": "What",
+       "n": 4
+      },
+      {
+       "t": " the brain cancels is not the touch but the surprise it would normally carry. Only when the prediction fails "
+      },
+      {
+       "t": "the skin reports",
+       "n": 5
+      },
+      {
+       "t": " a tickle."
+      }
+     ],
+     "tr": [
+      "자기 손으로 전한 접촉은 결코 간지럽게 느껴지지 않는다.",
+      "움직임을 계획하는 뇌 부위는 손가락이 닿기 직전에 각 명령의 사본을 감각 영역으로 보낸다.",
+      "로봇 팔을 이용한 실험은 5분의 1초의 지연이 웃음을 되돌려 놓았다는 것을 시사했다.",
+      "뇌가 지우는 것은 접촉 그 자체가 아니라 그 접촉이 평소에 동반할 놀라움이다.",
+      "예측이 빗나갈 때에만 피부는 간지럼을 보고한다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "touch는 손에 의해 전해지는 대상이므로 과거분사 delivered.",
+       "wrong_ex": "delivering"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (주어 뒤 수식어구)",
+       "ox": "O",
+       "expl": "주어는 The region이고 that절은 수식어구이므로 단수동사 sends.",
+       "wrong_ex": "send"
+      },
+      {
+       "n": 3,
+       "point": "suggest (시사) + 시제 일치",
+       "ox": "O",
+       "expl": "여기서 suggest는 '시사하다'이므로 종속절을 주절 과거에 맞춰 brought.",
+       "wrong_ex": "bring"
+      },
+      {
+       "n": 4,
+       "point": "관계대명사 what",
+       "ox": "O",
+       "expl": "선행사 없이 주어 자리의 명사절을 이끌므로 what.",
+       "wrong_ex": "That"
+      },
+      {
+       "n": 5,
+       "point": "Only + 부사절 도치",
+       "ox": "X",
+       "expl": "Only가 이끄는 부사절이 문두에 오면 주절을 도치한다.",
+       "fix": "does the skin report"
+      }
+     ]
+    },
+    {
+     "set": 166,
+     "title": "얼음이 미끄러운 진짜 이유",
+     "passage": [
+      {
+       "t": "Blamed",
+       "n": 1
+      },
+      {
+       "t": " for a century on the weight of the skater, the slipperiness of ice turned out to have a simpler cause. Until instruments grew sensitive enough, physicists "
+      },
+      {
+       "t": "have believed",
+       "n": 2
+      },
+      {
+       "t": " that the blade pressed a thin path of meltwater under itself. The molecules in the very top layer of the ice "
+      },
+      {
+       "t": "have",
+       "n": 3
+      },
+      {
+       "t": " nothing above them to hold on to. They form a loose film "
+      },
+      {
+       "t": "in which",
+       "n": 4
+      },
+      {
+       "t": " bonds break and reform all day long, even at twenty degrees below zero. Inside that film the molecules move "
+      },
+      {
+       "t": "as freely as",
+       "n": 5
+      },
+      {
+       "t": " those in a pool of water."
+      }
+     ],
+     "tr": [
+      "한 세기 동안 스케이트 타는 사람의 무게 탓으로 돌려졌지만, 얼음의 미끄러움에는 더 단순한 원인이 있는 것으로 드러났다.",
+      "기구가 충분히 예민해지기 전까지 물리학자들은 날이 제 밑에 얇은 물길을 눌러 만든다고 믿어 왔었다.",
+      "얼음 맨 윗층의 분자들은 위쪽에 붙잡을 것이 아무것도 없다.",
+      "그 분자들은 영하 20도에서도 결합이 온종일 끊어졌다 다시 생기는 느슨한 막을 이룬다.",
+      "그 막 안에서 분자들은 물웅덩이 속 분자들만큼이나 자유롭게 움직인다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (수동)",
+       "ox": "O",
+       "expl": "미끄러움은 탓으로 돌려지는 대상이므로 과거분사 Blamed.",
+       "wrong_ex": "Blaming"
+      },
+      {
+       "n": 2,
+       "point": "과거완료",
+       "ox": "X",
+       "expl": "기준 시점(instruments grew)보다 앞선 일이므로 과거완료로 고친다.",
+       "fix": "had believed"
+      },
+      {
+       "n": 3,
+       "point": "주어·동사 수 일치 (주어 뒤 수식어구)",
+       "ox": "O",
+       "expl": "주어는 The molecules이므로 복수동사 have.",
+       "wrong_ex": "has"
+      },
+      {
+       "n": 4,
+       "point": "전치사 + 관계대명사",
+       "ox": "O",
+       "expl": "bonds break in the film이므로 in which. 전치사 뒤에는 that을 쓸 수 없다.",
+       "wrong_ex": "which / in that"
+      },
+      {
+       "n": 5,
+       "point": "원급 비교 (부사)",
+       "ox": "O",
+       "expl": "as ~ as 사이에는 원급이 온다.",
+       "wrong_ex": "as more freely as"
+      }
+     ]
+    },
+    {
+     "set": 167,
+     "title": "수영장 냄새의 정체",
+     "passage": [
+      {
+       "t": "The sharp smell of an indoor pool "
+      },
+      {
+       "t": "is produced",
+       "n": 1
+      },
+      {
+       "t": " not by chlorine but by chloramines. Chloramines form when chlorine meets the sweat and skin cells "
+      },
+      {
+       "t": "carried",
+       "n": 2
+      },
+      {
+       "t": " into the water by swimmers. A well-run pool keeps "
+      },
+      {
+       "t": "its",
+       "n": 3
+      },
+      {
+       "t": " chloramine level low by adding fresh water every single day. Most of the smell hanging in the air above the surface "
+      },
+      {
+       "t": "come",
+       "n": 4
+      },
+      {
+       "t": " from these compounds. It is these compounds, not the chlorine itself, "
+      },
+      {
+       "t": "that",
+       "n": 5
+      },
+      {
+       "t": " sting the eyes of tired swimmers."
+      }
+     ],
+     "tr": [
+      "실내 수영장의 코를 찌르는 냄새는 염소가 아니라 클로라민이 만들어 낸다.",
+      "클로라민은 염소가 수영하는 사람들에 의해 물속으로 실려 들어온 땀과 피부 세포를 만날 때 생긴다.",
+      "잘 관리되는 수영장은 매일 새 물을 보충해 클로라민 농도를 낮게 유지한다.",
+      "수면 위 공기에 떠 있는 냄새의 대부분은 이 화합물에서 나온다.",
+      "지친 수영객의 눈을 따갑게 하는 것은 염소 자체가 아니라 바로 이 화합물이다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "냄새는 만들어지는 대상이므로 is produced.",
+       "wrong_ex": "produces"
+      },
+      {
+       "n": 2,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "땀과 피부 세포는 실려 들어오는 대상이므로 과거분사 carried.",
+       "wrong_ex": "carrying"
+      },
+      {
+       "n": 3,
+       "point": "대명사 수 일치",
+       "ox": "O",
+       "expl": "앞의 A well-run pool을 받으므로 단수 its.",
+       "wrong_ex": "their"
+      },
+      {
+       "n": 4,
+       "point": "부분표현 수일치",
+       "ox": "X",
+       "expl": "「Most of + 단수(불가산) 명사」는 단수 취급하므로 comes로 고 친다.",
+       "fix": "comes"
+      },
+      {
+       "n": 5,
+       "point": "It ~ that 강조구문",
+       "ox": "O",
+       "expl": "these compounds를 강조하는 It ~ that 구문. 관계대명사 what 은 쓸 수 없다.",
+       "wrong_ex": "what"
+      }
+     ]
+    },
+    {
+     "set": 168,
+     "title": "아무도 나서지 않는 군중",
+     "passage": [
+      {
+       "t": "The silence of a crowd "
+      },
+      {
+       "t": "was long blamed",
+       "n": 1
+      },
+      {
+       "t": " on the coldness of city life. Experiments later showed that each person who "
+      },
+      {
+       "t": "joins",
+       "n": 2
+      },
+      {
+       "t": " the crowd makes a call for help less likely. Bystanders are not "
+      },
+      {
+       "t": "confusing",
+       "n": 3
+      },
+      {
+       "t": " about what is happening; they are waiting for someone else to move. "
+      },
+      {
+       "t": "Because",
+       "n": 4
+      },
+      {
+       "t": " responsibility spreads across everyone watching, no single person feels it. Training now teaches a caller to name one person, to meet their eyes, and "
+      },
+      {
+       "t": "to ask",
+       "n": 5
+      },
+      {
+       "t": " directly for help."
+      }
+     ],
+     "tr": [
+      "군중의 침묵은 오랫동안 도시 생활의 냉담함 탓으로 돌려졌다.",
+      "이후의 실험들은 군중에 한 사람이 합류할 때마다 도움을 청하는 전화가 걸릴 가능성이 더 낮아진다는 것을 보여 주었다.",
+      "구경꾼들은 무슨 일이 벌어지는지 몰라 혼란스러운 것이 아니라, 다른 누군가가 나서기를 기다리고 있는 것이다.",
+      "책임이 지켜보는 모든 사람에게 흩어지기 때문에, 어느 한 사람도 그 책임을 느끼지 않는다.",
+      "요즘 교육은 도움을 청하는 사람에게 한 사람을 지목하고, 그 사람과 눈을 맞추고, 곧바로 도움을 요청하라고 가르친다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "침묵은 탓으로 돌려진 대상이므로 was blamed.",
+       "wrong_ex": "long blamed"
+      },
+      {
+       "n": 2,
+       "point": "주격 관계대명사 + 수일치",
+       "ox": "O",
+       "expl": "선행사가 each person이므로 단수동사 joins.",
+       "wrong_ex": "join"
+      },
+      {
+       "n": 3,
+       "point": "감정분사(감정동사)",
+       "ox": "X",
+       "expl": "구경꾼은 혼란을 느끼는 쪽이므로 과거분사 confused로 고친다.",
+       "fix": "confused"
+      },
+      {
+       "n": 4,
+       "point": "접속사 because",
+       "ox": "O",
+       "expl": "뒤에 절이 오므로 접속사를 쓴다. because of는 전치사다.",
+       "wrong_ex": "Because of"
+      },
+      {
+       "n": 5,
+       "point": "병렬 구조",
+       "ox": "O",
+       "expl": "앞의 to name, to meet와 나란한 형태여야 하므로 to ask.",
+       "wrong_ex": "asking"
+      }
+     ]
+    }
+   ],
+   "id": "실력-42",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 43,
+   "sets": [
+    {
+     "set": 169,
+     "title": "신문지가 노랗게 변하는 이유",
+     "passage": [
+      {
+       "t": "Newsprint is made from mechanical pulp, which keeps almost all of the wood in the sheet. The lignin that glues the fibres together "
+      },
+      {
+       "t": "breaks",
+       "n": 1
+      },
+      {
+       "t": " by sunlight into yellow compounds. Book paper, "
+      },
+      {
+       "t": "from which",
+       "n": 2
+      },
+      {
+       "t": " the lignin has been washed out with chemicals, stays white for centuries. "
+      },
+      {
+       "t": "Stored",
+       "n": 3
+      },
+      {
+       "t": " in a dark box, a newspaper yellows far more slowly than one left in the sun. A conservator can tell at a glance "
+      },
+      {
+       "t": "how old a sheet is",
+       "n": 4
+      },
+      {
+       "t": ", and that is the price of paper designed "
+      },
+      {
+       "t": "to be read",
+       "n": 5
+      },
+      {
+       "t": " once."
+      }
+     ],
+     "tr": [
+      "신문용지는 나무의 거의 전부를 종이 안에 남겨 두는 기계 펄프로 만든다.",
+      "섬유를 붙여 주는 리그닌은 햇빛에 의해 노란 화합물로 분해된다.",
+      "화학약품으로 리그닌을 씻어 낸 책 종이는 수백 년 동안 하얗게 남는다.",
+      "어두운 상자에 보관하면 신문은 햇볕에 둔 것보다 훨씬 느리게 누레진다.",
+      "보존 담당자는 종이가 얼마나 오래되었는지 한눈에 알 수 있는데, 그것이 한 번 읽히도록 만들어진 종이가 치르는 대가다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "X",
+       "expl": "뒤에 by sunlight가 있고 리그닌은 분해되는 대상이므로 is broken 으로 고친다.",
+       "fix": "is broken"
+      },
+      {
+       "n": 2,
+       "point": "전치사 + 관계대명사",
+       "ox": "O",
+       "expl": "리그닌이 책 종이에서 씻겨 나간 것이므로 from which. 전치사 뒤에는 that을 쓸 수 없다.",
+       "wrong_ex": "which / from that"
+      },
+      {
+       "n": 3,
+       "point": "분사구문 (수동)",
+       "ox": "O",
+       "expl": "신문은 보관되는 대상이므로 과거분사 Stored.",
+       "wrong_ex": "Storing"
+      },
+      {
+       "n": 4,
+       "point": "간접의문문 어순",
+       "ox": "O",
+       "expl": "의문사절이 목적어이므로 「의문사 + 주어 + 동사」 어순.",
+       "wrong_ex": "how old is a sheet"
+      },
+      {
+       "n": 5,
+       "point": "부정사의 수동형",
+       "ox": "O",
+       "expl": "종이는 읽히는 대상이므로 to be read.",
+       "wrong_ex": "to read"
+      }
+     ]
+    },
+    {
+     "set": 170,
+     "title": "기린의 목과 혈압",
+     "passage": [
+      {
+       "t": "A giraffe's heart drives blood up two metres of neck at twice the pressure a human heart needs. The arteries in its lower legs "
+      },
+      {
+       "t": "are wrapped",
+       "n": 1
+      },
+      {
+       "t": " in tight skin that works like a pilot's G-suit. A web of fine vessels at the base of the skull "
+      },
+      {
+       "t": "soaks up",
+       "n": 2
+      },
+      {
+       "t": " the surge that a lowered head sends. "
+      },
+      {
+       "t": "Bending",
+       "n": 3
+      },
+      {
+       "t": " down to drink, the animal relies on that web, "
+      },
+      {
+       "t": "which",
+       "n": 4
+      },
+      {
+       "t": " empties again as the neck comes up. Not until the head is fully raised "
+      },
+      {
+       "t": "the pressure in the brain returns",
+       "n": 5
+      },
+      {
+       "t": " to normal."
+      }
+     ],
+     "tr": [
+      "기린의 심장은 사람 심장에 필요한 압력의 두 배로 2미터 길이의 목 위로 피를 밀어 올린다.",
+      "아랫다리의 동맥은 조종사의 중력복처럼 작동하는 팽팽한 피부에 감싸여 있다.",
+      "두개골 아래쪽의 가는 혈관 그물망이 고개를 숙일 때 몰려오는 압력을 빨아들인다.",
+      "물을 마시려고 고개를 숙일 때 기린은 그 그물망에 의지하는데, 그 그물망은 목이 올라오면 다시 비워진다.",
+      "고개가 완전히 들린 뒤에야 뇌 속 압력이 정상으로 돌아온다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "동맥은 감싸이는 대상이므로 are wrapped.",
+       "wrong_ex": "wrap"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (주어 뒤 수식어구)",
+       "ox": "O",
+       "expl": "주어는 A web이고 of 이하는 수식어구이므로 단수동사 soaks up.",
+       "wrong_ex": "soak up"
+      },
+      {
+       "n": 3,
+       "point": "분사구문 (능동)",
+       "ox": "O",
+       "expl": "기린이 몸을 숙이는 주체이므로 능동의 Bending.",
+       "wrong_ex": "Bent"
+      },
+      {
+       "n": 4,
+       "point": "계속적 용법 which",
+       "ox": "O",
+       "expl": "앞의 that web을 보충 설명하는 which. that은 계속적 용법에 쓸수 없다.",
+       "wrong_ex": "that"
+      },
+      {
+       "n": 5,
+       "point": "Not until 도치",
+       "ox": "X",
+       "expl": "Not until이 이끄는 부사절이 문두에 오면 주절을 도치한다.",
+       "fix": "does the pressure in the brain return"
+      }
+     ]
+    },
+    {
+     "set": 171,
+     "title": "북극에서 흔들리는 나침반",
+     "passage": [
+      {
+       "t": ""
+      },
+      {
+       "t": "Drawn",
+       "n": 1
+      },
+      {
+       "t": " by the planet's molten core, a compass needle never quite points to the geographic pole. The spot "
+      },
+      {
+       "t": "where",
+       "n": 2
+      },
+      {
+       "t": " explorers once planted a flag on the ice now lies hundreds of kilometres away. What the needle follows "
+      },
+      {
+       "t": "are",
+       "n": 3
+      },
+      {
+       "t": " not a fixed point but a wandering patch of liquid iron. Mapmakers "
+      },
+      {
+       "t": "must have redrawn",
+       "n": 4
+      },
+      {
+       "t": " the northern charts five times since 1990. So quickly "
+      },
+      {
+       "t": "has the pole moved",
+       "n": 5
+      },
+      {
+       "t": " that the old charts are now useless."
+      }
+     ],
+     "tr": [
+      "행성의 녹은 핵에 이끌려, 나침반 바늘은 결코 지리상의 극을 정확히 가리키지 않는다.",
+      "탐험가들이 한때 얼음 위에 깃발을 꽂았던 그 지점은 이제 수백 킬로미터 떨어진 곳에 있다.",
+      "바늘이 따라가는 것은 고정된 한 점이 아니라 떠돌아다니는 액체 철 덩어리다.",
+      "지도 제작자들은 1990년 이후로 북쪽 해도를 다섯 번은 다시 그렸음이 틀림없다.",
+      "극이 너무나 빠르게 움직여서 옛 해도는 이제 쓸모가 없다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (수동)",
+       "ox": "O",
+       "expl": "바늘은 이끌리는 대상이므로 과거분사 Drawn.",
+       "wrong_ex": "Drawing"
+      },
+      {
+       "n": 2,
+       "point": "관계부사 where",
+       "ox": "O",
+       "expl": "선행사가 장소이고 뒤에 완전한 절이 오므로 where.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 3,
+       "point": "주어·동사 수 일치 (명사절 주어)",
+       "ox": "X",
+       "expl": "What이 이끄는 명사절 주어는 단수 취급하므로 is로 고친다.",
+       "fix": "is"
+      },
+      {
+       "n": 4,
+       "point": "조동사 + 완료시제",
+       "ox": "O",
+       "expl": "과거의 일에 대한 강한 추측이므로 must have p.p.",
+       "wrong_ex": "must redraw"
+      },
+      {
+       "n": 5,
+       "point": "So + 부사 도치",
+       "ox": "O",
+       "expl": "So + 부사가 문두에 오면 주어와 조동사를 도치한다.",
+       "wrong_ex": "the pole has moved"
+      }
+     ]
+    },
+    {
+     "set": 172,
+     "title": "고층 건물 옥상의 물탱크",
+     "passage": [
+      {
+       "t": "The steel drum "
+      },
+      {
+       "t": "bolted",
+       "n": 1
+      },
+      {
+       "t": " to a New York roof is not a leftover from the last century. Above six storeys the city's pressure fails, and "
+      },
+      {
+       "t": "there seems to be",
+       "n": 2
+      },
+      {
+       "t": " thirteen thousand of these tanks over Manhattan. "
+      },
+      {
+       "t": "What",
+       "n": 3
+      },
+      {
+       "t": " keeps the taps running on the top floor is gravity, not a pump. "
+      },
+      {
+       "t": "Although",
+       "n": 4
+      },
+      {
+       "t": " the drum looks old-fashioned, it costs far less than a pump that runs all day. Crews still climb the ladders, tighten the steel bands, and "
+      },
+      {
+       "t": "replace",
+       "n": 5
+      },
+      {
+       "t": " the wooden staves by hand."
+      }
+     ],
+     "tr": [
+      "뉴욕의 옥상에 볼트로 고정된 강철 드럼은 지난 세기의 잔재가 아니다.",
+      "6층 위로는 도시의 수압이 닿지 못해서, 맨해튼 하늘 위에는 이런 물탱크가 1만 3천 개쯤 있는 것으로 보인다.",
+      "꼭대기 층의 수도꼭지가 계속 나오게 하는 것은 펌프가 아니라 중력이다.",
+      "그 드럼은 구식으로 보이지만, 온종일 돌아가는 펌프보다 비용이 훨씬 적게 든다.",
+      "작업자들은 여전히 사다리를 오르고, 강철 테를 조이고, 나무 널을 손으로 갈아 끼운다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동)",
+       "ox": "O",
+       "expl": "드럼은 볼트로 고정되는 대상이므로 과거분사 bolted.",
+       "wrong_ex": "bolting"
+      },
+      {
+       "n": 2,
+       "point": "There seem to be 수일치",
+       "ox": "X",
+       "expl": "뒤의 thirteen thousand가 복수이므로 there seem to be로 고친다.",
+       "fix": "there seem to be"
+      },
+      {
+       "n": 3,
+       "point": "관계대명사 what",
+       "ox": "O",
+       "expl": "선행사 없이 주어 자리의 명사절을 이끌므로 what.",
+       "wrong_ex": "That"
+      },
+      {
+       "n": 4,
+       "point": "접속사 although",
+       "ox": "O",
+       "expl": "뒤에 절이 오므로 접속사를 쓴다. Despite는 전치사다.",
+       "wrong_ex": "Despite"
+      },
+      {
+       "n": 5,
+       "point": "병렬 구조",
+       "ox": "O",
+       "expl": "앞의 climb, tighten과 나란한 형태여야 하므로 replace.",
+       "wrong_ex": "replacing"
+      }
+     ]
+    }
+   ],
+   "id": "실력-43",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 44,
+   "sets": [
+    {
+     "set": 173,
+     "title": "마지막 계단에서 헛디디는 이유",
+     "passage": [
+      {
+       "t": "Climbed",
+       "n": 1
+      },
+      {
+       "t": " a familiar staircase, most people build an internal template of step height and spacing. Once the template is set, the pattern runs on without "
+      },
+      {
+       "t": "being checked",
+       "n": 2
+      },
+      {
+       "t": " against the steps ahead. The leg drives the foot down to the exact height "
+      },
+      {
+       "t": "at which",
+       "n": 3
+      },
+      {
+       "t": " the next step should be. Climbers then find the foot "
+      },
+      {
+       "t": "hanging",
+       "n": 4
+      },
+      {
+       "t": " in empty air for a fraction of a second. No longer "
+      },
+      {
+       "t": "does the eye guide",
+       "n": 5
+      },
+      {
+       "t": " each stride, and that small gap between habit and reality is what makes the body lurch."
+      }
+     ],
+     "tr": [
+      "익숙한 계단을 오를 때 대부분의 사람은 계단의 높이와 간격에 대한 내부 본을 만든다.",
+      "그 본이 한번 정해지면, 그 패턴은 앞쪽 계단과 대조해 점검되지 않은 채 그대로 돌아간다.",
+      "다리는 다음 계단이 있어야 할 바로 그 높이까지 발을 내리꽂는다.",
+      "그래서 오르는 사람은 발이 아주 짧은 순간 허공에 떠 있는 것을 느낀다.",
+      "더 이상 눈이 걸음마다를 이끌지 않으며, 습관과 실제 사이의 그 작은 틈이 몸을 휘청하게 만든다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사구문 (능동)",
+       "ox": "X",
+       "expl": "의미상 주어인 most people이 계단을 오르는 주체이므로 현재분사 Climbing으로 고친다.",
+       "fix": "Climbing"
+      },
+      {
+       "n": 2,
+       "point": "동명사의 수동",
+       "ox": "O",
+       "expl": "점검되는 쪽은 the pattern이므로 전치사 without 뒤에 동명사의 수동형 being checked를 쓴다.",
+       "wrong_ex": "checking"
+      },
+      {
+       "n": 3,
+       "point": "전치사 + 관계대명사",
+       "ox": "O",
+       "expl": "뒤에 완전한 절이 오고 height를 받는 전치사 at이 필요하므로 at which. 전치사 뒤에는 that을 쓸 수 없다.",
+       "wrong_ex": "which / at that"
+      },
+      {
+       "n": 4,
+       "point": "목적격보어 분사 (능동)",
+       "ox": "O",
+       "expl": "find + 목적어 + 분사. 발이 떠 있는 주체이므로 현재분사 hanging.",
+       "wrong_ex": "hung"
+      },
+      {
+       "n": 5,
+       "point": "No longer 도치",
+       "ox": "O",
+       "expl": "부정어구 No longer가 문두에 오면 주어와 동사를 도치한다.",
+       "wrong_ex": "the eye guides"
+      }
+     ]
+    },
+    {
+     "set": 174,
+     "title": "음료 캔 바닥이 오목한 이유",
+     "passage": [
+      {
+       "t": "The base of an aluminium drink can "
+      },
+      {
+       "t": "is stamped",
+       "n": 1
+      },
+      {
+       "t": " into a shallow dome before the lid is sealed on. The physics behind those thin walls "
+      },
+      {
+       "t": "is",
+       "n": 2
+      },
+      {
+       "t": " simple, because a curve carries pressure better than a flat sheet does. Metal "
+      },
+      {
+       "t": "rolled",
+       "n": 3
+      },
+      {
+       "t": " to a tenth of a millimetre would bulge and rock on the shelf if the bottom stayed flat. The dome, "
+      },
+      {
+       "t": "that",
+       "n": 4
+      },
+      {
+       "t": " engineers borrowed from the Roman arch, costs the factory no extra metal. One curve therefore saves aluminium, holds the gas inside, and "
+      },
+      {
+       "t": "keeps",
+       "n": 5
+      },
+      {
+       "t": " every can standing level on a pallet."
+      }
+     ],
+     "tr": [
+      "알루미늄 음료 캔의 바닥은 뚜껑이 밀봉되기 전에 얕은 돔 모양으로 찍힌다.",
+      "그 얇은 벽 뒤의 물리는 간단한데, 곡면이 평평한 판보다 압력을 더 잘 견디기 때문이다.",
+      "0.1밀리미터 두께로 압연된 금속은 바닥이 평평하다면 부풀어 올라 선반 위에서 흔들릴 것이다.",
+      "기술자들이 로마의 아치에서 빌려 온 그 돔은 공장에 금속을 더 쓰게 하지 않는다.",
+      "그래서 곡면 하나가 알루미늄을 아끼고, 기체를 가두고, 모든 캔을 팔레트 위에 수평으로 세워 둔다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "바닥이 찍히는 대상이므로 is stamped.",
+       "wrong_ex": "stamps"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (학문명)",
+       "ox": "O",
+       "expl": "physics처럼 -s로 끝나는 학문명은 단수 취급한다. 주어는 The physics이고 behind 이하는 수식어구다.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 3,
+       "point": "분사 (수동, 후치수식)",
+       "ox": "O",
+       "expl": "금속이 압연되는 대상이므로 과거분사 rolled가 Metal을 뒤에서 수식한다.",
+       "wrong_ex": "rolling"
+      },
+      {
+       "n": 4,
+       "point": "계속적 용법 관계대명사",
+       "ox": "X",
+       "expl": "콤마 뒤 계속적 용법에는 that을 쓸 수 없으므로 which로 고친다.",
+       "fix": "which"
+      },
+      {
+       "n": 5,
+       "point": "병렬 구조 (saves– holds–keeps)",
+       "ox": "O",
+       "expl": "saves, holds와 and로 이어지는 본동사이므로 keeps.",
+       "wrong_ex": "keeping"
+      }
+     ]
+    },
+    {
+     "set": 175,
+     "title": "박물관이 어두운 이유",
+     "passage": [
+      {
+       "t": "Watercolour pigments are too fragile "
+      },
+      {
+       "t": "to be left",
+       "n": 1
+      },
+      {
+       "t": " under a bright lamp for more than a few hours. A variety of plant dyes "
+      },
+      {
+       "t": "fades",
+       "n": 2
+      },
+      {
+       "t": " at different speeds, so one picture can lose a single colour and keep the rest. Museums keep their most delicate sheets in a storeroom "
+      },
+      {
+       "t": "where",
+       "n": 3
+      },
+      {
+       "t": " the light never rises above candle level. A colour that has gone "
+      },
+      {
+       "t": "cannot be brought",
+       "n": 4
+      },
+      {
+       "t": " back by any later treatment. Seldom "
+      },
+      {
+       "t": "does a museum trade",
+       "n": 5
+      },
+      {
+       "t": " a bright room for a faded picture."
+      }
+     ],
+     "tr": [
+      "수채 안료는 너무 약해서 밝은 조명 아래에 몇 시간 넘게 놓아둘 수 없다.",
+      "여러 식물성 염료는 저마다 다른 속도로 바래기 때문에, 한 그림이 색 하나만 잃고 나머지는 그대로 간직하기도 한다.",
+      "박물관은 가장 약한 종이 작품을 빛이 촛불 밝기를 결코 넘지 않는 수장고에 둔다.",
+      "한번 날아간 색은 나중의 어떤 처리로도 되돌릴 수 없다.",
+      "박물관이 밝은 전시실을 얻자고 바랜 그림을 내주는 일은 좀처럼 없다."
+     ],
+     "answer": 2,
+     "items": [
+      {
+       "n": 1,
+       "point": "부정사의 수동형",
+       "ox": "O",
+       "expl": "안료가 놓이는 대상이므로 too ~ to 뒤에 to be left.",
+       "wrong_ex": "to leave"
+      },
+      {
+       "n": 2,
+       "point": "주어·동사 수 일치 (a variety of)",
+       "ox": "X",
+       "expl": "「a variety of + 복수명사」는 복수 취급하므로 fade로 고친다. 단수가 되는 것은 The variety of다.",
+       "fix": "fade"
+      },
+      {
+       "n": 3,
+       "point": "관계부사 where",
+       "ox": "O",
+       "expl": "뒤에 완전한 절이 오고 선행사가 장소이므로 where.",
+       "wrong_ex": "which"
+      },
+      {
+       "n": 4,
+       "point": "조동사 + 수동태",
+       "ox": "O",
+       "expl": "색이 되돌려지는 대상이므로 cannot be brought back.",
+       "wrong_ex": "cannot bring"
+      },
+      {
+       "n": 5,
+       "point": "Seldom 도치",
+       "ox": "O",
+       "expl": "준부정어 Seldom이 문두에 오면 주어와 동사를 도치한다.",
+       "wrong_ex": "a museum trades"
+      }
+     ]
+    },
+    {
+     "set": 176,
+     "title": "밤에만 잡히는 먼 라디오",
+     "passage": [
+      {
+       "t": "By day most medium-wave signals "
+      },
+      {
+       "t": "are absorbed",
+       "n": 1
+      },
+      {
+       "t": " by the lowest layer of the ionosphere. "
+      },
+      {
+       "t": "Freed",
+       "n": 2
+      },
+      {
+       "t": " from that layer after sunset, the same waves climb to a mirror sixty kilometres higher and bounce back to the ground. Six hundred kilometres "
+      },
+      {
+       "t": "are",
+       "n": 3
+      },
+      {
+       "t": " nothing for a signal that travels this way. Broadcasters once cut their power at dusk "
+      },
+      {
+       "t": "to stop",
+       "n": 4
+      },
+      {
+       "t": " distant stations from drowning each other. Long before anyone could explain the effect, listeners "
+      },
+      {
+       "t": "had learned",
+       "n": 5
+      },
+      {
+       "t": " to turn the dial after midnight."
+      }
+     ],
+     "tr": [
+      "낮에는 중파 신호 대부분이 전리층의 가장 낮은 층에 흡수된다.",
+      "해가 진 뒤 그 층에서 풀려난 같은 전파는 60킬로미터 더 높은 거울까지 올라갔다가 지면으로 되돌아온다.",
+      "이렇게 가는 신호에게 600킬로미터는 아무것도 아니다.",
+      "방송국들은 멀리 있는 방송국끼리 서로를 묻어 버리지 않도록 해질 무렵 출력을 낮추곤 했다.",
+      "누구도 그 현상을 설명하지 못하던 때보다 훨씬 전에, 청취자들은 자정이 지나면 다이얼을 돌려 보는 법을 이미 익혀 두었다."
+     ],
+     "answer": 3,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "신호가 흡수되는 대상이므로 are absorbed.",
+       "wrong_ex": "absorb"
+      },
+      {
+       "n": 2,
+       "point": "분사구문 (수동)",
+       "ox": "O",
+       "expl": "전파가 풀려나는 대상이므로 과거분사 Freed.",
+       "wrong_ex": "Freeing"
+      },
+      {
+       "n": 3,
+       "point": "주어·동사 수 일치 (거리 표현)",
+       "ox": "X",
+       "expl": "거리·시간·금액은 한 덩어리로 보아 단수 취급하므로 is로 고친다.",
+       "fix": "is"
+      },
+      {
+       "n": 4,
+       "point": "부정사 (목적)",
+       "ox": "O",
+       "expl": "'~하기 위해'를 나타내는 부사적 용법.",
+       "wrong_ex": "for stopping"
+      },
+      {
+       "n": 5,
+       "point": "과거완료",
+       "ox": "O",
+       "expl": "설명이 가능해진 시점보다 앞선 일이므로 had learned.",
+       "wrong_ex": "have learned"
+      }
+     ]
+    }
+   ],
+   "id": "실력-44",
+   "pdf": true
+  },
+  {
+   "level": "실력",
+   "round": 45,
+   "sets": [
+    {
+     "set": 177,
+     "title": "놀이터에서 사라진 시소",
+     "passage": [
+      {
+       "t": "Playgrounds "
+      },
+      {
+       "t": "built",
+       "n": 1
+      },
+      {
+       "t": " in the 1970s almost always had a seesaw at one end. Safety codes written after a wave of injury claims "
+      },
+      {
+       "t": "made",
+       "n": 2
+      },
+      {
+       "t": " the old plank nearly impossible to install. Unlike a slide, a seesaw also asks two children "
+      },
+      {
+       "t": "to agree",
+       "n": 3
+      },
+      {
+       "t": " on a rhythm before anything happens. Several cities "
+      },
+      {
+       "t": "have since reinstalled",
+       "n": 4
+      },
+      {
+       "t": " spring-damped versions, and teachers report fewer arguments in the yard. A seesaw "
+      },
+      {
+       "t": "would be",
+       "n": 5
+      },
+      {
+       "t": " the one thing on the playground that forced children to cooperate, and that is what those cities miss."
+      }
+     ],
+     "tr": [
+      "1970년대에 지어진 놀이터에는 거의 언제나 한쪽 끝에 시소가 있었다.",
+      "부상 배상 청구가 몰린 뒤에 만들어진 안전 기준은 그 낡은 널빤지를 설치하는 일을 거의 불가능하게 만들었다.",
+      "미끄럼틀과 달리 시소는 또한 아이 둘에게 무슨 일이 일어나기 전에 먼저 박자를 맞추자고 합의할 것을 요구한다.",
+      "몇몇 도시는 그 뒤로 용수철로 충격을 줄인 형태를 다시 설치했고, 교사들은 운동장에서 다툼이 줄었다고 전한다.",
+      "시소는 놀이터에서 아이들을 서로 협력하게 만드는 유일한 기구였고, 그 도시들이 아쉬워하는 것이 바로 그 점이다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "분사 (수동, 후치수식)",
+       "ox": "O",
+       "expl": "놀이터가 지어지는 대상이므로 과거분사 built가 Playgrounds를 뒤에서 수식한다.",
+       "wrong_ex": "building"
+      },
+      {
+       "n": 2,
+       "point": "문장의 본동사 (과거)",
+       "ox": "O",
+       "expl": "주어 Safety codes 뒤에 수식어구가 길게 끼어 있고 뒤에 목적어가 있으므로 본동사 made.",
+       "wrong_ex": "making"
+      },
+      {
+       "n": 3,
+       "point": "목적격보어 to부정사 (ask)",
+       "ox": "O",
+       "expl": "ask는 목적격보어로 to부정사를 취한다.",
+       "wrong_ex": "agreeing"
+      },
+      {
+       "n": 4,
+       "point": "현재완료 (능동)",
+       "ox": "O",
+       "expl": "뒤에 목적어가 있으므로 능동의 have reinstalled.",
+       "wrong_ex": "have been reinstalled"
+      },
+      {
+       "n": 5,
+       "point": "과거의 습관·상태 used to",
+       "ox": "X",
+       "expl": "과거에 지속된 상태에는 would를 쓸 수 없으므로 used to be로 고 친다.",
+       "fix": "used to be"
+      }
+     ]
+    },
+    {
+     "set": 178,
+     "title": "밤에 피는 흰 꽃",
+     "passage": [
+      {
+       "t": "Just after sunset the scent of a night-blooming vine "
+      },
+      {
+       "t": "is releasing",
+       "n": 1
+      },
+      {
+       "t": " in slow pulses. Moths "
+      },
+      {
+       "t": "hunting",
+       "n": 2
+      },
+      {
+       "t": " in near darkness read brightness rather than colour, and they find the plant by smell. That is why white petals, "
+      },
+      {
+       "t": "which",
+       "n": 3
+      },
+      {
+       "t": " throw back almost all the moonlight that reaches them, outperform red ones. A plant with daytime visitors "
+      },
+      {
+       "t": "spends",
+       "n": 4
+      },
+      {
+       "t": " its budget on pigment instead and smells of almost nothing. Only on the sense its visitor actually uses "
+      },
+      {
+       "t": "does a flower spend",
+       "n": 5
+      },
+      {
+       "t": " anything at all."
+      }
+     ],
+     "tr": [
+      "해가 진 직후 밤에 피는 덩굴의 향이 느린 박동처럼 뿜어져 나오고 있다.",
+      "거의 깜깜한 어둠 속에서 사냥하는 나방은 색이 아니라 밝기를 읽으며, 냄새로 그 식물을 찾아낸다.",
+      "그래서 자기에게 닿는 달빛을 거의 다 되쏘는 흰 꽃잎이 붉은 꽃잎보다 낫다.",
+      "낮에 찾아오는 손님을 둔 식물은 대신 색소에 예산을 쓰고 향은 거의 나지 않는다.",
+      "꽃은 오직 자기 손님이 실제로 쓰는 감각에만 무언가를 쓴다."
+     ],
+     "answer": 1,
+     "items": [
+      {
+       "n": 1,
+       "point": "진행형 수동태",
+       "ox": "X",
+       "expl": "향은 뿜어져 나오는 대상이므로 is being released로 고친다.",
+       "fix": "is being released"
+      },
+      {
+       "n": 2,
+       "point": "분사 (능동, 후치수식)",
+       "ox": "O",
+       "expl": "나방이 사냥하는 주체이므로 현재분사 hunting.",
+       "wrong_ex": "hunted"
+      },
+      {
+       "n": 3,
+       "point": "계속적 용법 관계대명사",
+       "ox": "O",
+       "expl": "콤마 뒤에서 white petals를 보충 설명하므로 which. that은 계속적 용법에 쓸 수 없다.",
+       "wrong_ex": "that"
+      },
+      {
+       "n": 4,
+       "point": "주어·동사 수 일치 (주어 뒤 수식어구)",
+       "ox": "O",
+       "expl": "주어는 A plant이므로 단수동사 spends. with 이하는 수식어구다.",
+       "wrong_ex": "spend"
+      },
+      {
+       "n": 5,
+       "point": "Only + 부사구 도치",
+       "ox": "O",
+       "expl": "Only가 이끄는 부사구가 문두에 오면 주어와 동사를 도치한다.",
+       "wrong_ex": "a fower spends"
+      }
+     ]
+    },
+    {
+     "set": 179,
+     "title": "가로등에 모이는 나방",
+     "passage": [
+      {
+       "t": "For millions of years the brightest light source above a moth "
+      },
+      {
+       "t": "had been",
+       "n": 1
+      },
+      {
+       "t": " the open sky. A sodium lamp offers a far nearer and smaller "
+      },
+      {
+       "t": "one",
+       "n": 2
+      },
+      {
+       "t": ", three metres above the road. High-speed film shows that the insect "
+      },
+      {
+       "t": "is not pulled",
+       "n": 3
+      },
+      {
+       "t": " toward the bulb at all. Instead the bulb becomes an axis around "
+      },
+      {
+       "t": "that",
+       "n": 4
+      },
+      {
+       "t": " the whole insect turns, because a moth always tilts its back toward the strongest light. The moth is not drawn in, not burned, but simply "
+      },
+      {
+       "t": "held",
+       "n": 5
+      },
+      {
+       "t": " in a circle it cannot leave."
+      }
+     ],
+     "tr": [
+      "수백만 년 동안 나방의 머리 위에서 가장 밝은 광원은 탁 트인 하늘이었다.",
+      "나트륨 가로등은 훨씬 가깝고 훨씬 작은 광원을 도로 위 3미터 높이에 내건다.",
+      "고속 촬영 영상은 그 곤충이 전구 쪽으로 끌려가는 것이 전혀 아님을 보여 준다.",
+      "오히려 전구는 곤충 전체가 그것을 중심으로 도는 축이 되는데, 나방은 늘 자기 등을 가장 밝은 빛 쪽으로 기울이기 때문이다.",
+      "나방은 유인된 것도, 타 버린 것도 아니고, 그저 빠져나갈 수 없는 원 안에 붙들려 있는 것이다."
+     ],
+     "answer": 4,
+     "items": [
+      {
+       "n": 1,
+       "point": "과거완료",
+       "ox": "O",
+       "expl": "가로등이 등장한 시점보다 앞선 일이므로 had been.",
+       "wrong_ex": "has been"
+      },
+      {
+       "n": 2,
+       "point": "부정대명사 one (동종 대용)",
+       "ox": "O",
+       "expl": "앞의 light source와 같은 종류의 다른 것을 가리키므로 one. it은 바로 그 하늘 자체를 가리킨다.",
+       "wrong_ex": "it"
+      },
+      {
+       "n": 3,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "곤충이 끌려가는 대상이므로 is not pulled.",
+       "wrong_ex": "does not pull"
+      },
+      {
+       "n": 4,
+       "point": "전치사 + 관계대명사",
+       "ox": "X",
+       "expl": "전치사 뒤에는 that을 쓸 수 없으므로 which로 고친다. around which 뒤에는 완전한 절이 온다.",
+       "fix": "which"
+      },
+      {
+       "n": 5,
+       "point": "병렬 구조 (drawn– burned–held)",
+       "ox": "O",
+       "expl": "not A, not B, but C로 이어지는 과거분사 병렬이므로 held.",
+       "wrong_ex": "holding"
+      }
+     ]
+    },
+    {
+     "set": 180,
+     "title": "트랙의 출발선이 어긋난 이유",
+     "passage": [
+      {
+       "t": "The starting blocks in lane eight "
+      },
+      {
+       "t": "are placed",
+       "n": 1
+      },
+      {
+       "t": " almost nine metres ahead of "
+      },
+      {
+       "t": "those",
+       "n": 2
+      },
+      {
+       "t": " in lane one. The two straights run exactly the same length in every lane, so nothing is gained there. What makes the lanes differ "
+      },
+      {
+       "t": "is",
+       "n": 3
+      },
+      {
+       "t": " the bend, where the outer runner always travels on a wider circle. Officials need a single measurement of the inside line "
+      },
+      {
+       "t": "to work out",
+       "n": 4
+      },
+      {
+       "t": " the stagger for all eight lanes. If the start lines "
+      },
+      {
+       "t": "would be",
+       "n": 5
+      },
+      {
+       "t": " level, the runner in lane eight would cover an extra fifty metres over five laps."
+      }
+     ],
+     "tr": [
+      "8레인의 출발 블록은 1레인의 그것보다 거의 9미터 앞에 놓인다.",
+      "두 직선 구간은 모든 레인에서 길이가 정확히 같아서, 거기서 얻는 것은 없다.",
+      "레인을 다르게 만드는 것은 곡선 구간인데, 거기서는 바깥쪽 주자가 늘 더 큰 원을 돈다.",
+      "경기 운영진은 안쪽 선을 한 번만 재면 여덟 레인 전부의 출발 간격을 계산할 수 있다.",
+      "출발선이 나란하다면 8레인 주자는 다섯 바퀴 동안 50미터를 더 뛰게 될 것이다."
+     ],
+     "answer": 5,
+     "items": [
+      {
+       "n": 1,
+       "point": "수동태",
+       "ox": "O",
+       "expl": "출발 블록이 놓이는 대상이므로 are placed.",
+       "wrong_ex": "place"
+      },
+      {
+       "n": 2,
+       "point": "비교 대상의 일치",
+       "ox": "O",
+       "expl": "앞의 복수명사 The blocks를 받으므로 those. 단수를 받을 때가 that이다.",
+       "wrong_ex": "that"
+      },
+      {
+       "n": 3,
+       "point": "주어·동사 수 일치 (명사절 주어)",
+       "ox": "O",
+       "expl": "What이 이끄는 명사절 주어는 단수 취급하므로 is.",
+       "wrong_ex": "are"
+      },
+      {
+       "n": 4,
+       "point": "부정사 (목적)",
+       "ox": "O",
+       "expl": "'~하기 위해'를 나타내는 부사적 용법.",
+       "wrong_ex": "for working out"
+      },
+      {
+       "n": 5,
+       "point": "가정법 시제 (if절)",
+       "ox": "X",
+       "expl": "현재 사실의 반대를 가정하는 if절에는 would를 쓸 수 없으므로 were로 고친다.",
+       "fix": "were"
+      }
+     ]
+    }
+   ],
+   "id": "실력-45",
    "pdf": true
   }
  ]

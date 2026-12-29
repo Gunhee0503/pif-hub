@@ -57,6 +57,12 @@
 .dl{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px;font-size:13px;font-weight:600;color:var(--acc)}
 .dl:hover{border-color:var(--acc)} .dl:disabled{opacity:.6}
 .rc.soon{border-style:dashed;background:transparent;color:var(--ink2);cursor:default}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:14px 0 4px}
+.pager button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 11px;font:700 11.5px/1 var(--mono);letter-spacing:.04em;color:var(--ink2)}
+.pager button.on{border-color:var(--acc);color:#fff;background:var(--acc)}
+.pager button:disabled{opacity:.35}
+.pager .nav{padding:7px 10px;font-size:13px}
+.lvl .rg{color:var(--ink2);letter-spacing:.06em;margin-left:6px}
 .rc.soon:hover{border-color:var(--line)}
 
 .bar2{display:flex;align-items:center;gap:10px;margin-bottom:14px}
@@ -159,6 +165,8 @@ const LVINFO = { '기본': 'CEFR A2 · 기초 어법', '실력': 'CEFR B2 · 고
 // 구문 COMPASS(기본편) 반 → 기본, BEACON(심화편) 반 → 실력이 처음부터 열림. 반 정보가 없을 때(선생님)만 마지막 탭 기억
 const EDLV = { compass: '기본', beacon: '실력' };
 let LVSEL = null;
+const PER_PAGE = 20;          // 목록 한 쪽에 보여 줄 회차 수
+const PGSEL = {};             // 레벨별로 보고 있던 쪽을 기억한다
 function pickLevel(){ const m = VT.me && VT.me(), e = m && EDLV[m.edition]; if (e) return e; try { return localStorage.getItem('vtg_lv'); } catch(e){ return null; } }
 const $app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -245,9 +253,15 @@ function renderList(){
   h += `<div class="ltabs">${levels.map(lv => { const n = ROUNDS.filter(r => r.level === lv).length;
     return `<button data-lv="${esc(lv)}" class="${lv === LVSEL ? 'on' : ''}"><b>${esc(lv)}</b><span>${esc(LVINFO[lv] || '')}</span><em>${fin(lv)} / ${n}회 완료</em></button>`; }).join('')}</div>`;
   [LVSEL].forEach(lv => {
-    const list = ROUNDS.filter(r => r.level === lv).sort((a, b) => a.round - b.round);
-    const nx = list.find(r => !(S[r.id] && S[r.id].finishedAt));
-    h += `<div class="lvl">${esc(lv)} · ${list.length}회${nx ? ` <button class="cont" data-r="${esc(nx.id)}">${S[nx.id] ? '이어서' : '다음 회차'} · ${pad(nx.round)}회 →</button>` : ''}</div><div class="rgrid">`;
+    const all = ROUNDS.filter(r => r.level === lv).sort((a, b) => a.round - b.round);
+    const nx = all.find(r => !(S[r.id] && S[r.id].finishedAt));
+    const pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
+    // 처음 열 때는 이어서 풀 회차가 있는 쪽을 펼쳐 준다
+    if (PGSEL[lv] == null) { const i = nx ? all.indexOf(nx) : all.length - 1; PGSEL[lv] = Math.floor(Math.max(0, i) / PER_PAGE); }
+    const pg = PGSEL[lv] = Math.min(Math.max(0, PGSEL[lv]), pages - 1);
+    const list = all.slice(pg * PER_PAGE, pg * PER_PAGE + PER_PAGE);
+    const rg = pages > 1 && list.length ? ` <span class="rg">${pad(list[0].round)}~${pad(list[list.length-1].round)}회</span>` : '';
+    h += `<div class="lvl">${esc(lv)} · ${all.length}회${rg}${nx ? ` <button class="cont" data-r="${esc(nx.id)}">${S[nx.id] ? '이어서' : '다음 회차'} · ${pad(nx.round)}회 →</button>` : ''}</div><div class="rgrid">`;
     list.forEach(r => {
       const x = S[r.id], nDone = x ? r.sets.filter(s => (x.sets[s.set] || {}).graded).length : 0;
       const cls = x && x.finishedAt ? 'done' : nDone ? 'go' : '';
@@ -257,11 +271,21 @@ function renderList(){
         <div class="st">${x && x.finishedAt ? '완료 · <b>' + x.total + '</b> / ' + roundMax(r) : nDone ? '진행 중' : 'SET ' + r.sets.length + '개'}</div></button>
         ${r.pdf ? `<button class="dl" data-pdf="${esc(r.id)}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>학습지 PDF 내려받기</button>` : ''}</div>`;
     });
-    h += `<div class="rc soon"><div class="n">NEXT</div><div class="w">다음 회차가 순서대로 올라옵니다</div><div class="st">학습지가 정리되는 대로 업데이트</div></div></div>`;
+    if (pg === pages - 1) h += `<div class="rc soon"><div class="n">NEXT</div><div class="w">다음 회차가 순서대로 올라옵니다</div><div class="st">학습지가 정리되는 대로 업데이트</div></div>`;
+    h += `</div>`;
+    if (pages > 1) {
+      let btns = '';
+      for (let i = 0; i < pages; i++) {
+        const seg = all.slice(i * PER_PAGE, i * PER_PAGE + PER_PAGE);
+        btns += `<button class="${i === pg ? 'on' : ''}" data-pg="${i}">${pad(seg[0].round)}–${pad(seg[seg.length-1].round)}회</button>`;
+      }
+      h += `<div class="pager"><button class="nav" data-pg="${pg-1}"${pg === 0 ? ' disabled' : ''}>←</button>${btns}<button class="nav" data-pg="${pg+1}"${pg === pages-1 ? ' disabled' : ''}>→</button></div>`;
+    }
   });
   $app.innerHTML = h; mountVideo();
   $app.querySelectorAll('.rc[data-r],.cont[data-r]').forEach(b => b.onclick = () => openRound(b.dataset.r));
   $app.querySelectorAll('.ltabs [data-lv]').forEach(b => b.onclick = () => { LVSEL = b.dataset.lv; try { localStorage.setItem('vtg_lv', LVSEL); } catch(e){} const y = scrollY; renderList(); scrollTo(0, y); });
+  $app.querySelectorAll('.pager [data-pg]').forEach(b => b.onclick = () => { PGSEL[LVSEL] = +b.dataset.pg; renderList(); });
   $app.querySelectorAll('.dl[data-pdf]').forEach(b => b.onclick = () => getPdf(RB[b.dataset.pdf], b));
   scrollTo(0,0);
 }
