@@ -605,7 +605,7 @@ function vReview(){
  o+=`<div class="live"><b>조교 입력</b> <span class="stt ${S.taDone?'ok':'wip'}">${S.taDone?'완료':'초안 작업 중'}</span>${S.ta?.name?` <span class="note">${h(S.ta.name)}</span>`:''}${S.stage==='send'?' <span class="note">· 최종 컨펌 완료</span>':''}</div>`;
  o+=attBar()+todayPanel();
  const nm=nextMat();
- o+=`<section class="card"><span class="lb"><b>수업 내용</b> · 반 공통, 반당 1회</span>
+ o+=`<section class="card"><span class="lb"><b>수업 내용</b> · 반 공통, 반당 1회 <button class="btn s xs" data-a="golog">📅 지난 리포트 보기</button></span>
  <div class="row"><input type="text" id="mat" data-m="mat" value="${h(S.mat)}" placeholder="오늘 교재·회차"${sd}></div>
  ${nm&&nm!==S.mat?`<div class="chips"><button class="chip" data-a="nextmat" data-v="${h(nm)}"${sd}>지난 교재 다음 회차: ${h(nm)}</button></div>`:''}
  <div class="row" style="margin-top:8px"><input type="text" id="kw" data-m="kw" value="${h(S.kw)}" placeholder="오늘 포인트 키워드 (예: 관계사 심화, 요약문, 유형별 교재 배부)"${sd}></div>
@@ -642,7 +642,7 @@ function vReview(){
 
 function vSend(){
  const A=all(),open=S.stage==='send',sent=A.filter(x=>x.r.e.sent).length;
- let o=`<h2>발송</h2><p class="lead">학생별 문구를 복사해 학부모·학생·학원 단톡방에 붙여 넣고 '발송 완료'를 눌러 주세요.</p>`;
+ let o=`<h2>발송</h2><p class="lead">학생별 문구를 복사해 학부모·학생·학원 단톡방에 붙여 넣고 '발송 완료'를 눌러 주세요. <button class="btn s xs" data-a="golog">📅 지난 리포트 보기</button></p>`;
  if(!open)o+=`<div class="lock">선생님 최종 컨펌 후에 복사·발송이 열려요. 아래는 지금 상태의 미리보기입니다.</div>`;
  o+=todayPanel();
  for(const{s,r,ix}of A){const sc=sendCheck(s,r).concat(r.pend.map(p=>p+' 미입력'));o+=`<section class="card st" id="st-${h(s.id)}" style="--sc:${col(ix)}">${cardHead(s,ix,`<button class="btn s inv" data-a="copy" data-s="${s.id}"${open?'':' style="opacity:.55"'}>복사</button><button class="btn inv2" data-a="sent" data-s="${s.id}"${open?'':' style="opacity:.55"'}>${r.e.sent?'✓ 발송 완료':'발송 완료 표시'}</button>`)}<div class="sbody">${sc.length?`<div class="tdx">${sc.map(t=>`<div><span class="bx w">발송 전 확인</span>${h(t)}</div>`).join('')}</div>`:''}${open&&FINED.has(s.id)?`<textarea class="msg fin" id="fin-${s.id}" data-fin="1" data-s="${s.id}" style="min-height:420px;width:100%">${h(finMsg(s))}</textarea><div class="row" style="margin-top:6px"><button class="btn s" data-a="finok" data-s="${s.id}">수정 끝</button>${r.e.fin?`<button class="btn s" data-a="finreset" data-s="${s.id}">자동 문구로 되돌리기</button>`:''}<span class="note">고친 문구가 그대로 복사·기록돼요</span></div>`:`${r.e.fin?'<div class="note"><span class="bx w">직접 수정됨</span> 앞 탭에서 바꾼 내용은 반영되지 않아요. 반영하려면 \'자동 문구로 되돌리기\'를 눌러요.</div>':''}<pre class="msg">${h(finMsg(s))}</pre>${open?`<div class="row" style="margin-top:6px"><button class="btn s" data-a="finedit" data-s="${s.id}">✎ 최종 문구 수정</button>${r.e.fin?`<button class="btn s" data-a="finreset" data-s="${s.id}">자동 문구로 되돌리기</button>`:''}</div>`:''}`}</div></section>`}
@@ -1461,6 +1461,24 @@ function vTrend(){
  return o+`</section>`;
 }
 
+// 지난 리포트 달력: 이 반이 마감한 날을 누르면 그날 보낸 최종 문구(발송 전 완성본)를 봄 (원장 12/29)
+let LCM=null,LCD=null;
+function logCal(){
+ const L=(local?(S.logLocal||[]):logs).filter(d=>d.cls===S.cls.name),byD={};for(const d of L)byD[d.date]=d;
+ const last=L.map(d=>d.date).sort().at(-1);
+ LCM??=(last||S.date).slice(0,7);if(LCD&&!byD[LCD])LCD=null;LCD??=last||null;
+ const [y,m]=LCM.split('-').map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),pm=fd(new Date(y,m-2,1)).slice(0,7),nm=fd(new Date(y,m,1)).slice(0,7);
+ let o=`<section class="card" id="logcal"><div class="top" style="align-items:center"><div><b>📅 지난 리포트</b><div class="note">이 반이 마감한 날에 점이 있어요. 날짜를 누르면 그날 학부모님께 보낸 최종 문구를 볼 수 있어요.</div></div><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn s xs" data-a="lcm" data-v="${pm}">‹</button><b style="min-width:84px;text-align:center">${y}년 ${m}월</b><button class="btn s xs" data-a="lcm" data-v="${nm}">›</button></div></div>`;
+ o+=`<div class="lcal">${['일','월','화','수','목','금','토'].map(w=>`<span class="lw">${w}</span>`).join('')}${'<span></span>'.repeat(first.getDay())}`;
+ for(let d=1;d<=days;d++){const k=`${LCM}-${String(d).padStart(2,'0')}`,has=!!byD[k];o+=has?`<button type="button" class="ld has${k===LCD?' on':''}" data-a="lcd" data-v="${k}">${d}</button>`:`<span class="ld${k===S.date?' today':''}">${d}</span>`}
+ o+=`</div>`;
+ if(!L.length)o+=`<p class="note" style="margin:8px 0 0">아직 마감한 날이 없어요. 발송 탭에서 하루 마감을 하면 여기에 쌓입니다.</p>`;
+ const d=LCD&&byD[LCD];
+ if(d){o+=`<div class="blk"><b>${h(md(d.date))} · ${h(d.cls)}</b>${d.ta?` <span class="note">작성 ${h(d.ta)}${d.sub?' (대타)':''}</span>`:''}${d.final?'':' <span class="bx w">마감 전 기록</span>'}`;
+  (d.items||[]).forEach((x,i)=>{o+=`<details class="nbd lrep"><summary><span><b>${h(x.name)}</b></span><span class="cap"></span></summary><pre class="msg">${h(x.text)}</pre><div class="row"><button class="btn s xs" data-a="lcopy" data-v="${i}">이 문구 복사</button></div></details>`});
+  o+='</div>'}
+ return o+'</section>';
+}
 function vLog(){
  const mw=Math.max(...S.students.map(s=>BOOKS.findIndex(k=>k.id===s.wm.b)*100+s.wm.i)),mg=Math.max(...S.students.map(s=>s.gr.i));
  let o=`<h2>진도 현황</h2><p class="lead">반에서 가장 앞선 학생과의 차이를 보여 줘요. 워드마스터는 Day, 문법은 회차 기준이에요.</p><section class="card"><div class="pg">`;
@@ -1468,10 +1486,7 @@ function vLog(){
   const wv=BOOKS.findIndex(k=>k.id===s.wm.b)*100+s.wm.i,dw=mw-wv>=100?0:mw-wv,dg=mg-s.gr.i,ob=mw-wv>=100;
   o+=`<b>${h(s.name)}</b><div><div class="note" style="font-size:13px">${bdg(s.wm.b)} ${h(bookOf(s.wm.b).name)} Day ${s.wm.i}/${bookDays(s.wm.b)} · 문법 ${h(glab(s.gr.lv,s.gr.i))}${s.vt?.on?` · 보카트리 ${h(VTL[s.vt.lv].name)} ${s.vt.i}강`:''}</div><div class="track"><i style="width:${Math.min(100,(s.wm.i-1)/bookDays(s.wm.b)*100)}%"></i></div><div class="track b" style="margin-top:4px"><i style="width:${Math.min(100,(s.gr.i-1)/GMAX*100)}%"></i></div></div><span class="note">${ob?'교재 단계 다름':dw||dg?[dw?`Day ${dw}`:'',dg?`${dg}회`:''].filter(Boolean).join(' · ')+' 지연':'정상'}</span>`;
  }
- o+=`</div><p class="note" style="margin:10px 0 0">위 막대 워드마스터(학생별 교재 기준), 아래 막대 문법 리뷰 ${GMAX}회까지</p></section>${vTrend()}<h2 style="font-size:18px;margin-top:20px">지난 리포트</h2>`;
- const L=(local?(S.logLocal||[]):logs).slice(0,20);
- if(!L.length)o+=`<p class="note">아직 마감한 날이 없어요. 발송 탭에서 하루 마감을 하면 여기에 쌓입니다.</p>`;
- for(const d of L)o+=`<section class="card"><b>${h(md(d.date))} · ${h(d.cls)}</b>${d.ta?` <span class="note">작성 ${h(d.ta)}${d.sub?' (대타)':''}</span>`:''}${(d.items||[]).map(x=>`<details><summary>${h(x.name)}</summary><pre class="msg">${h(x.text)}</pre></details>`).join('')}</section>`;
+ o+=`</div><p class="note" style="margin:10px 0 0">위 막대 워드마스터(학생별 교재 기준), 아래 막대 문법 리뷰 ${GMAX}회까지</p></section>${vTrend()}`+logCal();
  return o;
 }
 
@@ -1670,6 +1685,10 @@ $('main').addEventListener('click',async ev=>{
  if(a==='bkdel2'){const bk=TXB[v];S.ui.bkDel=null;if(!bk)return;try{await db.doc('book/'+v).delete();const as=await window.claude?.use?.('assets').catch(()=>null);for(const id of[bk.txt,bk.pdf])if(id&&as)as.delete(id).catch(()=>{});delete TXB[v];toast(`'${bk.name}' 삭제했어요`)}catch(x){toast('삭제하지 못했어요')}render();return}
  if(a==='holon'){const d=S.date;S.hol=[...(S.hol||[]),d];S.date=nextDay(d);S.ta={name:''};autoTA();save(true);render();toast(`${md(d)} 휴강 처리 · ${md(S.date)} 수업으로 넘겼어요 (진도 그대로)`);return}
  if(a==='holundo'){const H=S.hol||[];if(!H.length)return;S.date=H.at(-1);S.hol=H.slice(0,-1);S.ta={name:''};autoTA();save(true);render();toast(`${md(S.date)} 수업으로 되돌렸어요`);return}
+ if(a==='lcm'){LCM=v;render();return}
+ if(a==='lcd'){LCD=v;render();return}
+ if(a==='lcopy'){const L=(local?(S.logLocal||[]):logs).find(d=>d.cls===S.cls.name&&d.date===LCD);const x=L?.items?.[+v];if(x)copy(x.text);return}
+ if(a==='golog'){tab='log';LCM=null;LCD=null;render();window.scrollTo({top:0});loadLogs().then(()=>$('logcal')?.scrollIntoView({block:'start'}));return}
  if(a==='hand'){S.handed??={};S.handed[sid]=b.checked;save();return}
  if(a==='seed'){S=seed();save(true);render();return}
  if(a==='nsopen'||a==='nsclose'){S.ui.nsOpen=a==='nsopen';render();if(a==='nsopen')setTimeout(()=>$('ns-name')?.focus(),50);return}
