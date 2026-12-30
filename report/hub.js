@@ -71,6 +71,15 @@
   var rawFetch = window.fetch.bind(window), fcache = new Map();
   window.fetch = async function (u, o) {
     var s = typeof u === 'string' ? u : (u && u.url) || '';
+    var hm = s.match(/^(?:https?:\/\/[^/]+)?\/_hubfile\/(gram-[bs]\d\d)$/);
+    if (hm) { // 출제자의 시선 학습지 (정답 포함본) — 로그인한 직원만, hub-file 함수가 복호화
+      var hid = 'hub:' + hm[1];
+      if (!fcache.has(hid)) fcache.set(hid, sb.auth.getSession().then(function (x) { var t = x.data.session && x.data.session.access_token; if (!t) throw new Error('NOT_LOGGED_IN');
+        return rawFetch(SB_URL + '/functions/v1/hub-file', { method: 'POST', headers: { Authorization: 'Bearer ' + t, apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ file: hm[1], kind: 'full' }) }); })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); }));
+      try { var hb = await fcache.get(hid); return new Response(hb, { status: 200, headers: { 'content-type': 'application/pdf' } }); }
+      catch (e) { fcache.delete(hid); return new Response('', { status: 404 }); }
+    }
     var m = s.match(/^(?:https?:\/\/[^/]+)?\/_blob\/([0-9A-Za-z_-]+)/);
     if (!m) return rawFetch(u, o);
     var id = m[1];

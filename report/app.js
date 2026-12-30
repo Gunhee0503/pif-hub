@@ -11,7 +11,7 @@ const tier=g=>!g?'':(g==='P'||g==='N/A')?g:g[0];
 const CH={'A':['지문 분석 꼼꼼히 잘했어요','해설지와 꼼꼼히 비교했어요','중요한 단어로 잘 찾았어요','예문을 정확하게 찾았어요'],'B':['해설지 대조를 조금 더 꼼꼼히 해 봅시다','모르는 문장 구조 분석을 보완해 봅시다','지문 속 의미에 맞는 정의를 찾아봅시다'],'C':['오답 분석까지 해 오세요','해설지를 읽고 내 해석과 비교해 봅시다'],'D':['채점까지 꼭 해 오세요'],'F':['다음 시간까지 보완해서 제출해요'],'N/A':['부득이한 사정으로 과제 면제']};
 const TOP={27:'관계대명사 what',28:'관계부사',29:'유사관계대명사',30:'복합관계사',31:'분사의 형용사 역할',32:'분사구문 기초',33:'분사구문 심화'};
 const topic=i=>TOP[i]||'핵심 문법';
-const GMAX=40;
+const GMAX=45; // 출제자의 시선 기본·실력 45회 (학습앱 grammar/data.js 12/29 기준)
 const TAS0=()=>[{id:'t1',name:'김조교',role:'월금반'},{id:'t2',name:'이조교',role:'화목반'},{id:'t3',name:'박조교',role:'수 주1회'}];
 const taFor=d=>{const w=W[pd(d).getDay()];return (S?.cfg?.tas||[]).find(t=>(t.role||'').includes(w))};
 const isSub=()=>{const t=(S.cfg.tas||[]).find(x=>x.name===S.ta?.name);return !!S.ta?.name&&(!t||!(t.role||'').includes(W[pd(S.date).getDay()]))};
@@ -1190,7 +1190,7 @@ function vBookLib(){
 }
 // 시험지 등록(워드마스터 등) + 등록 현황
 function vBank(){
- const cnt={};for(const d of Object.values(BANK))cnt[d.kind]=(cnt[d.kind]||0)+1;
+ const cnt={};for(const d of Object.values(BANK))if(!d.hub)cnt[d.kind]=(cnt[d.kind]||0)+1;
  const wm=Object.values(BANK).filter(d=>d.kind==='wm').sort((a,b)=>(a.book>b.book?1:a.book<b.book?-1:a.from-b.from));
  const kindOpts=[...allBooks().map(k=>[`wm:${k.id}`,`어휘 · ${bookLabel(k)}`]),['gs','문법 · 출제자의 시선 실력'],['gb','문법 · 출제자의 시선 기본'],['hs','문법 · 출제자의 시선 실력 과제용'],['hb','문법 · 출제자의 시선 기본 과제용'],['vf','보카트리 Fundamental'],['ve','보카트리 Essential'],['vs','보카트리 Spectrum']];
  const ru=S.ui?.up||{};
@@ -1201,10 +1201,12 @@ function vBank(){
  <div class="blk"><b>등록 현황</b><div class="row" style="margin-top:6px">${Object.entries(KIND).map(([k,t])=>`<span class="bx p">${h(t)} ${cnt[k]||0}개</span>`).join('')}</div>
 </div></section>`;
 }
+// 시험지 등록에 없는 출제자의 시선 회차는 학습앱 학습지(hub-files, 정답 포함본)를 바로 씀 (원장 12/30: 40회 이후 '파일 없음')
+function hubGram(){for(let n=1;n<=GMAX;n++)for(const[lv,ks]of[['b',['gb','hb']],['s',['gs','hs']]]){const f=`gram-${lv}${String(n).padStart(2,'0')}`;for(const k of ks){const key=`${k}_${n}`;if(!BANK[key])BANK[key]={kind:k,no:n,key,hub:f,p:0,a:0}}}}
 async function loadBank(){
  if(!db)return;
  loadWords();loadBooks();
- try{const q=await db.collection('bank').get();const B={};for(const d of q.docs){const x=d.data();B[d.id]={...x,key:d.id}}BANK=B;bankLoaded=true;if(tab==='tests')render()}catch(e){bankLoaded=true}
+ try{const q=await db.collection('bank').get();const B={};for(const d of q.docs){const x=d.data();B[d.id]={...x,key:d.id}}BANK=B;hubGram();bankLoaded=true;if(tab==='tests')render()}catch(e){bankLoaded=true}
 }
 // 라이브러리는 필요할 때만 불러옴
 const libP={};
@@ -1260,7 +1262,7 @@ async function genPack(mode){
   setMsg('PDF 도구를 불러오는 중…');
   const {PDFDocument}=await needPdfLib();
   const out=await PDFDocument.create(),src={},img={};
-  const getSrc=async d=>{if(src[d.key])return src[d.key];setMsg(`시험지 불러오는 중… ${Object.keys(src).length+1}`);const r=await fetch('/_blob/'+d.id);if(!r.ok)throw new Error(`${d.key} 파일을 열 수 없어요 (${r.status})`);return src[d.key]=await PDFDocument.load(await r.arrayBuffer(),{ignoreEncryption:true})};
+  const getSrc=async d=>{if(src[d.key])return src[d.key];setMsg(`시험지 불러오는 중… ${Object.keys(src).length+1}`);const r=await fetch(d.hub?'/_hubfile/'+d.hub:'/_blob/'+d.id);if(!r.ok)throw new Error(`${d.key} 파일을 열 수 없어요 (${r.status})`);const buf=await r.arrayBuffer();if(d.hub&&!d.a){const inf=await inspectPdf(buf);d.p=inf.p;d.a=inf.a}return src[d.key]=await PDFDocument.load(buf,{ignoreEncryption:true})};
   const stamp=async(page,text,at,color,dx,hand)=>{const key=text+color+(hand?'~h':'');img[key]??=await textPng(text,color,hand).then(async p=>({e:await out.embedPng(p.bytes),ar:p.ar}));const {e,ar}=img[key];const hgt=Math.max(hand?15:12,at[2]*(hand?0.82:0.62)),x=at[0]+5+(dx||0),y=at[1]+Math.max(0,(at[2]-hgt)/2);page.drawImage(e,{x,y,width:hgt*ar,height:hgt});return hgt*ar};
   const dateTxt=md(genDate()).replace(/ \(.\)/,'');
   let n=0,K=null;const answers=[];
