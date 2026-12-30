@@ -116,7 +116,31 @@ const TK=()=>{const c=S.cfg,qn=n=>n===1?(+c.q1||30):(+c.q2||40);return{
   test:(st,i=st.i)=>`[보카트리] ${VTL[st.lv]?.name||''} ${i}강`,testR:(st,k)=>`[보카트리] 재시험 ${VTL[st.lv]?.name||''} ${k}강`,max:st=>+(c.vtMax?.[st.lv])||VTL[st.lv]?.max||10}}};
 const tracks=s=>['wm','gr',...(s.vt?.on?['vt']:[])];
 const cyB=n=>n>0?` <span class="bx w">${n}번째 이월</span>`:'';
-const RDs=s=>s.rdT||RD,VCs=s=>s.vcT||VC;
+// 자기주도 독해 교재 (원장 12/30): 워드마스터처럼 교재·위치·분량을 고르면 마감 때 자동으로 다음 범위
+// t: u=Unit 단위(per=Unit당 지문 수, ns=고를 수 있는 Unit 수), m=미니모의고사(5지문/1회 10지문), c=씨뮬 모의고사(Half/1회)
+const RBK=[...[1,2,3,4].map(n=>({id:'rs'+n,name:`리딩스마트 Level ${n}`,t:'u',per:4,ns:[1,2]})),...[1,2,3,4].map(n=>({id:'hp'+n,name:`해커스 리딩 PATH Level ${n}`,t:'u',per:2,ns:[1,2,3,4]})),
+ {id:'mm1',name:'해커스 미니모의고사 기본 (중3~고1)',t:'m'},{id:'mm2',name:'해커스 미니모의고사 필수 (고1~고2)',t:'m'},{id:'mm3',name:'해커스 미니모의고사 완성 (고2~고3)',t:'m'},
+ ...[1,2,3].map(n=>({id:'cg'+n,name:`씨뮬 고${n} 평가원 기출 모의고사`,t:'c',cc:'검정/흰색'})),...[1,2,3].map(n=>({id:'cs'+n,name:`씨뮬 고${n} 사설 모의고사`,t:'c',cc:'파랑'}))];
+const rbk=id=>RBK.find(x=>x.id===id);
+function rdLabel(r){const b=rbk(r?.b);if(!b)return'';const i=+r.i||1;let t;
+ if(b.t==='u'){const n=+r.n||1;t=`Unit ${i}${n>1?`~${i+n-1}`:''} (${n*b.per}지문)`}
+ else if(b.t==='m')t=r.n==='f'?`${i}회 (10지문)`:`${i}회 ${r.h?'뒤':'앞'} 5지문`;
+ else t=r.n==='f'?`${i}회 풀모의고사`:`${i}회 Half ${r.h?'(29~40번 + 41~45번 장문 선택)':'(1~17번 듣기 선택 + 18~28번)'}`;
+ return `[자기주도독해] ${b.name} ${t}`}
+function rdAdv(r){const b=rbk(r?.b);if(!b)return r;const i=+r.i||1;
+ if(b.t==='u')return{...r,i:i+(+r.n||1)};
+ if(r.n==='f')return{...r,i:i+1,h:0};
+ return r.h?{...r,i:i+1,h:0}:{...r,h:1}}
+const RDs=s=>s.rdb&&rbk(s.rdb.b)?rdLabel(s.rdb):(s.rdT||RD),VCs=s=>s.vcT||VC;
+const RDnext=s=>s.rdb&&rbk(s.rdb.b)?rdLabel(rdAdv(s.rdb)):RDs(s);
+function rdPick(s,dis){const r=s.rdb||{},b=rbk(r.b),id=s.id;
+ let o=`<div class="row" style="margin-top:4px"><select data-rb="b" data-s="${id}" aria-label="자기주도 교재"${dis}><option value="">직접 입력 (교재 목록 밖)</option>${RBK.map((k,j)=>`<option value="${k.id}"${k.id===r.b?' selected':''}>${String(j+1).padStart(2,'0')} ${h(k.name)}${k.cc?` (${k.cc})`:''}</option>`).join('')}</select>`;
+ if(b){o+=`<span class="note">${b.t==='u'?'Unit':'회'}</span><input type="number" min="1" max="99" data-rb="i" data-s="${id}" value="${h(r.i||1)}" style="width:70px"${dis}>`;
+  o+=b.t==='u'?`<select data-rb="n" data-s="${id}"${dis}>${b.ns.map(n=>`<option value="${n}"${(+r.n||1)===n?' selected':''}>${n}회분 (${n*b.per}지문)</option>`).join('')}</select>`
+   :`<select data-rb="n" data-s="${id}"${dis}><option value="h"${r.n!=='f'?' selected':''}>${b.t==='m'?'5지문':'Half'}</option><option value="f"${r.n==='f'?' selected':''}>${b.t==='m'?'1회분 (10지문)':'1회분 (풀모의고사)'}</option></select>${r.n!=='f'?`<select data-rb="h" data-s="${id}"${dis}><option value="0"${!r.h?' selected':''}>${b.t==='m'?'앞 5지문':'1~28번 (듣기 선택)'}</option><option value="1"${r.h?' selected':''}>${b.t==='m'?'뒤 5지문':'29~45번 (장문 선택)'}</option></select>`:''}`}
+ o+=`</div>`;
+ if(b)o+=`<p class="note" style="margin:4px 0 0">오늘 검사: ${h(rdLabel(r).replace(/^\[[^\]]*\]\s*/,''))} → 다음 과제: ${h(RDnext(s).replace(/^\[[^\]]*\]\s*/,''))} (마감하면 자동으로 넘어가요)</p>`;
+ return o}
 // 과제 추가(S.en[id].hx): 오늘 과제 검사에서 빠진 과제를 손으로 넣어 오늘 바로 검사 (다음 시간 과제와 무관, 하루 마감 때 비워짐)
 const HXc=s=>S.en[s.id]?.hx||[];
 // 보카트리 과제(vh)는 과제 검사·과제상태에서 뺌, 테스트란에만 (원장 12/22). 지난 기록 e.vh는 지우지 않음
@@ -180,7 +204,7 @@ function calc(s){
  if(e.att!=='출석'&&!e.mk?.how){pend.push('보충 방식');miss.mk=1}
  if(ab)ex.unshift(['결석','어휘 테스트 이월 · 문법은 다음 회차']);
  else for(const[k,,nm]of HW(s)){const g=e[k].g,tr=tier(g);if(!g){pend.push(nm);miss[k]=1}else if(tr==='D'||tr==='F')ex.push(['과제 부진',`${nm} ${g}`]);else if(g==='N/A')ex.push(['N/A',`${nm} 사유 확인`]);const hs=(s.hwf?.[k]||0)+(g&&hwMiss(e[k])?1:0);if(hs>=HWSTREAK)ex.push(['연속 과제 미완료',`${nm} ${hs}회 연속 — 상담 필요`])}
- const assign=[{key:'a-rd',t:e.rdN||RDs(s),carry:false},{key:'a-vc',t:VCs(s),carry:false}];
+ const assign=[{key:'a-rd',t:e.rdN||RDnext(s),carry:false},{key:'a-vc',t:VCs(s),carry:false}];
  // 보카트리는 과제에서 빼고 테스트에만 (원장 12/22)
  assign.push({key:'a-gr',t:`[문법] 출제자의 시선 [${s.gr.lv==='gb'?'기본':'실력'} ${out.gr.i}회]${out.gr.same&&out.gr.fail?' 오답 다시 풀기':''}`,carry:out.gr.same});
  const tag=o=>o.same?` (${o.cy}번째 이월${ab||o.na?'':o.fail?' · 재시험':' · 반복'})`:'';
@@ -268,7 +292,7 @@ async function loadRdl(){if(!db||local){RDL=RDL||[RD];return}try{const d=await d
 function saveRdl(){if(!db||local)return;db.doc('cfg/rdlib').set({list:RDL,at:new Date().toISOString()}).catch(()=>toast('교재 목록 저장 실패'))}
 function rdNext(s,e){
  if(RDL==null){loadRdl();return''}
- const cur=e.rdN||RDs(s),L=[...new Set([...RDL,...S.students.map(RDs)])],id=s.id,op=GRO===id+'rdn'||!!e.rdN||!!e.rdBuy;
+ const cur=e.rdN||RDnext(s),L=[...new Set([...RDL,...S.students.filter(x=>!x.rdb).map(RDs)])],id=s.id,op=GRO===id+'rdn'||!!e.rdN||!!e.rdBuy;
  return`<details class="nbd grd rdn" data-gro="${id}rdn"${op?' open':''}><summary><span>자기주도 교재 바꾸기 · 구매 안내${e.rdN?' <span class="bx w">교재 바뀜</span>':''}${e.rdBuy?' <span class="bx w">구매 안내</span>':''}</span><span class="cap"></span></summary>
  <p class="note" style="margin:6px 0">교재를 다 끝낸 학생은 다음 시간 과제를 새 교재로 바꿔요. 오늘 과제 검사는 그대로예요.</p>
  <div class="chips">${L.map(t=>`<button class="chip${cur===t?' on':''}" data-a="rdpick" data-s="${id}" data-v="${h(t)}">${h(t.replace(/^\[[^\]]*\]\s*/,''))}</button>`).join('')}</div>
@@ -462,7 +486,7 @@ function vInput(){
    }else o+=`<div class="blk"><button class="btn s" data-a="vton" data-s="${s.id}"${dis}>+ 보카트리 리뷰테스트·과제 추가</button></div>`;
    o+=`</div><div class="sec hwk"><div class="sech">📚 과제 검사</div>`;
    for(const[k,lab,nm]of HW(s)){
-    o+=`<div class="blk${mcls(r,k)}" data-mk="1" data-fk="${k}" data-s="${s.id}"><span class="lb"><b>${nm}</b> 과제${e[k].g&&e[k].g!=='P'?` · <b>${h(e[k].g)}</b>`:''}</span>${k==='rd'||k==='vc'?`<details class="nbd hwd"><summary><span>${h(lab.replace(/^\[[^\]]*\]\s*/,''))}</span><span class="cap"></span></summary><div class="row"><input type="text" id="hwt-${k}-${s.id}" data-hwt="${k}" data-s="${s.id}" value="${h(lab)}" aria-label="${nm} 과제 내용"${dis}></div><p class="note" style="margin:4px 0 0">이 학생만 바뀌어요. 비우면 기본 과제로 돌아가요.</p></details>`:''}${gradeRow(s.id,k,e[k].g,dis,true)}${e[k].g==='P'?passWhy(s.id,k,e[k].pr,dis):`<div class="row" style="margin-top:8px"><input type="text" id="${k}c-${s.id}" data-f="${k}.c" data-s="${s.id}" value="${h(e[k].c)}" placeholder="코멘트 직접 입력"${dis}></div>`}${k==='vh'||k.startsWith('x_')?chips(s.id,k,CH[tier(e[k].g)]||[],e[k].c,dis):grChips(s,e,dis,k)}</div>`;
+    o+=`<div class="blk${mcls(r,k)}" data-mk="1" data-fk="${k}" data-s="${s.id}"><span class="lb"><b>${nm}</b> 과제${e[k].g&&e[k].g!=='P'?` · <b>${h(e[k].g)}</b>`:''}</span>${k==='rd'||k==='vc'?`<details class="nbd hwd"><summary><span>${h(lab.replace(/^\[[^\]]*\]\s*/,''))}</span><span class="cap"></span></summary>${k==='rd'?rdPick(s,dis):''}${k==='rd'&&s.rdb&&rbk(s.rdb.b)?'':`<div class="row"><input type="text" id="hwt-${k}-${s.id}" data-hwt="${k}" data-s="${s.id}" value="${h(lab)}" aria-label="${nm} 과제 내용"${dis}></div><p class="note" style="margin:4px 0 0">이 학생만 바뀌어요. 비우면 기본 과제로 돌아가요.</p>`}</details>`:''}${gradeRow(s.id,k,e[k].g,dis,true)}${e[k].g==='P'?passWhy(s.id,k,e[k].pr,dis):`<div class="row" style="margin-top:8px"><input type="text" id="${k}c-${s.id}" data-f="${k}.c" data-s="${s.id}" value="${h(e[k].c)}" placeholder="코멘트 직접 입력"${dis}></div>`}${k==='vh'||k.startsWith('x_')?chips(s.id,k,CH[tier(e[k].g)]||[],e[k].c,dis):grChips(s,e,dis,k)}</div>`;
    }
    o+=hxBlock(s,dis)+`</div>`;
   }else o+=`<p class="note" style="margin:10px 0 0">결석 — 어휘 테스트는 다음 시간으로 자동 이월되고, 문법(출제자의 시선)은 반 진도대로 다음 회차로 넘어가요.</p>`;
@@ -1750,7 +1774,7 @@ $('main').addEventListener('click',async ev=>{
  else if(a==='hxadd'){const t=$('hx-'+sid)?.value.trim();if(!t){toast('과제 내용을 써 주세요');return}const id=Date.now().toString(36);for(const x of(v==='all'?S.students:[stu(sid)])){const en=S.en[x.id];if(!en||(v==='all'&&en.att==='결석'))continue;en.hx=[...(en.hx||[]),{id,t}];en['x_'+id]={g:'',c:''}}toast(v==='all'?'출석한 학생 모두에게 오늘 검사 과제를 넣었어요':'오늘 검사 과제를 넣었어요')}
  else if(a==='hxdel'){e.hx=(e.hx||[]).filter(y=>y.id!==v);delete e['x_'+v]}
  else if(a==='s2how'){e[k].s2??={};e[k].s2.how=e[k].s2.how===v?'':v}
- else if(a==='rdpick'){e.rdN=v===RDs(stu(sid))?'':v}
+ else if(a==='rdpick'){e.rdN=v===RDnext(stu(sid))?'':v}
  else if(a==='rdnew'){let t=$('rdn-'+sid)?.value.trim();if(!t){toast('교재 이름을 써 주세요');return}if(!t.startsWith('['))t='[자기주도독해] '+t;e.rdN=t;if(!RDL.includes(t)){RDL=[...RDL,t];saveRdl()}toast('다음 시간 과제를 새 교재로 바꿨어요')}
  else if(a==='rdbuy'){e.rdBuy=!e.rdBuy}
  else if(a==='rdreset'){e.rdN='';e.rdBuy=false}
@@ -1847,6 +1871,7 @@ $('main').addEventListener('change',ev=>{
  if(el.dataset.mkf){const e=S.en[sid];e.mk={...(e.mk||{}),[el.dataset.mkf]:el.value};save();render();return}
  if(el.dataset.hubpick){const st=stu(el.dataset.hubpick);if(st){st.hub=el.value||undefined;save();render();syncMk(st.id)}return}
  if(el.dataset.mkrep){const e=S.en[sid];e.mk={...(e.mk||{}),rep:el.checked};save();render();return}
+ if(el.dataset.rb){const s=stu(sid),f=el.dataset.rb;if(f==='b'){if(!el.value)delete s.rdb;else{const b=rbk(el.value);s.rdb={b:el.value,i:1,n:b.t==='u'?b.ns[0]:'h',h:0}}}else{s.rdb={...(s.rdb||{}),[f]:f==='i'?Math.max(1,Math.round(+el.value)||1):f==='h'?+el.value:(el.value==='h'||el.value==='f'?el.value:+el.value)};if(f==='n'&&el.value==='f')s.rdb.h=0}save();render();return}
  if(el.dataset.hwt){const s=stu(sid),f=el.dataset.hwt==='rd'?'rdT':'vcT',v=el.value.trim();if(v&&v!==(f==='rdT'?RD:VC))s[f]=v;else delete s[f];save();render();return}
  if(el.dataset.ab){S.ab=S.ab?.length?S.ab:[{b:'',u1:'',u2:'',pg:''}];const i=+el.dataset.i,f=el.dataset.ab,r={...S.ab[i]};r[f]=el.value;if(f==='b'){const bk=TXB[el.value];r.u1=bk?.units?.length?'0':'pg';r.u2='';r.pg=''}S.ab[i]=r;save();render();return}
  if(el.dataset.wa&&el.tagName==='SELECT'){const e=S.en[sid],w={...(e.wa||{})};w[el.dataset.wa]=el.value;if(el.dataset.wa==='b'){const bk=TXB[el.value];w.u=bk?.units?.length?'0':'pg';w.pg=''}e.wa=w;save();render();return}
@@ -1898,7 +1923,7 @@ async function saveDay(final){
 async function closeDay(){
  await saveDay(true);
  for(const s of S.students){const e0=S.en[s.id];if(e0&&e0.att!=='결석'){s.hwf??={};for(const[k]of HW(s)){const x=e0[k];if(!x?.g)continue;s.hwf[k]=hwMiss(x)?(s.hwf[k]||0)+1:0}}}
- for(const s of S.students){const n=S.en[s.id]?.rdN;if(n){if(n===RD)delete s.rdT;else s.rdT=n}}
+ for(const s of S.students){const n=S.en[s.id]?.rdN;if(n){delete s.rdb;if(n===RD)delete s.rdT;else s.rdT=n}else if(s.rdb&&rbk(s.rdb.b))s.rdb=rdAdv(s.rdb)}
  for(const s of S.students){const r=calc(s);for(const k of tracks(s)){const o=r.out[k];Object.assign(s[k],{i:o.i,rts:o.rts,f:o.f,cy:o.cy,rc:o.rc,why:o.same?o.why:''});if(k==='wm'){s.wm.n=o.n;s.wm.b=o.b}}}
  if(S.lesson.trim())S.lib=[{date:S.date,cls:S.cls.name,mat:S.mat,text:S.lesson},...(S.lib||[]).filter(x=>!(x.date===S.date&&x.cls===S.cls.name))].slice(0,80);
  {const cut=fd(new Date(Date.now()-30*864e5));S.mk=mkItems().map(({live,...x})=>x).filter(x=>!x.done||(x.when||x.from)>=cut).slice(0,200)}
