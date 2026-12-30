@@ -2022,7 +2022,7 @@ const TTDEF={'mf-fd':['A-1','e'],'tt-fd':['A-2','e'],'tt-it':['B-2','e'],'mf-it'
 const slotOf=c=>c.slot||TTDEF[c.id]?.[0]||'',tOf=c=>c.t||TTDEF[c.id]?.[1]||'';
 const TTPL={'A-1':'본관','B-1':'본관','P-1':'2관','A-2':'본관','B-2':'본관','P-2':'2관'};
 const placeOf=c=>window.PIF_TT?.[c.id]?.place||c.place||TTPL[slotOf(c)]||'';
-const TEL={};
+const TEL={};let TELED=false; // 명단 창 전화번호 수정 모드 (원장 12/30)
 const loadTel=async id=>{if(!db||local||!id||id==='main')return;try{const sn=await db.doc('tel/'+id).get();TEL[id]=sn.exists?sn.data():{list:[]}}catch(e){TEL[id]={list:[]}}if($('roster')?.open&&(CID||'main')===id)drawRoster(true)};
 const telA=t=>{const d=String(t||'').replace(/[^0-9]/g,'');return d.length>=9?`<a class="tel" href="tel:${d}">${h(t)}</a>`:`<span class="note">없음</span>`};
 function drawRoster(noFetch){
@@ -2036,7 +2036,8 @@ function drawRoster(noFetch){
   return`<div class="tcs">${C.map(c=>{const sl=slotOf(c),lv=TTLV[sl[0]]||'';return`<button type="button" class="tc s${sl.replace('-','')}${c.id===cur?' on':''}" data-rcls="${h(c.id)}" aria-pressed="${c.id===cur}"><b>${h(sl)}</b><span>${h(lv).replace('(','<wbr>(').replace(' ','<br>')}</span><small class="cn">${c.n??'?'}명</small>${placeOf(c)?`<small class="pl ${placeOf(c)==='2관'?'p2':'p1'}">${h(placeOf(c))}</small>`:''}</button>`}).join('')}</div>`};
  const tt=`<div class="tt" role="group" aria-label="중등부 정규수업 시간표"><div class="th first">시간</div>${['월','화','수','목','금'].map(d=>`<div class="th">${d}</div>`).join('')}${TTROWS.map(r=>`<div class="tm">${r.time[0]}<br>~<br>${r.time[1]}</div>${[1,2,3,4,5].map(d=>cell(r,d)).join('')}`).join('')}</div><p class="note" style="margin:8px 0 0">파운데이션 | 중학 문법과 어휘 기초 · 인터(심화) | 심화 어법과 긴 지문 독해 · 칸을 누르면 그 반으로 바뀌어요.</p>`;
  const st=S?.students||[],T=TEL[cur],tl=n=>(T?.list||[]).find(x=>x.name===n)||{};
- const list=S?`<div class="rhead"><b>${h((L.find(c=>c.id===cur)||{}).name||S.cls?.name||'')}</b>${(()=>{const c=L.find(c=>c.id===cur);const p=c&&placeOf(c);return p?`<small class="pl ${p==='2관'?'p2':'p1'}">${h(p)}</small>`:''})()}<span class="note">학생 ${st.length}명${T?.from?` · 연락처: ${h(T.from)}`:(cur!=='main'&&!T?' · 연락처 불러오는 중…':'')}</span></div><ol class="rl">${st.map((x,i)=>{const t=tl(x.name);return`<li style="--sc:${col(i)}"><div class="rn"><span class="ri">${i+1}</span><b>${h(x.name)}</b>${x.sch?`<span class="note">${h(x.sch)}</span>`:''}</div><div class="rt"><span><em>학생</em>${telA(t.tel||x.tel)}</span><span><em>학부모</em>${telA(t.ptel||x.ptel)}</span></div></li>`}).join('')}</ol>`:'<p class="note">불러오는 중…</p>';
+ const list=S?`<div class="rhead"><b>${h((L.find(c=>c.id===cur)||{}).name||S.cls?.name||'')}</b>${(()=>{const c=L.find(c=>c.id===cur);const p=c&&placeOf(c);return p?`<small class="pl ${p==='2관'?'p2':'p1'}">${h(p)}</small>`:''})()}<span class="note">학생 ${st.length}명${T?.from?` · 연락처: ${h(T.from)}`:(cur!=='main'&&!T?' · 연락처 불러오는 중…':'')}</span></div><ol class="rl">${st.map((x,i)=>{const t=tl(x.name);return`<li style="--sc:${col(i)}"><div class="rn"><span class="ri">${i+1}</span><b>${h(x.name)}</b>${x.sch?`<span class="note">${h(x.sch)}</span>`:''}</div>${TELED?`<div class="rt"><span><em>학생</em><input type="tel" class="tin" data-tn="${h(x.name)}" data-tf="tel" value="${h(t.tel||x.tel||'')}" placeholder="010-0000-0000"></span><span><em>학부모</em><input type="tel" class="tin" data-tn="${h(x.name)}" data-tf="ptel" value="${h(t.ptel||x.ptel||'')}" placeholder="010-0000-0000"></span></div>`:`<div class="rt"><span><em>학생</em>${telA(t.tel||x.tel)}</span><span><em>학부모</em>${telA(t.ptel||x.ptel)}</span></div>`}</li>`}).join('')}</ol>
+ <div class="bar" style="margin:10px 0 0">${TELED?`<button type="button" class="btn r" id="telok">최종 확인</button><button type="button" class="btn s" id="telno">취소</button><span class="note">'최종 확인'을 눌러야 저장돼요</span>`:`<button type="button" class="btn s" id="teled">✎ 전화번호 수정</button>`}</div>`:'<p class="note">불러오는 중…</p>';
  $('rbody').innerHTML=tt+list;
 }
 // 자주 쓰는 문구: 이 화면에서 한 번에 하나만 펼침 (다른 칸·다른 기기와 공유하지 않음)
@@ -2045,9 +2046,16 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!d?.dataset?.gro||!S)
  S.ui.gro??={};S.ui.gro[g]=d.open},true);
 document.addEventListener('click',e=>{
  if(e.target.closest('#rosterbtn')){const d=$('roster');delete TEL[CID||'main'];drawRoster();try{d.showModal()}catch(x){d.setAttribute('open','')}return}
- if(e.target.closest('#rclose')){$('roster').close();return}
+ if(e.target.closest('#rclose')){TELED=false;$('roster').close();return}
+ if(e.target.closest('#teled')){if(local||!db){toast('미리보기에서는 저장되지 않아요')}TELED=true;drawRoster(true);return}
+ if(e.target.closest('#telno')){TELED=false;drawRoster(true);return}
+ if(e.target.closest('#telok')){const cur=CID||'main',T=TEL[cur]||{list:[]},L=[...(T.list||[])].map(x=>({...x}));let n=0;
+  const fmt=v=>{const d=v.replace(/[^0-9]/g,'');return d.length===11?`${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`:d.length===10?`${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}`:v.trim()};
+  for(const el of document.querySelectorAll('#roster .tin')){const nm=el.dataset.tn,f=el.dataset.tf,v=fmt(el.value);let r=L.find(x=>x.name===nm);if(!r){r={name:nm};L.push(r)}if((r[f]||'')!==v){r[f]=v;n++}}
+  const b=e.target.closest('#telok');b.disabled=true;
+  (async()=>{try{if(!local&&db&&cur!=='main'){await db.doc('tel/'+cur).set({...T,list:L,at:new Date().toISOString(),edited:(window.ME?.email||'')})}TEL[cur]={...T,list:L};TELED=false;drawRoster(true);toast(n?`전화번호 ${n}곳을 저장했어요`:'바뀐 번호가 없어요')}catch(x){b.disabled=false;toast('저장하지 못했어요. 다시 눌러 주세요')}})();return}
  const b=e.target.closest('[data-rcls]');if(b){if(b.dataset.rcls!==(CID||'main')){switchCls(b.dataset.rcls);drawRoster()}return}
- if(e.target.id==='roster')$('roster').close();
+ if(e.target.id==='roster'&&!TELED)$('roster').close();
 });
 render();
 const timer=setTimeout(()=>{if(!loaded)startLocal('저장소를 불러오지 못해 미리보기 모드로 열었어요')},10000);
